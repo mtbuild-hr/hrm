@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<style id="fg">html{visibility:hidden!important}</style>
+<script>
+/* Chống clickjacking: chỉ hiển thị khi mở trực tiếp hoặc nằm trong khung của chính Google Apps Script; trang lạ nhúng vào thì ẩn toàn bộ */
+(function(){
+ var G=function(h){h=String(h||'').toLowerCase();return h==='script.google.com'||/[.]googleusercontent[.]com$/.test(h)};
+ var H=function(u){var m=String(u||'').match(/^[a-z][a-z0-9+.-]*:[/][/]([^/:?#]+)/i);return m?m[1]:''};
+ var framed=true;try{framed=window.top!==window.self}catch(e){framed=true}
+ var ok=!framed;
+ if(framed&&G(location.hostname)){var ao=location.ancestorOrigins;
+  if(ao&&ao.length){ok=true;for(var i=0;i<ao.length;i++)if(!G(H(ao[i])))ok=false}
+  else ok=G(H(document.referrer))}
+ window.__framedBlocked=!ok;
+ if(ok){var s=document.getElementById('fg');s.parentNode.removeChild(s);return}
+ document.addEventListener('DOMContentLoaded',function(){document.body.innerHTML='<p style="font:16px Arial,sans-serif;padding:24px;visibility:visible">Ứng dụng chấm công MT Build không cho phép nhúng vào trang web khác. Hãy mở trực tiếp bằng đường link do công ty cấp.</p>'});
+})();
+</script>
+<script src="cau-hinh.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chấm công công trình – MT Build</title>
+<style>
+/* VOICE: một việc duy nhất, bấm bằng ngón cái ngoài công trường
+   IDEA: máy chấm công cầm tay: thấy mình đang ở đâu, thấy mặt mình, bấm một nút
+   PICTURE: bản đồ nhỏ có ghim vị trí + khung camera trực tiếp
+   COLOUR: trắng, mực #121212, đỏ #e3120b, xanh lá báo trong phạm vi; TYPE: system sans
+   LAYOUT: một cột, nút lớn cố định ở đáy màn hình */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#5b6670,#9fb0bb);--line:light-dark(#d9e1e6,#263640);--red:light-dark(#e3120b,#ff5a4f);--ok:light-dark(#1f7a4d,#5fcf95);--panel:light-dark(#f3f7f9,#132027)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:480px;margin:0 auto;padding:16px 16px 120px}
+h1{font-size:22px;margin:0;line-height:1.15}.sub{color:var(--mute);font-size:14px}
+.bar{width:10px;height:24px;background:var(--red);margin-bottom:8px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute);margin-top:12px}
+input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:48px;padding:8px 12px;font-size:16px}
+button{font:inherit;min-height:48px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 16px;cursor:pointer}
+.big{width:100%;min-height:64px;font-size:20px;font-weight:700;background:var(--ink);color:var(--bg);border:0;margin-top:16px}
+.big:disabled{opacity:.45}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.dock .big{max-width:448px;margin:0 auto;display:block}
+.msg{margin-top:12px;padding:10px 12px;border-left:4px solid var(--line);background:var(--panel)}
+.msg.ok{border-color:var(--ok)}.msg.err{border-color:var(--red)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:10px;margin-top:12px}
+#map{height:180px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.cam{position:relative;height:180px;border-radius:6px;overflow:hidden;background:#000}
+.cam video,.cam img{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.cam img{transform:none}
+.cam .tag{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:2px 6px;border-radius:4px}
+.cam button{position:absolute;inset:auto 6px 6px 6px;min-height:36px;font-size:13px}
+.state{margin-top:10px;padding:10px 12px;border-radius:6px;background:var(--panel);font-size:15px}
+.state b{font-size:17px}.in{color:var(--ok)}.out{color:var(--red)}
+ul{list-style:none;padding:0;margin:8px 0 0}li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+li b{font-size:20px;font-variant-numeric:tabular-nums;min-width:58px}
+@media(max-width:360px){.stage{grid-template-columns:1fr}.cam{height:220px}}
+</style>
+</head>
+<body>
+<main>
+ <div class="bar"></div>
+ <h1>Chấm công công trình</h1>
+ <div class="sub">Công ty TNHH MT Build</div>
+
+ <div id="setup" hidden>
+  <div class="msg err">Trang này chưa được kết nối với hệ thống. Mở bằng đúng link Admin gửi, hoặc dán link máy chủ (kết thúc bằng /exec) vào ô dưới.</div>
+  <label>Link máy chủ<input id="apiIn" placeholder="Dán link kết thúc bằng /exec"></label>
+  <button class="big" id="apiBtn">Kết nối</button>
+ </div>
+
+ <form id="lg" onsubmit="return false">
+  <label>Mã nhân viên<input id="code" autocomplete="username" required></label>
+  <label>Mã PIN<input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required></label>
+  <button class="big" id="lgBtn">Đăng nhập</button>
+  <div class="msg err" id="lgErr" hidden></div>
+ </form>
+
+ <div id="app" hidden>
+  <div class="row" style="margin-top:12px"><b id="who"></b><button id="out" style="min-height:36px">Đăng xuất</button></div>
+  <div class="stage">
+   <div id="map"></div>
+   <div class="cam" id="camBox"><video id="vid" playsinline muted autoplay></video><img id="shot" alt="Ảnh vừa chụp" hidden><span class="tag" id="camTag">Đang mở camera…</span><button id="camRetry" hidden>Bật camera</button></div>
+  </div>
+  <div class="state" id="state">Đang xác định vị trí…</div>
+  <label>Ghi chú (không bắt buộc)<input id="note" placeholder="VD: giám sát thi công móng"></label>
+  <input type="file" id="cam" accept="image/*" capture="user" hidden>
+  <div class="msg" id="msg" hidden></div>
+  <h2 style="font-size:18px;margin:20px 0 0">Hôm nay</h2>
+  <ul id="list"></ul>
+  <p class="sub" id="sum"></p>
+  <p class="sub">Giờ chấm công lấy theo máy chủ. Ảnh chụp trực tiếp từ camera tại thời điểm bấm.</p>
+ </div>
+</main>
+<div class="dock" id="dock" hidden><button class="big" id="go" disabled>Chấm công</button></div>
+<script>
+{
+let API_URL = '';
+const U = 'https:' + '/'.repeat(2);
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okApi = u => typeof u === 'string' && u.startsWith('https:') && u.indexOf('script.google') > 0 && u.endsWith('/exec');
+(function () {
+  if (window.MT_CFG && /^(https:|http:[/][/]127[.]0[.]0[.]1)/.test(String(window.MT_CFG.api || ''))) { API_URL = String(window.MT_CFG.api); return; }
+  const q = new URLSearchParams(location.search).get('api');
+  if (okApi(q)) { API_URL = q; try { localStorage.setItem('mtbuild-api', q); } catch (e) {} return; }
+  try { const v = localStorage.getItem('mtbuild-api'); if (okApi(v)) API_URL = v; } catch (e) {}
+})();
+const hasGas = !!(window.google && google.script && google.script.run);
+let TOKEN = null, ME = null, DATA = null, POS = null, STREAM = null, WATCH = null, MAP = null, ME_MK = null, ME_CI = null, BUSY = false;
+
+function call(action, payload) {
+  return new Promise((ok, no) => {
+    const fin = r => r && r.error ? no(new Error(r.error)) : ok(r);
+    if (hasGas) google.script.run.withSuccessHandler(fin).withFailureHandler(e => no(new Error(String(e && e.message || e)))).api(action, TOKEN, payload || {});
+    else if (API_URL) fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, token: TOKEN, payload: payload || {} }) }).then(r => r.json()).then(fin).catch(no);
+    else no(new Error('Chưa kết nối máy chủ'));
+  });
+}
+function show(el, text, cls) { el.hidden = false; el.className = 'msg ' + (cls || ''); el.textContent = text; }
+const rule = () => (DATA && DATA.cfg && DATA.cfg.ckRule) || {};
+const needPhoto = () => rule().photo !== false;
+const maxAcc = () => +rule().maxAcc || 100;
+function hav(a, b, c, d) { const R = 6371000, t = x => x * Math.PI / 180, dl = t(c - a), dn = t(d - b); const h = Math.sin(dl / 2) ** 2 + Math.cos(t(a)) * Math.cos(t(c)) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
+function nearest(lat, lng) { let b = null; (DATA.sites || []).forEach(s => { const d = hav(lat, lng, s.lat, s.lng); if (!b || d < b.d) b = { s, d }; }); return b; }
+
+/* ---------- danh sách trong ngày ---------- */
+function renderList() {
+  const today = DATA.serverToday, sites = Object.fromEntries((DATA.sites || []).map(s => [s.id, s]));
+  const L = (DATA.checkins || []).filter(c => c.empId === ME.id && String(c.t).slice(0, 10) === today).sort((a, b) => a.t.localeCompare(b.t));
+  $('list').innerHTML = L.map(c => { const s = sites[c.siteId], out = s && c.src === 'gps' && c.dist > s.r;
+    return `<li><b>${esc(String(c.t).slice(11, 16))}</b><div>${esc(s ? s.name : 'Không rõ công trình')}${out ? `<div class="out">Ngoài phạm vi ${esc(c.dist)} m</div>` : ''}${c.note ? `<div class="sub">${esc(c.note)}</div>` : ''}${c.photo ? '<div class="sub">Có ảnh</div>' : ''}</div></li>`; }).join('') || '<li class="sub">Chưa chấm công lượt nào.</li>';
+  if (L.length > 1) { const h = (new Date(L[L.length - 1].t) - new Date(L[0].t)) / 36e5; $('sum').textContent = 'Có mặt từ ' + L[0].t.slice(11, 16) + ' đến ' + L[L.length - 1].t.slice(11, 16) + ' (' + h.toFixed(1).replace('.', ',') + ' giờ)'; }
+  else $('sum').textContent = L.length ? 'Nhớ chấm công lượt cuối khi rời công trình.' : '';
+}
+
+/* ---------- bản đồ nhỏ ---------- */
+let LLP = null;
+function leaflet() {
+  if (window.L && window.L.map) return Promise.resolve();
+  if (LLP) return LLP;
+  LLP = new Promise((ok, no) => {
+    const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = U + 'unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(c);
+    const s = document.createElement('script'); s.src = U + 'unpkg.com/leaflet@1.9.4/dist/leaflet.js'; s.onload = () => ok(); s.onerror = () => { LLP = null; no(); }; document.head.appendChild(s);
+  });
+  return LLP;
+}
+async function initMap() {
+  try { await leaflet(); } catch (e) { $('map').innerHTML = '<p class="sub" style="padding:8px">Không tải được bản đồ (mạng yếu). Vẫn chấm công được.</p>'; return; }
+  if (MAP) return;
+  MAP = L.map('map', { zoomControl: false, attributionControl: false }).setView([10.7769, 106.7009], 13);
+  L.tileLayer(U + 'tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(MAP);
+  (DATA.sites || []).forEach(s => L.circle([s.lat, s.lng], { radius: s.r, color: '#2e6f8e', weight: 2 }).addTo(MAP));
+  if (POS) drawMe();
+}
+function drawMe() {
+  if (!MAP || !POS) return;
+  const p = [POS.coords.latitude, POS.coords.longitude];
+  if (!ME_MK) { ME_MK = L.circleMarker(p, { radius: 8, color: '#e3120b', fillColor: '#e3120b', fillOpacity: 1 }).addTo(MAP); ME_CI = L.circle(p, { radius: POS.coords.accuracy, color: '#e3120b', weight: 1, fillOpacity: .08 }).addTo(MAP); MAP.setView(p, 17); }
+  else { ME_MK.setLatLng(p); ME_CI.setLatLng(p).setRadius(POS.coords.accuracy); }
+}
+
+/* ---------- định vị tự động ---------- */
+function startGps() {
+  if (!navigator.geolocation) { $('state').innerHTML = '<span class="out">Thiết bị không hỗ trợ định vị.</span>'; return; }
+  if (WATCH !== null) navigator.geolocation.clearWatch(WATCH);
+  WATCH = navigator.geolocation.watchPosition(p => { POS = p; updateState(); drawMe(); }, e => {
+    $('state').innerHTML = '<span class="out">' + (e.code === 1 ? 'Chưa được cấp quyền vị trí. Vào cài đặt trình duyệt → Quyền trang web → Vị trí → Cho phép, rồi tải lại trang.' : e.code === 3 ? 'Đang chờ tín hiệu GPS… ra chỗ thoáng.' : 'Không lấy được vị trí, bật GPS của điện thoại.') + '</span>';
+    updateGo();
+  }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 30000 });
+}
+function updateState() {
+  if (!POS) return;
+  const acc = Math.round(POS.coords.accuracy), n = nearest(POS.coords.latitude, POS.coords.longitude);
+  let h = `Sai số GPS <b>±${acc} m</b>`;
+  if (acc > maxAcc()) h += ` <span class="out">– chưa đủ chính xác (cần ≤ ${maxAcc()} m), chờ vài giây</span>`;
+  if (n) { const inside = n.d <= n.s.r; h += `<br>${inside ? '<b class="in">Trong phạm vi</b>' : '<b class="out">Ngoài phạm vi</b>'} ${esc(n.s.name)} – cách ${Math.round(n.d)} m`; }
+  $('state').innerHTML = h; updateGo();
+}
+function updateGo() {
+  const posOk = POS && POS.coords.accuracy <= maxAcc() && Date.now() - POS.timestamp < 120000;
+  const camOk = !needPhoto() || STREAM || $('camRetry').dataset.mode === 'file';
+  $('go').disabled = BUSY || !posOk || !camOk;
+  $('go').textContent = BUSY ? 'Đang gửi…' : !POS ? 'Đang định vị…' : !posOk ? 'Chờ GPS chính xác…' : 'Chấm công';
+}
+
+/* ---------- camera trực tiếp ---------- */
+async function startCam() {
+  if (!needPhoto()) { $('camBox').hidden = true; updateGo(); return; }
+  $('camTag').textContent = 'Đang mở camera…'; $('camRetry').hidden = true; $('shot').hidden = true; $('vid').hidden = false;
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('nocam');
+    STREAM = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 720 }, height: { ideal: 720 } }, audio: false });
+    $('vid').srcObject = STREAM; await $('vid').play().catch(() => {});
+    $('camTag').textContent = 'Camera đang bật';
+  } catch (e) {
+    STREAM = null; $('camTag').textContent = 'Không mở được camera trực tiếp';
+    $('camRetry').hidden = false; $('camRetry').textContent = 'Chụp bằng máy ảnh'; $('camRetry').dataset.mode = 'file';
+  }
+  updateGo();
+}
+function stopCam() { if (STREAM) STREAM.getTracks().forEach(t => t.stop()); STREAM = null; }
+function grab() {
+  const v = $('vid'), w = v.videoWidth, h = v.videoHeight; if (!w) return '';
+  const k = Math.min(1, 720 / Math.max(w, h)), c = document.createElement('canvas');
+  c.width = Math.round(w * k); c.height = Math.round(h * k); c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.6);
+}
+function shrink(file) {
+  return new Promise((ok, no) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { const k = Math.min(1, 720 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', 0.6)); };
+    img.onerror = () => no(new Error('Không đọc được ảnh vừa chụp')); img.src = url;
+  });
+}
+
+/* ---------- gửi chấm công ---------- */
+async function send(photo) {
+  BUSY = true; updateGo();
+  const p = POS, note = $('note').value.trim();
+  if (photo) { $('shot').src = photo; $('shot').hidden = false; $('vid').hidden = true; $('camTag').textContent = 'Ảnh vừa chụp'; }
+  /* hiện ngay lượt vừa chấm trong danh sách, máy chủ xác nhận sau */
+  const temp = { id: 'tmp', empId: ME.id, t: DATA.serverToday + 'T' + new Date().toTimeString().slice(0, 8), siteId: (nearest(p.coords.latitude, p.coords.longitude) || { s: {} }).s.id, dist: 0, src: 'gps', note, photo: photo ? 'x' : '' };
+  DATA.checkins = (DATA.checkins || []).concat([temp]); renderList();
+  show($('msg'), 'Đang gửi…');
+  try {
+    const r = await call('checkin', { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy, note, photo: photo || '', __boot: 1 });
+    DATA = r.__boot || DATA; DATA.checkins = (DATA.checkins || []).filter(c => c.id !== 'tmp');
+    show($('msg'), (r.inside ? 'Đã chấm công tại ' : 'Đã ghi nhận nhưng NGOÀI phạm vi ') + r.site + ' lúc ' + r.checkin.t.slice(11, 16) + ' (cách ' + r.checkin.dist + ' m)', r.inside ? 'ok' : 'err');
+    $('note').value = '';
+  } catch (e) {
+    DATA.checkins = (DATA.checkins || []).filter(c => c.id !== 'tmp');
+    if (e.message === 'AUTH') { logout(); show($('lgErr'), 'Phiên đăng nhập hết hạn, đăng nhập lại', 'err'); BUSY = false; return; }
+    show($('msg'), 'Chưa chấm được: ' + e.message, 'err');
+  }
+  renderList(); BUSY = false; updateGo();
+  setTimeout(() => { if (STREAM) { $('shot').hidden = true; $('vid').hidden = false; $('camTag').textContent = 'Camera đang bật'; } }, 3000);
+}
+$('go').onclick = () => {
+  if (!POS) return;
+  if (needPhoto()) {
+    if (STREAM) { const ph = grab(); if (!ph) { show($('msg'), 'Camera chưa sẵn sàng, thử lại sau 1 giây', 'err'); return; } send(ph); }
+    else { $('cam').value = ''; $('cam').click(); }
+  } else send('');
+};
+$('camRetry').onclick = () => { $('cam').value = ''; $('cam').click(); };
+$('cam').onchange = async () => { const f = $('cam').files[0]; if (!f) return; try { send(await shrink(f)); } catch (e) { show($('msg'), e.message, 'err'); } };
+
+/* ---------- đăng nhập / khởi động ---------- */
+function start(r) {
+  TOKEN = r.token; ME = r.me; $('lg').hidden = true; $('setup').hidden = true; $('app').hidden = false; $('dock').hidden = false;
+  $('who').textContent = ME.name + ' · ' + ME.code;
+  const go = d => { DATA = d; try { sessionStorage.setItem('mtbuild-ddboot', JSON.stringify(d)); } catch (e) {} renderList(); startGps(); startCam(); initMap(); };
+  let cached = null; try { cached = JSON.parse(sessionStorage.getItem('mtbuild-ddboot') || 'null'); } catch (e) {}
+  if (r.boot) go(r.boot);
+  else {
+    if (cached) go(cached);
+    call('bootstrap', {}).then(d => { DATA = d; try { sessionStorage.setItem('mtbuild-ddboot', JSON.stringify(d)); } catch (e) {} renderList(); updateState(); if (!cached) { startGps(); startCam(); initMap(); } })
+      .catch(e => { if (e.message === 'AUTH') logout(); else show($('msg'), e.message, 'err'); });
+  }
+}
+function logout() {
+  TOKEN = ME = null; stopCam(); if (WATCH !== null && navigator.geolocation) navigator.geolocation.clearWatch(WATCH); WATCH = null;
+  try { localStorage.removeItem('mtbuild-dd'); sessionStorage.removeItem('mtbuild-ddboot'); } catch (e) {}
+  $('app').hidden = true; $('dock').hidden = true; $('lg').hidden = false;
+}
+$('lg').addEventListener('submit', async e => {
+  e.preventDefault(); $('lgErr').hidden = true; $('lgBtn').disabled = true;
+  try { const r = await call('login', { code: $('code').value, pin: $('pin').value }); try { localStorage.setItem('mtbuild-dd', JSON.stringify({ token: r.token, me: r.me })); } catch (_) {} $('pin').value = ''; start(r); }
+  catch (err) { show($('lgErr'), err.message, 'err'); }
+  $('lgBtn').disabled = false;
+});
+$('out').onclick = logout;
+$('apiBtn').onclick = () => { const v = $('apiIn').value.trim(); if (!okApi(v)) { $('apiIn').focus(); return; } API_URL = v; try { localStorage.setItem('mtbuild-api', v); } catch (e) {} $('setup').hidden = true; $('lg').hidden = false; };
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && ME && needPhoto() && !STREAM && $('camRetry').dataset.mode !== 'file') startCam(); });
+if (!hasGas && !API_URL) { $('setup').hidden = false; $('lg').hidden = true; }
+try { const r = JSON.parse(localStorage.getItem('mtbuild-dd') || 'null'); if (r && r.token && (hasGas || API_URL)) start(r); } catch (e) {}
+}
+</script>
+</body>
+</html>
