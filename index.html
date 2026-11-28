@@ -118,13 +118,13 @@ main section>h3{margin-top:18px}
 .note{font-size:13px;color:var(--mute);border-left:3px solid var(--line);padding:4px 10px;margin:10px 0}
 .warnbox{border-left:3px solid var(--red);padding:6px 10px;background:var(--hol);font-size:13.5px;margin:8px 0}
 .paper{background:#fff;color:#000;padding:22px 20px 22px 34px;font-family:"Times New Roman",Times,serif;font-size:14pt;line-height:1.3;border:1px solid var(--line);text-align:justify}
-.paper .c{text-align:center}.paper .qh{font-weight:700;font-size:12pt;white-space:nowrap}.paper .cq{font-weight:700;font-size:13pt;text-transform:uppercase}
+.paper .c{text-align:center}.paper .qh{font-weight:700;font-size:13pt;white-space:nowrap}.paper .cq{font-weight:700;font-size:13pt;text-transform:uppercase}
 .paper .tn{font-weight:700;font-size:14pt}.paper h4{font-size:14pt;text-align:center;margin:20pt 0 6pt;font-weight:700}
 .paper p{margin:0 0 6pt}.paper p.pi{text-indent:1cm}
 .paper table td{border:0;padding:1px 4px;font-size:13pt}.sig{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;margin-top:18pt;font-size:13pt}
 .sig b{display:block}.sig i{font-size:12pt;display:block}
 #store{font-size:12px}
-@page{size:A4;margin:20mm 15mm 20mm 30mm}
+@page{size:A4;margin:20mm 20mm 20mm 30mm}
 @media print{header,nav,main,.ov .ft,.toast,#login,.ov:not(.on),.ov .md>*:not(.paper){display:none!important}.ov{position:static;display:block!important;padding:0;background:none}.md{border:0;box-shadow:none;width:100%;padding:0}.paper{border:0;padding:0}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td.n{text-align:start}.sig{grid-template-columns:1fr}}
 
@@ -1123,7 +1123,7 @@ window.addEventListener('unhandledrejection',function(e){window.__err(String(e.r
   <div class="ng">Hệ thống</div>
   <a href="#quy-tac" data-v="quy-tac"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M3.5 6h17M3.5 12h17M3.5 18h17'/><circle class='s' cx='9' cy='6' r='2.6'/><circle class='d' cx='15.5' cy='12' r='2.6'/><circle class='s' cx='8' cy='18' r='2.6'/></svg></span><span>Quy tắc &amp; dữ liệu</span></a>
  </nav>
- <div class="me"><div class="who"><button class="avbtn" id="meAv" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện"></button><div><b id="who"></b><div class="sub" id="store"></div></div></div><div class="row"><button class="sm" id="uiBtn">Giao diện</button><button class="sm" id="pinBtn">Đổi PIN</button><button class="sm" id="outBtn">Đăng xuất</button></div><div class="ver">Phiên bản 28/11/2026 · v42</div></div>
+ <div class="me"><div class="who"><button class="avbtn" id="meAv" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện"></button><div><b id="who"></b><div class="sub" id="store"></div></div></div><div class="row"><button class="sm" id="uiBtn">Giao diện</button><button class="sm" id="pinBtn">Đổi PIN</button><button class="sm" id="outBtn">Đăng xuất</button></div><div class="ver">Phiên bản 28/11/2026 · v47</div></div>
 </header>
 <main>
 <section id="v-tong-quan">
@@ -1255,6 +1255,7 @@ window.addEventListener('unhandledrejection',function(e){window.__err(String(e.r
   <div class="lcol">
    <div class="panel lp"><div class="sec"><span class="sn">1</span><h3>Thông tin chung</h3><span class="sub">Hiện trên đơn từ và văn bản</span></div>
     <div class="form" id="setGen"></div></div>
+    <div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px">Kiểm tra gửi email nhắc duyệt</h3><p class="sub" style="margin:0 0 10px">Gửi một thư thử qua đúng đường mà thư nhắc duyệt đi. Nếu lỗi sẽ hiện rõ lý do.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="tm_to" type="email" placeholder="Email nhận thư thử" style="flex:1;min-width:220px"><button class="pri" id="tm_go" type="button">Gửi thư thử</button></div><div id="tm_res" style="margin-top:10px"></div></div>
    <div class="panel lp"><div class="sec"><span class="sn">2</span><h3>Tham số lương, bảo hiểm, thuế</h3><span class="sub">Áp dụng khi tính lương hằng tháng</span></div>
     <div class="form" id="setPay"></div></div>
    <div class="panel lp"><div class="sec"><span class="sn">3</span><h3>Phân quyền duyệt đơn</h3></div>
@@ -1386,7 +1387,7 @@ function reqDays(r){const e=emp(r.empId),l=leaveDaysList(r.from,r.to,e);if(r.hal
 /* ---------- phép năm (theo công thức sheet Tong_hop_phep) ---------- */
 const lvY=()=>+String(S.calcDate||todayISO()).slice(0,4);
 /* Phép tồn chuyển sang năm Y: năm đầu tiên (S.year) lấy số nhập ở hồ sơ; các năm sau = số phép còn lại cuối năm trước (không âm) */
-function carryFor(e,Y){if(e.end&&e.end<Y+'-01-01')return 0;let c=+e.carry||0;for(let y=S.year;y<Y;y++){const l=leaveCalc(e,y+'-12-31',c);c=Math.max(0,l.left)}return c}
+function carryFor(e,Y){if(e.end&&e.end<Y+'-01-01')return 0;/* Chốt 31/12: phép chưa dùng hết bị hủy, không chuyển sang năm sau */return Y>S.year?0:(+e.carry||0)}
 function leaveCalc(e,asOf,carry){
  asOf=asOf||S.calcDate;const Y=+asOf.slice(0,4);
  const D=e.end&&e.end<asOf?e.end:asOf;const r={D,months:0,sen:0,plus:0,total:0,used:0,pend:0,left:0,carry:0};
@@ -1402,7 +1403,7 @@ function leaveCalc(e,asOf,carry){
  r.total=Math.ceil(raw/st-1e-9)*st;
  const mk=S.marks[e.id]||{};
  for(const d in mk){if(d.slice(0,4)!=String(Y))continue;if(mk[d]==='P')r.used+=1;else if(mk[d]==='X-P')r.used+=.5}
- S.requests.forEach(q=>{if(q.empId===e.id&&q.type==='P'&&q.status==='Chờ duyệt'&&q.from.slice(0,4)==String(Y))r.pend+=q.days});
+ S.requests.forEach(q=>{if(q.empId===e.id&&q.type==='P'&&q.status==='Chờ duyệt'&&q.from.slice(0,4)==String(Y))r.pend+=q.days-(+q.klDays||0)});
  r.carry=carry!==undefined?carry:(Y>S.year?carryFor(e,Y):(+e.carry||0));if((S.leaveDone||[]).includes(Y)&&r.total+r.carry>r.used){r.used=r.total+r.carry;r.doneAll=1}r.left=r.total+r.carry-r.used;return r}
 function leaveDays(e,y){const mk=S.marks[e.id]||{},out=[];
  const reqs=(S.requests||[]).filter(r=>r.empId===e.id&&r.type==='P'&&r.status==='Đã duyệt');
@@ -1640,7 +1641,7 @@ $('rqCal').addEventListener('change',e=>{const t=e.target;if('cm' in t.dataset){
 $('rqCal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.cd)rqCS=b.dataset.cd;else if(b.dataset.cn){rqCM+=+b.dataset.cn;if(rqCM<1){rqCM=12;rqCY--}if(rqCM>12){rqCM=1;rqCY++}rqCS=null}else if(b.dataset.ct){rqCY=null}else return;rqCalR()});
 const RQC={P:'#1070BA',R:'#12a9c8',KL:'#64748b',Ô:'#ea8a00',TS:'#db2777',TC:'#7c3aed'};
 const rqAct=r=>r.status==='Chờ duyệt'?(canAp(r)?`<button class="sm ok" data-ap="${esc(r.id)}">Duyệt</button> <button class="sm red" data-rj="${esc(r.id)}">Từ chối</button> `:'')+(r.approver&&(r.empId===ME.id||canEdit()||ME.role==='GD')?`<button class="sm" data-rm="${esc(r.id)}">Nhắc duyệt</button> `:'')+(r.empId===ME.id||canEdit()?`<button class="sm red" data-rc="${esc(r.id)}">Hủy</button>`:''):r.status==='Đã duyệt'&&canEdit()?`<button class="sm red" data-rc="${esc(r.id)}">Hủy</button>`:canEdit()?`<button class="sm red" data-rx="${esc(r.id)}">Xóa</button>`:'';
-const rqType=r=>`<span class="rqt" style="--c:${RQC[r.type]||'#1070BA'}">${esc(RQT[r.type]||r.type)}${r.half?' · nửa ngày':''}</span>`;
+const rqType=r=>`<span class="rqt" style="--c:${RQC[r.type]||'#1070BA'}">${esc(RQT[r.type]||r.type)}${r.half?' · nửa ngày':''}${+r.klDays>0?' · '+num(r.days-r.klDays)+' phép + '+num(r.klDays)+' không lương':''}</span>`;
 function rReq(){rqCalR();const f=$('rqF').value;const all=S.requests,L=all.filter(r=>!f||r.status===f).sort((a,b)=>b.from.localeCompare(a.from));
  const ym=todayISO().slice(0,7),pend=all.filter(r=>r.status==='Chờ duyệt').sort((a,b)=>a.from.localeCompare(b.from)),okM=all.filter(r=>r.status==='Đã duyệt'&&String(r.from).slice(0,7)===ym);
  $('rqKpi').innerHTML=[[pend.length,'Đơn chờ duyệt'],[okM.length,'Đã duyệt trong tháng'],[pend.filter(r=>r.type==='TC').length,'Tăng ca chờ duyệt'],[all.length,'Tổng số đơn']].map((k,i)=>`<div class="kpi${i===0&&k[0]?' hot':''}"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('');
@@ -1651,7 +1652,7 @@ function rReq(){rqCalR();const f=$('rqF').value;const all=S.requests,L=all.filte
  $('rqTbl').innerHTML=`<thead><tr><th>Nhân viên</th><th>Loại đơn</th><th>Từ ngày</th><th>Đến ngày</th><th class="n">Ngày / giờ</th><th>Lý do</th><th>Trạng thái</th><th></th></tr></thead><tbody>${L.map(r=>{const e=emp(r.empId);return `<tr><td><div class="who2">${e?av(e,30):''}<b>${esc(e?.name)}</b></div></td><td>${rqType(r)}</td><td>${vd(r.from)}${r.type==='TC'?' '+esc(r.tFrom)+'–'+esc(r.tTo):''}</td><td>${r.type==='TC'?'':vd(r.to)}</td><td class="n"><b>${dur(r)}</b></td><td>${esc(r.reason)}</td><td><span class="pill ${stc(r.status)}">${esc(r.status)}</span>${apLine(r)}</td><td style="white-space:nowrap"><button class="sm" data-rv="${esc(r.id)}">Xem đơn</button> ${rqAct(r)}</td></tr>`}).join('')||'<tr><td colspan="8" class="mute">Chưa có đơn.</td></tr>'}</tbody>`}
 $('rqF').onchange=rReq;$('rqAdd').onclick=()=>reqForm();
 $('v-don-nghi').addEventListener('click',e=>{const b=e.target.closest('#rqTbl button,#rqPend button');if(!b)return;if(!b)return;const r=S.requests.find(x=>x.id===(b.dataset.rv||b.dataset.rc||b.dataset.rx||b.dataset.rm));if(!r)return;
- if(b.dataset.rm){b.disabled=true;sync('remindRequest',{id:r.id},true).then(()=>toast('Đã gửi email nhắc '+(emp(r.approver)?.name||(S.approvers||[]).find(x=>x.id===r.approver)?.name||'người duyệt'))).catch(err=>toast(String(err&&err.message||err))).finally(()=>{b.disabled=false});return}
+ if(b.dataset.rm){b.disabled=true;sync('remindRequest',{id:r.id},true).then(res=>{const nm=emp(r.approver)?.name||(S.approvers||[]).find(x=>x.id===r.approver)?.name||'người duyệt';if(res&&res.mailError)modal(`<h3>Chưa gửi được email nhắc</h3><p>Đơn đã ghi nhận nhưng thư gửi tới <b>${esc(nm)}</b> không đi được.</p><p style="padding:12px;border-radius:12px;background:#fdeaea;color:#b42318;font-weight:700;word-break:break-word">${esc(res.mailError)}</p><p class="sub">Chụp khung này gửi người hỗ trợ.</p><div class="ft"><button class="pri" id="meX">Đóng</button></div>`),setTimeout(()=>{const x=$('meX');if(x)x.onclick=close},50);else toast('Đã gửi email nhắc '+nm)}).catch(err=>toast(String(err&&err.message||err))).finally(()=>{b.disabled=false});return}
  if(b.dataset.rv)viewReq(r);
  if(b.dataset.rc)ask(r.status==='Đã duyệt'?'Hủy đơn đã duyệt? Ký hiệu đã ghi vào bảng chấm công sẽ được xóa.':'Hủy đơn đang chờ duyệt?',()=>{if(r.status==='Đã duyệt')unwrite(r);r.status='Đã hủy';render();toast('Đã hủy đơn');sync('cancelRequest',{id:r.id},true).catch(()=>{})},'Hủy đơn');
  if(b.dataset.rx)ask('Xóa đơn này khỏi danh sách?',()=>{S.requests=S.requests.filter(q=>q.id!==r.id);render();sync('deleteRequest',{id:r.id},true).catch(()=>{})},'Xóa')});
@@ -1660,8 +1661,10 @@ function reqForm(){const act=S.employees.filter(e=>(!e.end||e.end>=todayISO())&&
  modal(`<h3>Tạo đơn</h3><div class="form" style="margin-top:12px">
  <label>Nhân viên *<select id="q_e">${act.map(e=>`<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('')}</select></label>
  <label>Loại đơn<select id="q_t">${Object.entries(RQT).map(([k,v])=>`<option value="${esc(k)}">${v}</option>`).join('')}</select></label>
+ <div class="full" id="q_lv"></div>
  <label><span id="q_fL">Từ ngày *</span><input type="date" id="q_f"></label><label id="q_toL">Đến ngày *<input type="date" id="q_to"></label><label id="q_tfL" hidden>Tăng ca từ<input type="time" id="q_tf" value="17:30"></label><label id="q_ttL" hidden>Đến<input type="time" id="q_tt" value="19:30"></label>
  <label style="grid-template-columns:auto 1fr;align-items:center;color:var(--ink)"><input type="checkbox" id="q_h" style="min-height:20px;width:20px"> Chỉ nghỉ nửa ngày (X-P)</label>
+ <label id="q_klL" class="full" hidden>Trong đó nghỉ không lương (ngày)<input type="number" id="q_kl" min="0" step="0.5" value="0"><span class="sub">Nghỉ liền một đợt: các ngày đầu tính phép năm, các ngày cuối tính không lương. Để 0 nếu nghỉ toàn bộ bằng phép năm.</span></label>
  <label id="q_hoL">Người nhận bàn giao<input id="q_ho"></label>
  <label class="full">Người duyệt (cấp trên) *<select id="q_ap"></select></label><div class="full" id="q_apw"></div>
  <label class="full"><span id="q_rL">Lý do *</span><textarea id="q_r"></textarea></label></div>
@@ -1669,6 +1672,8 @@ function reqForm(){const act=S.employees.filter(e=>(!e.end||e.end>=todayISO())&&
  <div class="ft"><button id="qC">Hủy</button><button class="pri" id="qS">Gửi đơn</button></div>`);
  const t=todayISO();$('q_f').value=t;$('q_to').value=t;
  const info=()=>{const r={empId:$('q_e').value,type:$('q_t').value,from:$('q_f').value,to:$('q_to').value||$('q_f').value,half:$('q_h').checked};
+  {const e0=emp(r.empId),w=$('q_lv');if(e0&&w){const dt=/^\d{4}-\d{2}-\d{2}$/.test(r.to)?r.to:todayISO(),y0=+dt.slice(0,4),m0=+dt.slice(5,7),l=leaveCalc(e0,new Date(Date.UTC(y0,m0,0)).toISOString().slice(0,10)),left=Math.max(0,l.left-l.pend),chip=(k,v,c)=>`<div style="flex:1;min-width:110px;padding:8px 12px;border-radius:12px;background:var(--bg2,#f1f5fa);border:1px solid var(--line)"><div class="sub" style="font-size:12px">${k}</div><b style="font-size:20px;color:${c||'inherit'}">${v}</b></div>`;
+   w.innerHTML=`<div class="sub" style="margin-bottom:4px">Phép năm ${y0} của <b>${esc(e0.name)}</b> (tích lũy đến hết tháng ${m0}, không ứng trước)</div><div style="display:flex;gap:8px;flex-wrap:wrap">${chip('Được nghỉ (tích lũy)',num(l.total+l.carry))}${chip('Đã nghỉ',num(l.used))}${l.pend?chip('Chờ duyệt',num(l.pend)):''}${chip('Còn được nghỉ',num(left),left>0?'#0a8f4e':'#b42318')}</div>`}}
   {const tmp=Object.assign({},r),sel=$('q_ap'),keep=sel.value;if(tmp.type==='TC'){tmp.to=tmp.from}else if(tmp.from&&(tmp.to||tmp.from)>=tmp.from){tmp.to=tmp.to||tmp.from;try{tmp.days=reqDays(tmp)}catch(_){}}
    const L=apCands(tmp),q=emp(r.empId),pref=(q&&q.mgr&&L.some(c=>c.id===q.mgr))?q.mgr:(L.find(c=>c.role==='GD')||L[0]||{}).id;
    sel.innerHTML=L.length?L.map(c=>`<option value="${esc(c.id)}">${esc(c.name)} · ${esc(({QL:'Quản lý',GD:'Giám đốc',HR:'Admin HR',NV:'Nhân viên'})[c.role]||c.role)}${c.title?' · '+esc(c.title):''}</option>`).join(''):'<option value="">Chưa có ai được phân quyền duyệt loại đơn này</option>';
@@ -1676,11 +1681,16 @@ function reqForm(){const act=S.employees.filter(e=>(!e.end||e.end>=todayISO())&&
   const tc=r.type==='TC';['q_toL','q_hoL'].forEach(i=>$(i).hidden=tc);$('q_h').parentElement.hidden=tc;['q_tfL','q_ttL'].forEach(i=>$(i).hidden=!tc);$('q_fL').textContent=tc?'Ngày tăng ca *':'Từ ngày *';$('q_rL').textContent=tc?'Nội dung công việc tăng ca *':'Lý do *';
   if(tc)return otInfo(r);
   $('q_h').disabled=r.type!=='P'||r.from!==r.to;if($('q_h').disabled)$('q_h').checked=r.half=false;
+  $('q_klL').hidden=r.type!=='P'||r.half;if($('q_klL').hidden)$('q_kl').value=0;r.klDays=r.type==='P'&&!r.half?(+$('q_kl').value||0):0;
   if(!r.from||r.to<r.from){$('q_info').innerHTML='<div class="warnbox">Khoảng ngày không hợp lệ.</div>';return null}
-  r.days=reqDays(r);const e=emp(r.empId);let h=`<p>Số ngày làm việc nghỉ: <b>${num(r.days)}</b></p>`;
-  let apErr='';if(r.type==='P'){const ry=r.to.slice(0,4),mo=+r.to.slice(5,7),asOf=new Date(Date.UTC(+ry,mo,0)).toISOString().slice(0,10),l=leaveCalc(e,asOf);const after=l.left-l.pend-r.days;
+  r.days=reqDays(r);const e=emp(r.empId);let h=`<p>Số ngày làm việc nghỉ: <b>${num(r.days)}</b>${r.klDays>0?` · gồm phép năm <b>${num(r.days-r.klDays)}</b> + không lương <b>${num(r.klDays)}</b>`:''}</p>`;
+  let apErr='';if(r.klDays>0){const ds=leaveDaysList(r.from,r.to,e);let acc=0;for(let i=ds.length-1;i>=0&&acc<r.klDays-1e-9;i--)acc+=wt(ds[i],e);
+   if(r.klDays<0||r.klDays>=r.days){apErr='Số ngày không lương phải nhỏ hơn tổng số ngày của đơn. Nếu nghỉ cả đợt không lương, hãy chọn loại đơn "Nghỉ không lương".'}
+   else if(Math.abs(acc-r.klDays)>1e-9){apErr='Số ngày không lương không khớp với các ngày làm việc cuối đơn (thứ Bảy có thể chỉ tính nửa ngày).'}
+   if(apErr)h+=`<div class="warnbox">${esc(apErr)}</div>`}
+  if(r.type==='P'&&!apErr){const ry=r.to.slice(0,4),mo=+r.to.slice(5,7),asOf=new Date(Date.UTC(+ry,mo,0)).toISOString().slice(0,10),l=leaveCalc(e,asOf);const paid=r.days-(r.klDays||0),after=l.left-l.pend-paid;
    h+=`<p class="sub">Phép năm đã tích lũy đến hết tháng ${mo}/${esc(ry)}: <b>${num(l.total+l.carry)}</b> ngày (gồm tồn năm trước ${num(l.carry)}); đã nghỉ: ${num(l.used)}; đang chờ duyệt: ${num(l.pend)}; còn được nghỉ: <b>${num(Math.max(0,l.left-l.pend))}</b>; sau đơn này: <b class="${after<0?'neg':''}">${num(after)}</b></p>`;
-   if(after<0){apErr=`Không được ứng phép năm: phép chỉ được nghỉ trong phạm vi đã tích lũy đến hết tháng ${mo}/${ry}. Đơn xin ${num(r.days)} ngày nhưng chỉ còn được nghỉ ${num(Math.max(0,l.left-l.pend))} ngày. Có thể đổi sang nghỉ không lương hoặc nghỉ việc riêng, hoặc chọn ngày nghỉ ở tháng sau khi phép đã tích lũy thêm.`;h+=`<div class="warnbox">${esc(apErr)}</div>`}}
+   if(after<0){apErr=`Không được ứng phép năm: phép chỉ được nghỉ trong phạm vi đã tích lũy đến hết tháng ${mo}/${ry}. Đơn có ${num(paid)} ngày phép năm nhưng chỉ còn được nghỉ ${num(Math.max(0,l.left-l.pend))} ngày.`;const need=Math.ceil((paid-Math.max(0,l.left-l.pend))*2)/2+(r.klDays||0);h+=`<div class="warnbox">${esc(apErr)} Có thể chuyển bớt sang nghỉ không lương: <button class="sm pri" type="button" data-autokl="${need}">Tự chia: ${num(need)} ngày không lương</button></div>`}}
   if(r.days===0)h+='<div class="warnbox">Khoảng chọn không có ngày làm việc nào.</div>';
   const ov=S.requests.find(x=>{if(x.empId!==r.empId||x.type==='TC'||!['Chờ duyệt','Đã duyệt'].includes(x.status)||x.from>r.to||x.to<r.from)return false;for(let d=(x.from>r.from?x.from:r.from),end=(x.to<r.to?x.to:r.to);d<=end;d=addD(d,1))if(wt(d,e)>0&&!HOL.has(d))return true;return false});if(ov)h+=`<div class="warnbox">Trùng với đơn ${vd(ov.from)} – ${vd(ov.to)} (${esc(ov.status)}).</div>`;
   if(!employed(e,r.from)||!employed(e,r.to))h+='<div class="warnbox">Có ngày nằm ngoài thời gian làm việc của nhân viên.</div>';
@@ -1698,27 +1708,29 @@ function reqForm(){const act=S.employees.filter(e=>(!e.end||e.end>=todayISO())&&
   const nt=nightOf(a,b)/60,rt=otRate(cat);
   $('q_info').innerHTML=`<p>Tăng ca <b>${num(h,2)} giờ</b> · ${catName(cat)} · hưởng ít nhất <b>${Math.round(rt*100)}%</b> lương giờ${nt?` · trong đó ${num(nt,2)} giờ ban đêm (cộng thêm 30% và 20%)`:''}.</p><p class="sub">Đã đăng ký tháng này: ${num(sum(r.from.slice(0,7)),2)}/${esc(o.maxMonth)} giờ; năm: ${num(sum(r.from.slice(0,4)),2)}/${esc(o.maxYear)} giờ. Đơn tăng ca do Giám đốc duyệt. Nhớ điểm danh khi kết thúc tăng ca.</p>${err?`<div class="warnbox">${esc(err)}</div>`:''}${(()=>{const lv=S.requests.find(q=>q.empId===r.empId&&q.type!=='TC'&&['Chờ duyệt','Đã duyệt'].includes(q.status)&&q.from<=r.from&&q.to>=r.from);return lv&&!err?`<div class="warnbox">Ngày này đang có đơn ${esc(RQT[lv.type].toLowerCase())} (${esc(lv.status.toLowerCase())}). Kiểm tra lại trước khi gửi.</div>`:''})()}`;
   return err?null:r};
- ['q_e','q_t','q_f','q_to','q_h','q_tf','q_tt','q_ap'].forEach(i=>$(i).addEventListener('change',info));info();
+ ['q_e','q_t','q_f','q_to','q_h','q_tf','q_tt','q_ap','q_kl'].forEach(i=>$(i).addEventListener('change',info));$('q_kl').addEventListener('input',info);$('q_info').addEventListener('click',ev=>{const b=ev.target.closest('[data-autokl]');if(b){$('q_kl').value=b.dataset.autokl;info()}});info();
  $('qC').onclick=close;$('qS').onclick=()=>{const r=info();if(!r)return;if(!$('q_ap').value){toast('Cần chọn người duyệt (cấp trên)');return}if(!$('q_r').value.trim()){toast(r.type==='TC'?'Cần ghi nội dung công việc':'Cần ghi lý do');return}if(!r.days){toast('Không có ngày làm việc để nghỉ');return}
-  Object.assign(r,{reason:$('q_r').value.trim(),handover:$('q_ho').value.trim(),approver:$('q_ap').value});close();S.requests.push(Object.assign({},r,{id:'tmp'+uidg(),status:'Chờ duyệt',created:todayISO(),written:[]}));render();toast('Đã gửi đơn, chờ duyệt');sync('createRequest',r,true).catch(()=>{})}}
+  Object.assign(r,{reason:$('q_r').value.trim(),handover:$('q_ho').value.trim(),approver:$('q_ap').value});close();S.requests.push(Object.assign({},r,{id:'tmp'+uidg(),status:'Chờ duyệt',created:todayISO(),written:[]}));render();toast('Đã gửi đơn, chờ duyệt');sync('createRequest',r,true).then(res=>{if(res&&res.mailError)toast('Đã gửi đơn nhưng chưa gửi được email nhắc: '+res.mailError)}).catch(()=>{})}}
 function code(r){return r.type==='P'?(r.half?'X-P':'P'):r.type}
+function klSplit(r,ds,e){const kl=+r.klDays||0,o={};let acc=0;for(let i=ds.length-1;i>=0;i--){let c=code(r);if(r.type==='P'&&kl>0&&acc<kl-1e-9){c='KL';acc+=wt(ds[i],e)}o[ds[i]]=c}return o}
 function decide(id,ok){const r=S.requests.find(x=>x.id===id);if(!r)return;
- const go=()=>{r.decided=todayISO();if(ok&&r.type==='TC'){r.status='Đã duyệt'}else if(ok){const e=emp(r.empId),ds=leaveDaysList(r.from,r.to,emp(r.empId)).filter(d=>!e||employed(e,d)),mk=S.marks[r.empId]=S.marks[r.empId]||{};ds.forEach(d=>mk[d]=code(r));r.written=ds;r.status='Đã duyệt'}else r.status='Từ chối';
+ const go=()=>{r.decided=todayISO();if(ok&&r.type==='TC'){r.status='Đã duyệt'}else if(ok){const e=emp(r.empId),ds=leaveDaysList(r.from,r.to,emp(r.empId)).filter(d=>!e||employed(e,d)),mk=S.marks[r.empId]=S.marks[r.empId]||{},cm=klSplit(r,ds,e);ds.forEach(d=>mk[d]=cm[d]);r.written=ds;r.status='Đã duyệt'}else r.status='Từ chối';
   render();toast(ok?'Đã duyệt và ghi vào bảng chấm công':'Đã từ chối');sync('decideRequest',{id,ok},true).catch(()=>{})};
- if(!ok)return go();const mk=S.marks[r.empId]||{};const clash=leaveDaysList(r.from,r.to,emp(r.empId)).filter(d=>mk[d]&&mk[d]!==code(r));
+ if(!ok)return go();const mk=S.marks[r.empId]||{};const ds0=leaveDaysList(r.from,r.to,emp(r.empId)),cm0=klSplit(r,ds0,emp(r.empId));const clash=ds0.filter(d=>mk[d]&&mk[d]!==cm0[d]);
  clash.length?ask(`Có ${clash.length} ngày đã có ký hiệu khác trên bảng chấm công (${clash.slice(0,4).map(vd).join(', ')}). Ghi đè?`,go,'Ghi đè và duyệt'):go()}
-function unwrite(r){const mk=S.marks[r.empId]||{};(r.written||[]).forEach(d=>{if(mk[d]===code(r))delete mk[d]})}
+function unwrite(r){const mk=S.marks[r.empId]||{},cm=klSplit(r,r.written||[],emp(r.empId));(r.written||[]).forEach(d=>{if(mk[d]===cm[d])delete mk[d]})}
 function reqPaper(r,word){const e=emp(r.empId)||{},c=S.company,d=(r.created||todayISO()),ot=r.type==='TC';
- const title=ot?'ĐƠN ĐĂNG KÝ LÀM THÊM GIỜ':'ĐƠN XIN '+String(RQT[r.type]||'NGHỈ PHÉP').toUpperCase();
+ const title=ot?'ĐƠN ĐĂNG KÝ LÀM THÊM GIỜ':'ĐƠN XIN NGHỈ PHÉP';
  const body=ot?`<p class="pi">Nay tôi làm đơn này đăng ký làm thêm giờ vào ngày ${vd(r.from)}, từ ${esc(r.tFrom)} đến ${esc(r.tTo)}, tổng cộng <b>${num(r.days,2)}</b> giờ (${esc(catName(otOf(r).cat).toLowerCase())}).</p><p class="pi">Nội dung công việc: ${esc(r.reason)}.</p><p class="pi">Tôi tự nguyện làm thêm giờ theo quy định tại Điều 107 Bộ luật Lao động năm 2019.</p>`
- :`<p class="pi">Nay tôi làm đơn này kính xin ${esc(((r.approver&&((emp(r.approver)||(S.approvers||[]).find(x=>x.id===r.approver)||{}).name))||c.approver))} cho tôi được nghỉ ${r.half?'nửa ngày ':''}từ ngày ${vd(r.from)} đến hết ngày ${vd(r.to)}, tổng cộng <b>${num(r.days)}</b> ngày làm việc.</p><p class="pi">Lý do: ${esc(r.reason)}.</p>`
+ :`<p class="pi">Nay tôi làm đơn này kính xin ${esc(((r.approver&&((emp(r.approver)||(S.approvers||[]).find(x=>x.id===r.approver)||{}).name))||c.approver))} cho tôi được ${esc(String(RQT[r.type]||'Nghỉ').toLowerCase())} ${r.half?'nửa ngày ':''}từ ngày ${vd(r.from)} đến hết ngày ${vd(r.to)}, tổng cộng <b>${num(r.days)}</b> ngày làm việc${+r.klDays>0?` (trong đó <b>${num(r.days-r.klDays)}</b> ngày nghỉ phép năm và <b>${num(r.klDays)}</b> ngày nghỉ không lương)`:''}.</p><p class="pi">Lý do: ${esc(r.reason)}.</p>`
  +(r.handover?`<p class="pi">Trong thời gian nghỉ, tôi đã bàn giao công việc cho: ${esc(r.handover)}.</p>`:'')
  +(r.type==='P'?(()=>{const l=leaveCalc(e);return `<p class="pi">Số ngày phép năm ${esc(lvY())} tôi được hưởng: ${num(l.total+l.carry)} ngày (gồm phép tồn ${num(l.carry)} ngày); đã nghỉ: ${num(l.used)} ngày.</p>`})():'');
- const dd=esc(d.slice(8,10)),mm=esc(d.slice(5,7));
- const sig=word?`<table style="width:100%;margin-top:18pt"><tr><td class="c"><b>NGƯỜI DUYỆT</b><br><i>(Ký, ghi rõ họ tên)</i></td><td class="c"><b>TRƯỞNG BỘ PHẬN</b><br><i>(Ký, ghi rõ họ tên)</i></td><td class="c"><b>NGƯỜI LÀM ĐƠN</b><br><i>(Ký, ghi rõ họ tên)</i><br><br><br><br><b>${esc(e.name)}</b></td></tr></table>`
- :`<div class="sig"><div><b>NGƯỜI DUYỆT</b><i>(Ký, ghi rõ họ tên)</i></div><div><b>TRƯỞNG BỘ PHẬN</b><i>(Ký, ghi rõ họ tên)</i></div><div><b>NGƯỜI LÀM ĐƠN</b><i>(Ký, ghi rõ họ tên)</i><div style="height:64px"></div><b>${esc(e.name)}</b></div></div>`;
- return `<div class="paper" id="paper"><table style="width:100%;border-collapse:collapse"><tr><td class="c" style="width:36%;vertical-align:top"><div class="cq">${esc(c.name)}</div><div style="width:40%;border-top:1px solid #000;margin:1px auto 0"></div></td><td class="c" style="vertical-align:top"><div class="qh">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div><div class="tn">Độc lập - Tự do - Hạnh phúc</div><div style="width:46%;border-top:1px solid #000;margin:1px auto 0"></div></td></tr>
- <tr><td class="c" style="font-size:13pt;padding-top:4pt">Bộ phận: ${esc(e.dept)}</td><td class="c" style="padding-top:8pt"><i>${esc(c.city)}, ngày ${dd} tháng ${mm} năm ${esc(d.slice(0,4))}</i></td></tr></table>
+ const dd=esc(d.slice(8,10)),mm=esc(+d.slice(5,7)<3?d.slice(5,7):String(+d.slice(5,7)));
+ const apO=(r.approver&&(emp(r.approver)||(S.approvers||[]).find(x=>x.id===r.approver)))||null,apN=esc(apO?apO.name:''),mgO=e.mgr?emp(e.mgr):null,mgN=esc(mgO?mgO.name:'');
+ const sig=word?`<table style="width:100%;margin-top:18pt"><tr><td class="c"><b>NGƯỜI DUYỆT</b><br><i>(Ký, ghi rõ họ tên)</i><br><br><br><br><b>${apN}</b></td><td class="c"><b>TRƯỞNG BỘ PHẬN</b><br><i>(Ký, ghi rõ họ tên)</i><br><br><br><br><b>${mgN}</b></td><td class="c"><b>NGƯỜI LÀM ĐƠN</b><br><i>(Ký, ghi rõ họ tên)</i><br><br><br><br><b>${esc(e.name)}</b></td></tr></table>`
+ :`<div class="sig"><div><b>NGƯỜI DUYỆT</b><i>(Ký, ghi rõ họ tên)</i><div style="height:64px"></div><b>${apN}</b></div><div><b>TRƯỞNG BỘ PHẬN</b><i>(Ký, ghi rõ họ tên)</i><div style="height:64px"></div><b>${mgN}</b></div><div><b>NGƯỜI LÀM ĐƠN</b><i>(Ký, ghi rõ họ tên)</i><div style="height:64px"></div><b>${esc(e.name)}</b></div></div>`;
+ return `<div class="paper" id="paper"><table style="width:100%;border-collapse:collapse"><tr><td class="c" style="width:38%;vertical-align:top"><div class="cq">${esc(c.name)}</div><div style="width:36%;border-top:1px solid #000;margin:1px auto 0"></div></td><td class="c" style="vertical-align:top"><div class="qh">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div><div class="tn"><u>Độc lập - Tự do - Hạnh phúc</u></div><div style="padding-top:10pt"><i>${esc(c.city)}, ngày ${dd} tháng ${mm} năm ${esc(d.slice(0,4))}</i></div></td></tr>
+ </table>
  <h4>${esc(title)}</h4>
  <p class="c" style="margin:0 0 10pt"><b>Kính gửi:</b> ${esc(c.approver)} ${esc(c.name)}</p>
  <p class="pi">Tôi tên là: <b>${esc(e.name)}</b>; Mã nhân viên: ${esc(e.code)}.</p>
@@ -1729,7 +1741,7 @@ function reqPaper(r,word){const e=emp(r.empId)||{},c=S.company,d=(r.created||tod
  <p style="font-size:11pt;margin-top:14pt;text-indent:0"><i>Trạng thái: ${esc(r.status)}${r.decided?' ngày '+vd(r.decided):''}</i></p></div>`}
 function viewReq(r){modal(reqPaper(r)+`<div class="ft"><button id="pC">Đóng</button><button id="pW">Tải file Word (.doc)</button><button class="pri" id="pP">In</button></div>`,true);
  $('pC').onclick=close;$('pP').onclick=doPrint;
- $('pW').onclick=()=>saveFile('Don_nghi_'+(emp(r.empId)?.name||'').split(' ').join('_')+'_'+r.from+'.doc',`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>@page{size:A4;margin:20mm 15mm 20mm 30mm}body{font-family:'Times New Roman';font-size:14pt;line-height:130%;text-align:justify}p{margin:0 0 6pt}p.pi{text-indent:1cm}td{vertical-align:top;font-size:13pt}.c{text-align:center}.qh{font-weight:bold;font-size:12pt;white-space:nowrap}.cq{font-weight:bold;font-size:13pt}.cq{text-transform:uppercase}.tn{font-weight:bold;font-size:14pt}h4{text-align:center;font-size:14pt;margin:20pt 0 6pt}</style></head><body>${reqPaper(r,true)}</body></html>`,'application/msword')}
+ $('pW').onclick=()=>saveFile('Don_nghi_'+(emp(r.empId)?.name||'').split(' ').join('_')+'_'+r.from+'.doc',`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>@page{size:A4;margin:20mm 20mm 20mm 30mm}body{font-family:'Times New Roman';font-size:14pt;line-height:130%;text-align:justify}p{margin:0 0 6pt}p.pi{text-indent:1cm}td{vertical-align:top;font-size:13pt}.c{text-align:center}.qh{font-weight:bold;font-size:13pt;white-space:nowrap}.cq{font-weight:bold;font-size:13pt}.cq{text-transform:uppercase}.tn{font-weight:bold;font-size:14pt}h4{text-align:center;font-size:14pt;margin:20pt 0 6pt}</style></head><body>${reqPaper(r,true)}</body></html>`,'application/msword')}
 function doPrint(){try{window.print()}catch(e){toast('Khung xem này không cho in. Hãy tải file Word hoặc mở bản HTML trên máy để in.')}}
 
 /* ---------- tổng hợp phép ---------- */
@@ -2396,6 +2408,11 @@ function admForm(x,preRole){const n=!x;x=x?Object.assign({},x):{id:'',name:'',co
   Object.assign(x,{name:g('name'),email:g('email'),code:g('code').toUpperCase(),role:g('role'),sys:'1',title:g('role')==='XEM'?'Tài khoản chỉ xem':g('role')==='GD'?'Giám đốc':'Admin HR'});if(pin)x.newPin=pin;
   sync('saveEmployee',x,true).then(r=>{if(r&&r.pin)modal(`<h3>Đã tạo tài khoản</h3><p>Mã đăng nhập <b>${esc(x.code)}</b> – PIN: <b style="font-size:22px">${esc(r.pin)}</b></p><p class="sub">Ghi lại và gửi riêng. Người dùng nên tự đổi PIN sau lần đăng nhập đầu.</p><div class="ft"><button id="aB">Về danh sách</button></div>`)||($('aB').onclick=admList);else{toast('Đã lưu');admList()}}).catch(e=>{E.textContent=e.message})}}
 $('admBtn').onclick=admList;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#tm_go');if(!b)return;const to=($('tm_to').value||'').trim(),R=$('tm_res');
+ if(!/^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]+$/.test(to)){R.innerHTML='<div class="warnbox">Nhập email hợp lệ.</div>';return}
+ b.disabled=true;R.innerHTML='<div class="sub">Đang gửi…</div>';
+ sync('testMail',{to},true).then(r=>{R.innerHTML=r&&r.mailError?'<div class="warnbox"><b>Không gửi được:</b> '+esc(r.mailError)+'</div>':'<div class="warnbox" style="background:#e6f8f0;border-color:#16a34a;color:#0b6b3a">Đã gửi thư thử tới <b>'+esc(to)+'</b>. Kiểm tra hộp thư (cả mục Spam). Nếu không thấy, báo người hỗ trợ.</div>'}).catch(err=>{R.innerHTML='<div class="warnbox"><b>Không gửi được:</b> '+esc(String(err&&err.message||err))+'</div>'}).finally(()=>{b.disabled=false})});
+
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-addmail]');if(!b)return;e.preventDefault();const id=b.dataset.addmail,x=(S.sys||[]).find(z=>z.id===id),y=(S.employees||[]).find(z=>z.id===id);if(x)admForm(x);else if(y)empForm(y)},true);
 document.addEventListener('click',e=>{const a=e.target.closest('[data-ph]');if(!a)return;e.preventDefault();const w=window.open('about:blank','_blank');call('photoUrl',{path:a.dataset.ph}).then(r=>{if(w&&/^https?:/.test(r.url))w.location.href=r.url}).catch(x=>{if(w)w.close();toast(x.message)})});
 (async()=>{let t=null;try{t=JSON.parse(sGet('mtbuild-tk')||'null')}catch(e){}
