@@ -656,7 +656,7 @@ function empForm(e){const n=!e;e=e?Object.assign({},e):{id:'',role:'NV',code:'',
   {const b=g('bhxhNo').replace(/[^0-9]/g,'');if(b&&b.length!==10&&b.length!==12){toast('Mã số BHXH phải đủ 10 hoặc 12 chữ số (đang có '+b.length+')');return}}
   if(g('bhxhFrom')&&g('bhxhTo')&&g('bhxhTo')<g('bhxhFrom')){toast('Ngày kết thúc đóng BHXH trước ngày tham gia');return}
   if(g('dob')&&g('dob')>new Date().toISOString().slice(0,10)){toast('Ngày sinh không được ở tương lai');return}
-  Object.assign(e,{dob:g('dob'),hometown:g('hometown'),bhxhFrom:g('bhxhFrom'),bhxhTo:g('bhxhTo'),code:g('code'),name:g('name'),dept:g('dept'),title:g('title'),start:g('start'),end:g('end'),base:+g('base'),adj:+g('adj')||0,carry:+g('carry')||0,salary:+g('salary')||0,allowTax:+g('allowTax')||0,allowFree:+g('allowFree')||0,insSalary:+g('insSalary')||+g('salary')||0,bhxhNo:g('bhxhNo').replace(/[^0-9]/g,''),deps:+g('deps')||0,note:g('note'),role:g('role'),cdv:g('cdv')});
+  Object.assign(e,{dob:g('dob'),hometown:g('hometown'),bhxhFrom:g('bhxhFrom'),bhxhTo:g('bhxhTo'),code:g('code'),name:g('name'),dept:g('dept'),title:g('title'),start:g('start'),end:g('end'),base:+g('base'),adj:+g('adj')||0,carry:+g('carry')||0,salary:+g('salary')||0,allowTax:+g('allowTax')||0,allowFree:+g('allowFree')||0,insSalary:g('insSalary')===''?(n?+g('salary')||0:0):(+g('insSalary')||0),bhxhNo:g('bhxhNo').replace(/[^0-9]/g,''),deps:+g('deps')||0,note:g('note'),role:g('role'),cdv:g('cdv')});
   if(n&&$('f_pin').value){if(!pinOk($('f_pin').value)){toast('PIN chưa đúng quy tắc: '+PINRULE);return}e.newPin=$('f_pin').value}
   if(e.insSalary&&e.insSalary<S.pay.minWage)toast('Lưu ý: lương đóng BH thấp hơn lương tối thiểu vùng');
   close();sync('saveEmployee',e,true).then(r=>{const nid=e.id||(r&&r.id);if(pImg!==undefined&&nid)setAv(nid,pImg);if(r&&r.pin)modal(`<h3>Đã thêm nhân viên</h3><p>PIN đăng nhập của ${esc(e.name)}: <b style="font-size:24px">${esc(r.pin)}</b></p><p class="sub">Ghi lại và gửi riêng cho nhân viên.</p><div class="ft"><button class="pri" onclick="document.getElementById('ov').classList.remove('on')">Đóng</button></div>`);else toast('Đã lưu hồ sơ')}).catch(()=>{});}}
@@ -792,7 +792,7 @@ function insRows(y,m){const P=S.pay,ms=y+'-'+String(m).padStart(2,'0');
   const dn=[r(p.b1,P.dnBhxh),r(p.b1,P.dnBhyt),r(p.b2,P.dnBhtn)],ld=[r(p.b1,P.bhxh),r(p.b1,P.bhyt),r(p.b2,P.bhtn)];
   const w=p.w,notes=[];if(e.start&&e.start.slice(0,7)===ms)notes.push('Tăng mới từ '+vd(e.start).slice(0,5));if(e.end&&e.end.slice(0,7)===ms)notes.push('Giảm từ '+vd(addD(e.end,1)).slice(0,5)+' (nghỉ việc)');
   if(p.noIns)notes.push(w.TS>0?'Nghỉ thai sản – không đóng':'Không làm việc, không hưởng lương ≥ '+P.unpaidLimit+' ngày – không đóng');
-  if(!p.noIns&&(+e.insSalary||0)<P.minWage)notes.push('Lương đóng thấp hơn lương tối thiểu vùng');if(!e.bhxhNo)notes.push('Thiếu mã số BHXH');
+  if(!p.noIns&&!(+e.insSalary>0))notes.push('Không đóng BHXH (mức đóng = 0)');else if(!p.noIns&&(+e.insSalary||0)<P.minWage)notes.push('Lương đóng thấp hơn lương tối thiểu vùng');if(!e.bhxhNo&&+e.insSalary>0)notes.push('Thiếu mã số BHXH');
   return{e,base:p.noIns?0:(+e.insSalary||0),b1:p.b1||0,dn,ld,tot:[dn[0]+ld[0],dn[1]+ld[1],dn[2]+ld[2]],notes}}).filter(Boolean)}
 function insDue(y,m){return insRows(y,m).reduce((a,x)=>a+x.tot[0]+x.tot[1]+x.tot[2],0)}
 const insPaidOf=ms=>(S.insPaid||[]).find(a=>a.month===ms)||{paid:0,note:''};
