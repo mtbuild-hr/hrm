@@ -377,24 +377,42 @@ button.sm{font-weight:600}
 @media(max-width:900px){#inKpi{grid-template-columns:1fr 1fr}}
 
 /* ---- bảng rộng: ghim tiêu đề + cột tên khi cuộn ---- */
-main .scroll{overflow:auto;max-height:calc(100vh - 130px);overscroll-behavior:contain}
+main .scroll{overflow:auto;max-height:calc(100vh - 130px);overscroll-behavior-x:contain;overscroll-behavior-y:auto}
+input[type=number]{-moz-appearance:textfield}
+.eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.92;display:flex;align-items:center;gap:10px;margin-bottom:6px}.eyebrow:before{content:"";width:34px;height:2px;background:var(--hot)}
+#inCsv,#cdCsv,#pyCsv{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:700;box-shadow:0 8px 18px -8px rgba(255,106,0,.7)}
+#inKpi{display:grid;grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:0;align-items:stretch;background:none;border:0}
+#inKpi .kpi{border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:2px}
+#inKpi .kl{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--brand)}
+#inKpi .ks{font-size:12px;color:var(--mute);min-height:30px}
+#inKpi .kb{font-family:var(--serif);font-size:clamp(24px,3vw,34px);font-weight:600;line-height:1.15;margin:4px 0}
+#inKpi .kb small{font-size:.5em;font-weight:500;margin-left:4px;color:var(--mute)}
+#inKpi .kpi.org{background:light-dark(#fff1e6,#3a2514);border-color:#ffd2ad}#inKpi .kpi.org .kl{color:var(--hot)}
+#inKpi .kpi.res .kb{color:var(--hot)}
+#inKpi .op{align-self:center;width:26px;height:26px;margin:0 -2px;z-index:2;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--brand);box-shadow:0 2px 6px rgba(10,60,110,.15)}
+#inKpi .sp{display:flex;height:9px;border-radius:6px;overflow:hidden;gap:2px;margin:8px 0 6px}#inKpi .sp i{display:block;height:100%}
+#inKpi .lg{display:flex;justify-content:space-between;gap:8px;font-size:12px;align-items:center}#inKpi .lg b{font-size:13px;display:inline;font-family:inherit}
+@media(max-width:900px){#inKpi{grid-template-columns:1fr 1fr;gap:12px}#inKpi .op{display:none}}
+
 main .scroll>table thead th{position:sticky;top:0;z-index:5}
 main .scroll>table thead tr:nth-child(2) th{top:var(--h1,44px);z-index:5}
 #tsTbl thead th{position:sticky;top:0;z-index:5}
 #tsTbl thead th.nm{z-index:7;left:0}
 #pyTbl td:first-child,#pyTbl th:first-child,#lvMon td:first-child,#lvMon th:first-child,
-#lvTbl td:nth-child(-n+2),#lvTbl th:nth-child(-n+2),#inTbl td:nth-child(-n+2),#inTbl th:nth-child(-n+2),
+#lvTbl td:nth-child(-n+2),#lvTbl th:nth-child(-n+2),#inTbl td:first-child,#inTbl th:first-child,
 #cdPeople td:nth-child(-n+2),#cdPeople th:nth-child(-n+2){position:sticky;z-index:3}
 #pyTbl td:first-child,#pyTbl th:first-child,#lvMon td:first-child,#lvMon th:first-child{left:0;min-width:180px}
-#lvTbl td:nth-child(1),#lvTbl th:nth-child(1),#inTbl td:nth-child(1),#inTbl th:nth-child(1),#cdPeople td:nth-child(1),#cdPeople th:nth-child(1){left:0;min-width:46px;width:46px}
-#lvTbl td:nth-child(2),#lvTbl th:nth-child(2),#inTbl td:nth-child(2),#inTbl th:nth-child(2),#cdPeople td:nth-child(2),#cdPeople th:nth-child(2){left:46px;min-width:190px}
-#pyTbl thead th:first-child,#lvMon thead th:first-child,#lvTbl thead th:nth-child(-n+2),#inTbl thead th:nth-child(-n+2),#cdPeople thead th:nth-child(-n+2){z-index:8}
-#pyTbl tbody td:first-child,#lvMon tbody td:first-child,#lvTbl tbody td:nth-child(-n+2),#inTbl tbody td:nth-child(-n+2),#cdPeople tbody td:nth-child(-n+2){background:var(--bg)}
-#pyTbl tbody tr:nth-child(even) td:first-child,#lvMon tbody tr:nth-child(even) td:first-child,#lvTbl tbody tr:nth-child(even) td:nth-child(-n+2),#inTbl tbody tr:nth-child(even) td:nth-child(-n+2),#cdPeople tbody tr:nth-child(even) td:nth-child(-n+2){background:color-mix(in srgb,var(--panel2) 70%,var(--bg))}
-#pyTbl td:first-child,#lvMon td:first-child,#lvTbl td:nth-child(2),#inTbl td:nth-child(2),#cdPeople td:nth-child(2){box-shadow:7px 0 8px -6px rgba(10,60,110,.28)}
+#lvTbl td:nth-child(1),#lvTbl th:nth-child(1),#cdPeople td:nth-child(1),#cdPeople th:nth-child(1){left:0;min-width:46px;width:46px}
+#lvTbl td:nth-child(2),#lvTbl th:nth-child(2),#cdPeople td:nth-child(2),#cdPeople th:nth-child(2){left:46px;min-width:190px}
+#pyTbl thead th:first-child,#lvMon thead th:first-child,#lvTbl thead th:nth-child(-n+2),#inTbl thead th:first-child,#cdPeople thead th:nth-child(-n+2){z-index:8}
+#pyTbl tbody td:first-child,#lvMon tbody td:first-child,#lvTbl tbody td:nth-child(-n+2),#inTbl tbody td:first-child,#cdPeople tbody td:nth-child(-n+2){background:var(--bg)}
+#pyTbl tbody tr:nth-child(even) td:first-child,#lvMon tbody tr:nth-child(even) td:first-child,#lvTbl tbody tr:nth-child(even) td:nth-child(-n+2),#inTbl tbody tr:nth-child(even) td:first-child,#cdPeople tbody tr:nth-child(even) td:nth-child(-n+2){background:color-mix(in srgb,var(--panel2) 70%,var(--bg))}
+#pyTbl td:first-child,#lvMon td:first-child,#lvTbl td:nth-child(2),#cdPeople td:nth-child(2){box-shadow:7px 0 8px -6px rgba(10,60,110,.28)}
 #pyTbl tr.tot td,#lvTbl tr.tot td,#inTbl tr.tot td,#cdPeople tr.tot td{position:sticky;bottom:0;z-index:4}
-#pyTbl tr.tot td:first-child,#inTbl tr.tot td:nth-child(-n+2),#lvTbl tr.tot td:nth-child(-n+2),#cdPeople tr.tot td:nth-child(-n+2){z-index:6}
+#pyTbl tr.tot td:first-child,#inTbl tr.tot td:first-child,#lvTbl tr.tot td:nth-child(-n+2),#cdPeople tr.tot td:nth-child(-n+2){z-index:6}
 #inTbl thead tr:nth-child(2) th,#lvTbl thead tr:nth-child(2) th,#cdPeople thead tr:nth-child(2) th{left:auto;min-width:0;width:auto;box-shadow:none;z-index:5;position:sticky}
+#inTbl td:first-child,#inTbl th:first-child{left:0;min-width:240px}
+#inTbl td:first-child{box-shadow:7px 0 8px -6px rgba(10,60,110,.28)}
 #v-quy-tac .grid2{grid-template-columns:minmax(0,1fr)}#v-quy-tac .form{max-width:980px}#v-quy-tac #apNote{max-width:980px}
 #apTbl td:last-child{min-width:260px}
 /* ---- thẻ biểu đồ ---- */
@@ -546,8 +564,10 @@ window.addEventListener('unhandledrejection',function(e){window.__err(String(e.r
 </section>
 
 <section id="v-bao-hiem">
- <div class="row between head"><div><h2 id="inTitle">Bảo hiểm</h2><div class="sub" id="inOffice"></div></div><div class="row"><select id="inMonth" aria-label="Tháng"></select><button id="inCsv">Xuất ra Google Sheet</button></div></div>
+ <div class="row between head"><div><div class="eyebrow">Công ty TNHH MT Build · Báo cáo bảo hiểm</div><h2 id="inTitle">Bảo hiểm</h2><div class="sub" id="inOffice"></div></div><div class="row"><select id="inMonth" aria-label="Tháng"></select><button id="inCsv">Xuất ra Google Sheet</button></div></div>
  <div class="kpis" id="inKpi"></div>
+ <div class="vz"><div class="panel"><h3>Ai đóng bảo hiểm</h3><div class="sub">Tỷ trọng số tiền phải nộp tháng này</div><div id="inDonut"></div></div><div class="panel"><h3>Theo từng loại bảo hiểm</h3><div class="sub">Phần doanh nghiệp chịu và phần người lao động chịu</div><div id="inBars"></div></div></div>
+ <h3 style="margin-top:6px">Chi tiết từng nhân viên</h3><div class="sub">Mức đóng tính theo lương đóng BHXH kê khai riêng cho từng tháng.</div>
  <div class="scroll"><table id="inTbl" class="ins"></table></div>
  <label style="margin-top:12px">Ghi chú nộp tiền tháng này (số ủy nhiệm chi, ngày nộp…)<input id="inNote" placeholder="VD: UNC số 125 ngày 20/11/2026"></label>
  <p class="note">Mức đóng tính trên tiền lương đóng BHXH khai trong hồ sơ nhân viên, có áp trần (mục Quy tắc &amp; dữ liệu). Tỷ lệ mặc định: người sử dụng lao động 21,5% (BHXH 17,5% gồm hưu trí và tử tuất 14%, ốm đau thai sản 3%, TNLĐ-BNN 0,5%; BHYT 3%; BHTN 1%), người lao động 10,5% (BHXH 8%, BHYT 1,5%, BHTN 1%). Tháng nào người lao động không làm việc và không hưởng lương từ 14 ngày làm việc trở lên thì không đóng. Chênh lệch được cộng dồn từ tháng đầu tiên trong năm có nhập số đã nộp (tháng trước đó coi như đã đủ).</p>
@@ -1029,15 +1049,20 @@ const insPaidOf=ms=>(S.insPaid||[]).find(a=>a.month===ms)||{paid:0,note:''};
 /* Chênh lệch nối tiếp từ tháng 1: còn thiếu (+) hoặc nộp thừa (−) chuyển sang tháng sau */
 function insChain(y,m){let prev=0,res=null;const rec=(S.insPaid||[]).map(a=>a.month).filter(x=>x.slice(0,4)===String(y)).sort(),st=rec.length?Math.min(+rec[0].slice(5),m):m;for(let i=st;i<=m;i++){const ms=y+'-'+String(i).padStart(2,'0'),due=insDue(y,i),pd=+insPaidOf(ms).paid||0;res={due,prev,paid:pd,diff:due+prev-pd};prev=res.diff}return res}
 function rIns(){if(!inM)inM=curMonth();$('inMonth').innerHTML=monthOpts(inM);const y=S.year,m=inM,ms=y+'-'+String(m).padStart(2,'0'),P=S.pay;lockBar($('inTbl').parentElement,ms);snapBar($('inTbl').parentElement,ms);
- $('inTitle').textContent='Bảo hiểm tháng '+m+'/'+y;$('inOffice').textContent='Nơi nộp: '+(S.company.bhxhOffice||'Bảo hiểm xã hội cơ sở');
+ $('inTitle').textContent='Bảo hiểm tháng '+m+'/'+y;
  const R=insRows(y,m),ch=insChain(y,m),pp=insPaidOf(ms),T=k=>R.reduce((a,x)=>a+k(x),0),sum=a=>a[0]+a[1]+a[2];
+ $('inOffice').textContent='Nơi nộp: '+(S.company.bhxhOffice||'Bảo hiểm xã hội cơ sở')+' · '+R.filter(x=>x.base).length+' người đóng BHXH · quỹ lương đóng '+money(T(x=>x.base))+' đ';
  const sig=v=>v>0?'Còn thiếu '+money(v):v<0?'Nộp thừa '+money(-v):'Đủ';
- $('inKpi').innerHTML=`<div class="kpi"><b>${money(ch.due)}</b><span>Phải nộp tháng này (32%)</span></div><div class="kpi"><b class="${ch.prev>0?'neg':''}">${money(ch.prev)}</b><span>Thiếu (+) / thừa (−) tháng trước</span></div><div class="kpi"><input id="inPaid" type="number" min="0" step="1000" value="${pp.paid||''}" placeholder="Nhập số đã nộp" style="width:100%;font-size:20px;font-weight:700"><span>Công ty đã nộp trong tháng</span></div><div class="kpi"><b class="${ch.diff>0?'neg':'okc'}">${money(Math.abs(ch.diff))}</b><span>Chênh lệch: ${sig(ch.diff)}</span></div>`;
+ {const dnS=T(x=>sum(x.dn)),ldS=T(x=>sum(x.ld)),pt=Math.round(dnS/((dnS+ldS)||1)*100);
+ $('inKpi').innerHTML=`<div class="kpi"><span class="kl">Phải nộp tháng này</span><span class="ks">${num(P.dnBhxh+P.dnBhyt+P.dnBhtn+P.bhxh+P.bhyt+P.bhtn,1)}% lương đóng BHXH</span><div class="kb">${money(ch.due)}<small>đ</small></div><div class="sp"><i style="width:${pt}%;background:var(--brand)"></i><i style="flex:1;background:var(--hot)"></i></div><div class="lg"><span><i class="dt" style="background:var(--brand)"></i>Doanh nghiệp chịu</span><span><b>${money(dnS)}</b> · ${pt}%</span></div><div class="lg"><span><i class="dt" style="background:var(--hot)"></i>Người lao động chịu</span><span><b>${money(ldS)}</b> · ${100-pt}%</span></div></div><span class="op">+</span><div class="kpi"><span class="kl">Thiếu / thừa tháng trước</span><span class="ks">Thiếu (+) / thừa (−), cộng dồn từ các tháng trước</span><div class="kb ${ch.prev>0?'neg':''}">${money(ch.prev)}<small>đ</small></div></div><span class="op">−</span><div class="kpi org"><span class="kl">Công ty đã nộp</span><span class="ks">Nhập số tiền đã nộp cho cơ quan BHXH</span><input id="inPaid" type="number" min="0" step="1000" value="${pp.paid||''}" placeholder="Nhập số đã nộp" style="width:100%;font-size:16px;font-weight:700;margin-top:6px"></div><span class="op">=</span><div class="kpi res"><span class="kl">Chênh lệch</span><span class="ks">${sig(ch.diff)}</span><div class="kb ${ch.diff<0?'okc':''}">${money(Math.abs(ch.diff))}<small>đ</small></div><div class="ks">${ch.diff>0?'Cần nộp thêm cho cơ quan BHXH':ch.diff<0?'Nộp thừa, trừ vào kỳ sau':'Đã nộp đủ'}</div></div>`}
  const pct=(a,b)=>`<th class="n">${a}<br>(${num(b,1)}%)</th>`;
- $('inTbl').innerHTML=`<thead><tr><th rowspan="2" class="n">STT</th><th rowspan="2">Họ và tên</th><th rowspan="2">Chức vụ</th><th rowspan="2">Mã số BHXH</th><th rowspan="2" class="n">Mức lương đóng</th><th colspan="4" class="grp g1">Người sử dụng lao động chịu (${num(P.dnBhxh+P.dnBhyt+P.dnBhtn,1)}%)</th><th colspan="4" class="grp g2">Người lao động chịu (${num(P.bhxh+P.bhyt+P.bhtn,1)}%)</th><th colspan="4" class="grp g3">Tổng nộp cho cơ quan BHXH (${num(P.dnBhxh+P.dnBhyt+P.dnBhtn+P.bhxh+P.bhyt+P.bhtn,1)}%)</th><th rowspan="2">Ghi chú</th></tr>
+ $('inTbl').innerHTML=`<thead><tr><th rowspan="2">Nhân viên</th><th rowspan="2">Mã số BHXH</th><th rowspan="2" class="n">Mức lương đóng</th><th colspan="4" class="grp g1">Người sử dụng lao động chịu (${num(P.dnBhxh+P.dnBhyt+P.dnBhtn,1)}%)</th><th colspan="4" class="grp g2">Người lao động chịu (${num(P.bhxh+P.bhyt+P.bhtn,1)}%)</th><th colspan="4" class="grp g3">Tổng nộp cho cơ quan BHXH (${num(P.dnBhxh+P.dnBhyt+P.dnBhtn+P.bhxh+P.bhyt+P.bhtn,1)}%)</th><th rowspan="2">Ghi chú</th></tr>
  <tr>${pct('BHXH',P.dnBhxh)}${pct('BHYT',P.dnBhyt)}${pct('BHTN',P.dnBhtn)}<th class="n">Cộng</th>${pct('BHXH',P.bhxh)}${pct('BHYT',P.bhyt)}${pct('BHTN',P.bhtn)}<th class="n">Cộng</th>${pct('BHXH',P.dnBhxh+P.bhxh)}${pct('BHYT',P.dnBhyt+P.bhyt)}${pct('BHTN',P.dnBhtn+P.bhtn)}<th class="n">Cộng</th></tr></thead>
- <tbody>${R.map((x,i)=>`<tr><td class="n">${i+1}</td><td><b>${esc(x.e.name)}</b></td><td>${esc(x.e.title)}</td><td>${x.e.bhxhNo?esc(x.e.bhxhNo):'<span class="neg">Chưa có</span>'}</td><td class="n">${(canEdit()&&!((S.snaps||{})[ms]||{}).locked)?`<input type="number" class="decl" data-decl="${esc(x.e.id)}" min="0" step="1000" value="${esc(+x.e.insSalary||0)}" title="Mức lương đóng BHXH kê khai riêng cho tháng này" style="width:118px;text-align:right">${x.base!==(+x.e.insSalary||0)?`<div class="sub">tính: ${money(x.base)}</div>`:''}`:money(x.base)}</td>${x.dn.map(v=>`<td class="n">${money(v)}</td>`).join('')}<td class="n"><b>${money(sum(x.dn))}</b></td>${x.ld.map(v=>`<td class="n">${money(v)}</td>`).join('')}<td class="n"><b>${money(sum(x.ld))}</b></td>${x.tot.map(v=>`<td class="n">${money(v)}</td>`).join('')}<td class="n"><b>${money(sum(x.tot))}</b></td><td class="sub">${esc(x.notes.join('; '))}</td></tr>`).join('')||'<tr><td colspan="19" class="mute">Không có nhân viên tham gia trong tháng.</td></tr>'}
- <tr class="tot"><td></td><td>Cộng (${R.filter(x=>x.base).length} người đóng)</td><td></td><td></td><td class="n">${money(T(x=>x.base))}</td>${[0,1,2].map(i=>`<td class="n">${money(T(x=>x.dn[i]))}</td>`).join('')}<td class="n">${money(T(x=>sum(x.dn)))}</td>${[0,1,2].map(i=>`<td class="n">${money(T(x=>x.ld[i]))}</td>`).join('')}<td class="n">${money(T(x=>sum(x.ld)))}</td>${[0,1,2].map(i=>`<td class="n">${money(T(x=>x.tot[i]))}</td>`).join('')}<td class="n">${money(T(x=>sum(x.tot)))}</td><td></td></tr></tbody>`;
+ <tbody>${R.map((x,i)=>`<tr><td><div class="who">${av(x.e,32)}<div><b>${esc(x.e.name)}</b><div class="sub">${esc(x.e.title||'')}</div></div></div></td><td>${x.e.bhxhNo?esc(x.e.bhxhNo):'<span class="neg">Chưa có</span>'}</td><td class="n">${(canEdit()&&!((S.snaps||{})[ms]||{}).locked)?`<input type="number" class="decl" data-decl="${esc(x.e.id)}" min="0" step="1000" value="${esc(+x.e.insSalary||0)}" title="Mức lương đóng BHXH kê khai riêng cho tháng này" style="width:118px;text-align:right">${x.base!==(+x.e.insSalary||0)?`<div class="sub">tính: ${money(x.base)}</div>`:''}`:money(x.base)}</td>${x.dn.map(v=>`<td class="n">${money(v)}</td>`).join('')}<td class="n"><b>${money(sum(x.dn))}</b></td>${x.ld.map(v=>`<td class="n">${money(v)}</td>`).join('')}<td class="n"><b>${money(sum(x.ld))}</b></td>${x.tot.map(v=>`<td class="n">${money(v)}</td>`).join('')}<td class="n"><b>${money(sum(x.tot))}</b></td><td class="sub">${esc(x.notes.join('; '))}</td></tr>`).join('')||'<tr><td colspan="18" class="mute">Không có nhân viên tham gia trong tháng.</td></tr>'}
+ <tr class="tot"><td>Cộng (${R.filter(x=>x.base).length} người đóng)</td><td></td><td class="n">${money(T(x=>x.base))}</td>${[0,1,2].map(i=>`<td class="n">${money(T(x=>x.dn[i]))}</td>`).join('')}<td class="n">${money(T(x=>sum(x.dn)))}</td>${[0,1,2].map(i=>`<td class="n">${money(T(x=>x.ld[i]))}</td>`).join('')}<td class="n">${money(T(x=>sum(x.ld)))}</td>${[0,1,2].map(i=>`<td class="n">${money(T(x=>x.tot[i]))}</td>`).join('')}<td class="n">${money(T(x=>sum(x.tot)))}</td><td></td></tr></tbody>`;
+ {const dnT=T(x=>sum(x.dn)),ldT=T(x=>sum(x.ld)),tt=dnT+ldT||1,pa=Math.round(dnT/tt*100),dg=pa*3.6,mm=money;
+ $('inDonut').innerHTML=`<div class="donut"><div class="dnt" style="background:conic-gradient(var(--brand) 0 ${dg}deg,var(--hot) ${dg}deg 360deg)"><div><b>${mm(dnT+ldT)}</b>phải nộp</div></div><div class="dl"><div><span><i class="dt" style="background:var(--brand)"></i>Doanh nghiệp chịu (${num(P.dnBhxh+P.dnBhyt+P.dnBhtn,1)}%)</span><b>${mm(dnT)} đ</b><span>${pa}%</span></div><div><span><i class="dt" style="background:var(--hot)"></i>Người lao động chịu (${num(P.bhxh+P.bhyt+P.bhtn,1)}%)</span><b>${mm(ldT)} đ</b><span>${100-pa}%</span></div></div></div>`;
+ $('inBars').innerHTML=[['BHXH',0,P.dnBhxh,P.bhxh],['BHYT',1,P.dnBhyt,P.bhyt],['BHTN',2,P.dnBhtn,P.bhtn]].map(([n,i,a,b])=>{const d=T(x=>x.dn[i]),l=T(x=>x.ld[i]),tot=d+l,w=tot?Math.round(d/tot*100):0;return `<div style="margin:14px 0"><div class="row between" style="gap:10px"><b>${n}</b><b>${mm(tot)} đ</b></div><div class="sbar" style="margin:6px 0 4px"><i class="B" style="width:${w}%">${w>=12?w+'%':''}</i><i class="A" style="flex:1">${100-w>=12?(100-w)+'%':''}</i></div><div class="sub"><span class="dt" style="background:var(--brand)"></span>Doanh nghiệp (${num(a,1)}%) ${mm(d)} đ · <span class="dt" style="background:var(--hot)"></span>Người lao động (${num(b,1)}%) ${mm(l)} đ</div></div>`}).join('')}
  $('inNote').value=pp.note||'';rCd(y,m)}
 $('inMonth').onchange=e=>{inM=+e.target.value;rIns()};
 function rCdPage(){if(!inM)inM=curMonth();$('cdMonth').innerHTML=monthOpts(inM);snapBar($('cdPeople').parentElement,S.year+'-'+pad2(inM));rCd(S.year,inM)}
@@ -1401,6 +1426,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-ph]');if(!
   if(c){apply(c);$('login').classList.remove('on');setStore('Đang cập nhật…');refresh().then(()=>setStore('')).catch(e=>{if(e.message==='AUTH')logout()})}
   else{try{await refresh();$('login').classList.remove('on')}catch(e){logout()}}}})();
 }catch(err){window.__err('Khởi động: '+(err&&err.message)+' | '+String(err&&err.stack||'').split('\n').slice(0,3).join(' / '))}
+document.addEventListener('wheel',e=>{const t=document.activeElement;if(t&&t.type==='number')t.blur()},{passive:true});
 </script>
 <script>setTimeout(function(){if(!window.__ok&&!document.getElementById("errBox"))window.__err("Phần mã giao diện không chạy được. Thường do dán thiếu nội dung file Index.html (dòng cuối phải là </html>), hoặc chưa tạo phiên bản triển khai mới sau khi dán.")},1500)</script>
 </body>
