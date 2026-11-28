@@ -981,6 +981,29 @@ table[data-rh] tbody tr:not(.tot) td{height:var(--rh);padding-top:2px;padding-bo
 .ctt.soon{--bd:#ffd3ad;--t1:light-dark(#fff0e1,#3a2514);--cc:#e8590c;--g1:#ff8a3d;--g2:#ff6a00}
 .ctt.over{--bd:#f7bcc6;--t1:light-dark(#fde8ea,#3a1a1f);--cc:#c81e3a;--g1:#ef4565;--g2:#c81e3a}
 @media(max-width:560px){.cttiles{grid-template-columns:1fr}}
+
+/* ===== v20: ô số liệu đầu trang giống thẻ Nhân viên ===== */
+.hero .ht{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--t1),#fff 75%)!important;border:1px solid var(--bd)!important;backdrop-filter:none;box-shadow:0 12px 24px -14px rgba(5,40,90,.7);--bd:#cfe3f7;--t1:#e4f0fc;--cc:#0f6fb5;--g1:#1a86d0;--g2:#0d5ea0}
+.hero .ht::after{content:"";position:absolute;right:-16px;bottom:-26px;width:72px;height:72px;border-radius:50%;background:var(--t1);filter:saturate(1.5)}
+.hero .ht>*{position:relative;z-index:1}
+.hero .ht:hover{background:linear-gradient(135deg,var(--t1),#fff 75%)!important;transform:translateY(-3px)}
+.hero .ht .hi{background:linear-gradient(140deg,var(--g1),var(--g2))!important;box-shadow:0 6px 12px -6px var(--g2)}
+.hero .ht b{color:var(--cc)!important;font-family:'Lora',Georgia,serif;font-weight:700}
+.hero .ht span{color:#4a5a70!important;opacity:1!important;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:11.5px!important}
+.hero .ht.h2{--bd:#bfeedd;--t1:#dcf6ec;--cc:#0e9f6e;--g1:#34d399;--g2:#16a34a}
+.hero .ht.h3{--bd:#ffd3ad;--t1:#ffe9d3;--cc:#e8590c;--g1:#ff8a3d;--g2:#ff6a00}
+.hero .ht.h4{--bd:#ddd2fb;--t1:#ece5fd;--cc:#7c4de0;--g1:#a78bfa;--g2:#8b5cf6}
+.hero .ht.warn{background:linear-gradient(135deg,#ffe2c4,#fff 75%)!important;border-color:#ff9a3c!important;box-shadow:0 0 0 3px rgba(255,122,26,.45),0 12px 24px -14px rgba(255,106,0,.9)}
+
+.hero .ht{min-width:190px;padding-right:18px}
+.hero .ht span{white-space:normal!important;font-size:11px!important;letter-spacing:.02em!important;line-height:1.25}
+
+.hero .hs{grid-template-columns:repeat(4,minmax(176px,1fr))!important;max-width:880px!important}
+.hero .ht{min-width:0}
+@media(max-width:1250px){.hero .hs{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:460px!important}}
+
+.ctal.soft{border-left-color:#1a86d0;background:linear-gradient(120deg,light-dark(#f2f8ff,#16273a),light-dark(#fff,#16273a))}
+.ctm{margin-top:10px;padding:8px 12px;border-radius:12px;background:light-dark(#fff6ec,#2e2218);border:1px dashed light-dark(#ffc791,#6b4524);font-size:14px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>
@@ -1009,7 +1032,7 @@ window.addEventListener('unhandledrejection',function(e){window.__err(String(e.r
   <div class="ng">Hệ thống</div>
   <a href="#quy-tac" data-v="quy-tac"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M3.5 6h17M3.5 12h17M3.5 18h17'/><circle class='s' cx='9' cy='6' r='2.6'/><circle class='d' cx='15.5' cy='12' r='2.6'/><circle class='s' cx='8' cy='18' r='2.6'/></svg></span><span>Quy tắc &amp; dữ liệu</span></a>
  </nav>
- <div class="me"><div class="who"><button class="avbtn" id="meAv" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện"></button><div><b id="who"></b><div class="sub" id="store"></div></div></div><div class="row"><button class="sm" id="uiBtn">Giao diện</button><button class="sm" id="pinBtn">Đổi PIN</button><button class="sm" id="outBtn">Đăng xuất</button></div><div class="ver">Phiên bản 28/11/2026 · v19</div></div>
+ <div class="me"><div class="who"><button class="avbtn" id="meAv" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện"></button><div><b id="who"></b><div class="sub" id="store"></div></div></div><div class="row"><button class="sm" id="uiBtn">Giao diện</button><button class="sm" id="pinBtn">Đổi PIN</button><button class="sm" id="outBtn">Đăng xuất</button></div><div class="ver">Phiên bản 28/11/2026 · v21</div></div>
 </header>
 <main>
 <section id="v-tong-quan">
@@ -1388,7 +1411,7 @@ function rDash(){
  const IC={u:'<path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20"/><circle cx="10" cy="8" r="3.2"/><path d="M20 20v-1.2a3 3 0 0 0-2.2-2.9M15.5 5.2a3.2 3.2 0 0 1 0 5.6"/>',c:'<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/>',f:'<path d="M6 2.5h9l4.5 4.5v14.5H6z"/><path d="M14.5 2.5V7.5h5M9 13h7M9 17h5"/>',m:'<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>'};
  const tile=(k,n,l,c)=>`<div class="ht${c?' '+c:''}"><i class="hi"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg></i><b>${n}</b><span>${l}</span></div>`;
  $('hero').innerHTML=`<div class="hl"><div class="hk">${esc(S.company.name)} · Năm ${esc(y)}</div><h2>${gr}, ${esc(hn)}</h2><div class="sub">Hôm nay ${dw}, ${vd(t)} · Âm lịch ${lu.d}/${lu.m}${lu.leap?' nhuận':''} năm ${lunarYn(lu.y)}</div>
-  <div class="hs">${tile('u',act.length,'Đang làm việc')}${tile('c',inN,'Có mặt hôm nay')}${tile('f',pend.length,'Đơn chờ duyệt',pend.length?'warn':'')}${tile('m',off.length,'Nghỉ hôm nay')}</div></div>
+  <div class="hs">${tile('u',act.length,'Đang làm việc','h1')}${tile('c',inN,'Có mặt hôm nay','h2')}${tile('f',pend.length,'Đơn chờ duyệt','h3'+(pend.length?' warn':''))}${tile('m',off.length,'Nghỉ hôm nay','h4')}</div></div>
   <div class="hr"><div class="hdate"><b>${+t.slice(8)}</b><div><span>${dw}</span><span>Tháng ${+t.slice(5,7)} · ${t.slice(0,4)}</span></div></div>
   <div class="hatt"><div class="ring" style="--p:${pct}"><b>${pct}%</b></div><div><span>Có mặt hôm nay</span><b>${inN}/${act.length} người</b></div></div>
   <div class="avs">${act.slice(0,7).map(e=>av(e,40)).join('')}${act.length>7?`<span class="av more" style="--s:40px">+${act.length-7}</span>`:''}</div></div>
@@ -2072,9 +2095,10 @@ function ctRenew(e){if(!canEdit()||!e)return;const t=todayISO(),cur=e.ctType||'X
   sync('saveEmployee',x,true).then(()=>{toast(a==='hh'?'Đã ghi nhận hết hợp đồng':a==='gh'?'Đã gia hạn hợp đồng':'Đã tái ký hợp đồng');const n=emp(e.id);if(n)profile(n)}).catch(()=>{})}}
 function rCtAlert(){const b=$('ctAlert');if(!b)return;if(!isHR()){b.innerHTML='';return}
  const L=S.employees.map(e=>({e,i:ctInfo(e)})).filter(x=>x.i&&(x.i.st==='soon'||x.i.st==='over')).sort((a,b)=>a.i.d-b.i.d);
- if(!L.length){b.innerHTML='';return}
+ const M=S.employees.filter(e=>{const i=ctInfo(e);return i&&i.st==='none'}),miss=M.length?`<div class="ctm"><b>${M.length} nhân viên chưa nhập hợp đồng</b> (${esc(M.slice(0,4).map(e=>e.name).join(', '))}${M.length>4?'…':''}). ${canEdit()?'Vào Nhân viên → Sửa → mục Hợp đồng lao động để nhập ngày ký và ngày kết thúc, hệ thống mới cảnh báo được.':''}</div>`:'';
+ if(!L.length){b.innerHTML=miss?`<div class="panel ctal soft"><h3 style="margin:0 0 4px">Hợp đồng lao động</h3><div class="sub">Chưa có hợp đồng nào sắp hết hạn.</div>${miss}</div>`:'';return}
  b.innerHTML=`<div class="panel ctal"><div class="row between"><h3 style="margin:0">Hợp đồng cần xử lý</h3><span class="ctb ${L.some(x=>x.i.st==='over')?'over':'soon'}">${L.length} người</span></div><div class="sub">Còn từ ${CT_WARN} ngày trở xuống hoặc đã quá hạn. HR cần gia hạn, tái ký hoặc ghi nhận hết hợp đồng.</div>
- <div class="ctl">${L.map(({e,i})=>`<div class="ctr">${av(e,40)}<div class="ctn"><b>${esc(e.name)}</b><div class="sub">${esc(e.title||e.dept||'')} · ${esc(CTT[e.ctType]||'')} · hết hạn ${vd(e.ctEnd)}</div></div><span class="ctb ${i.st}">${i.st==='over'?'Quá hạn '+(-i.d)+' ngày':i.d===0?'Hết hạn hôm nay':'Còn '+i.d+' ngày'}</span>${canEdit()?`<button class="pri sm" data-ctr="${esc(e.id)}">Gia hạn / Tái ký</button>`:`<button class="sm" data-pf="${esc(e.id)}">Xem hồ sơ</button>`}</div>`).join('')}</div></div>`}
+ <div class="ctl">${L.map(({e,i})=>`<div class="ctr">${av(e,40)}<div class="ctn"><b>${esc(e.name)}</b><div class="sub">${esc(e.title||e.dept||'')} · ${esc(CTT[e.ctType]||'')} · hết hạn ${vd(e.ctEnd)}</div></div><span class="ctb ${i.st}">${i.st==='over'?'Quá hạn '+(-i.d)+' ngày':i.d===0?'Hết hạn hôm nay':'Còn '+i.d+' ngày'}</span>${canEdit()?`<button class="pri sm" data-ctr="${esc(e.id)}">Gia hạn / Tái ký</button>`:`<button class="sm" data-pf="${esc(e.id)}">Xem hồ sơ</button>`}</div>`).join('')}</div>${miss}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ctr]');if(b){e.preventDefault();e.stopPropagation();ctRenew(emp(b.dataset.ctr))}},true);
 function profile(e){if(!e)return;const t=todayISO(),l=leaveCalc(e),y=S.year,m=curMonth(),w=monthWork(e,y,m),L=dayCk(e.id,t),st=todaySt(e,t);
  const mo=Math.max(0,(+t.slice(0,4)-+e.start.slice(0,4))*12+(+t.slice(5,7)-+e.start.slice(5,7))),ten=mo>=12?Math.floor(mo/12)+' năm'+(mo%12?' '+mo%12+' tháng':''):mo+' tháng';
