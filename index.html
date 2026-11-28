@@ -117,12 +117,14 @@ tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 main section>h3{margin-top:18px}
 .note{font-size:13px;color:var(--mute);border-left:3px solid var(--line);padding:4px 10px;margin:10px 0}
 .warnbox{border-left:3px solid var(--red);padding:6px 10px;background:var(--hol);font-size:13.5px;margin:8px 0}
-.paper{background:#fff;color:#000;padding:28px 36px;font-family:"Times New Roman",Times,serif;font-size:14pt;line-height:1.45;border:1px solid var(--line)}
-.paper .c{text-align:center}.paper .qh{font-weight:700;text-transform:uppercase;font-size:13pt}
-.paper .tn{font-weight:700;font-size:14pt}.paper h4{font-size:15pt;text-align:center;margin:18px 0 10px;text-transform:uppercase}
-.paper table td{border:0;padding:2px 0;font-size:13pt}.sig{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;margin-top:24px;font-size:13pt}
-.sig b{display:block}.sig i{font-size:12pt}
+.paper{background:#fff;color:#000;padding:22px 20px 22px 34px;font-family:"Times New Roman",Times,serif;font-size:14pt;line-height:1.3;border:1px solid var(--line);text-align:justify}
+.paper .c{text-align:center}.paper .qh{font-weight:700;font-size:13pt}.paper .cq{font-weight:700;font-size:13pt;text-transform:uppercase}
+.paper .tn{font-weight:700;font-size:14pt}.paper h4{font-size:14pt;text-align:center;margin:20pt 0 6pt;font-weight:700}
+.paper p{margin:0 0 6pt}.paper p.pi{text-indent:1cm}
+.paper table td{border:0;padding:1px 4px;font-size:13pt}.sig{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;margin-top:18pt;font-size:13pt}
+.sig b{display:block}.sig i{font-size:12pt;display:block}
 #store{font-size:12px}
+@page{size:A4;margin:20mm 15mm 20mm 30mm}
 @media print{header,nav,main,.ov .ft,.toast{display:none!important}.ov{position:static;display:block!important;padding:0;background:none}.md{border:0;box-shadow:none;width:100%;padding:0}.paper{border:0;padding:0}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td.n{text-align:start}.sig{grid-template-columns:1fr}}
 
@@ -288,6 +290,7 @@ window.addEventListener('unhandledrejection',function(e){window.__err(String(e.r
   <a href="#phep-nam" data-v="phep-nam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/></svg><span>Tổng hợp phép năm</span></a>
   <a href="#bang-luong" data-v="bang-luong"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M16 15h2"/></svg><span>Bảng lương</span></a>
   <a href="#bao-hiem" data-v="bao-hiem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="M9 12l2 2 4-4"/></svg><span>Bảo hiểm</span></a>
+  <a href="#cong-doan" data-v="cong-doan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5M15 15c3 0 6 1.5 6 4.5"/></svg><span>Công đoàn</span></a>
   <a href="#quy-tac" data-v="quy-tac"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Quy tắc &amp; dữ liệu</span></a>
  </nav>
  <div class="me"><div class="who"><button class="avbtn" id="meAv" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện"></button><div><b id="who"></b><div class="sub" id="store"></div></div></div><div class="row"><button class="sm" id="uiBtn">Giao diện</button><button class="sm" id="pinBtn">Đổi PIN</button><button class="sm" id="outBtn">Đăng xuất</button></div></div>
@@ -369,10 +372,16 @@ window.addEventListener('unhandledrejection',function(e){window.__err(String(e.r
  <div class="row between head"><div><h2 id="inTitle">Bảo hiểm</h2><div class="sub" id="inOffice"></div></div><div class="row"><select id="inMonth" aria-label="Tháng"></select><button id="inCsv">Xuất ra Google Sheet</button></div></div>
  <div class="kpis" id="inKpi"></div>
  <div class="scroll"><table id="inTbl" class="ins"></table></div>
- <h3 style="margin-top:22px" id="cdTitle">Kinh phí công đoàn</h3>
- <div class="row" style="gap:18px;align-items:flex-start;flex-wrap:wrap"><div class="scroll" style="flex:0 0 auto"><table id="cdLv" class="ins"></table></div><div class="scroll" style="flex:1 1 640px"><table id="cdTbl" class="ins"></table></div></div>
  <label style="margin-top:12px">Ghi chú nộp tiền tháng này (số ủy nhiệm chi, ngày nộp…)<input id="inNote" placeholder="VD: UNC số 125 ngày 20/11/2026"></label>
  <p class="note">Mức đóng tính trên tiền lương đóng BHXH khai trong hồ sơ nhân viên, có áp trần (mục Quy tắc &amp; dữ liệu). Tỷ lệ mặc định: người sử dụng lao động 21,5% (BHXH 17,5% gồm hưu trí và tử tuất 14%, ốm đau thai sản 3%, TNLĐ-BNN 0,5%; BHYT 3%; BHTN 1%), người lao động 10,5% (BHXH 8%, BHYT 1,5%, BHTN 1%). Tháng nào người lao động không làm việc và không hưởng lương từ 14 ngày làm việc trở lên thì không đóng. Chênh lệch được cộng dồn từ tháng đầu tiên trong năm có nhập số đã nộp (tháng trước đó coi như đã đủ).</p>
+</section>
+<section id="v-cong-doan">
+ <div class="row between head"><div><h2>Công đoàn</h2><div class="sub">Kinh phí công đoàn và đoàn phí theo tháng</div></div><div class="row"><select id="cdMonth" aria-label="Tháng"></select></div></div>
+ <h3 style="margin-top:6px">Theo từng nhân viên</h3>
+ <div class="scroll"><table id="cdPeople" class="ins"></table></div>
+ <h3 style="margin-top:22px" id="cdTitle">Kinh phí công đoàn</h3>
+ <div class="row" style="gap:18px;align-items:flex-start;flex-wrap:wrap"><div class="scroll" style="flex:0 0 auto"><table id="cdLv" class="ins"></table></div><div class="scroll" style="flex:1 1 640px"><table id="cdTbl" class="ins"></table></div></div>
+ <p class="note">Kinh phí công đoàn (2%) và đoàn phí tính trên tiền lương đóng BHXH. Nhân viên là đoàn viên nhưng không đóng BHXH (mức đóng = 0, ví dụ đang hưởng lương hưu) thì không có kinh phí công đoàn, chỉ đóng đoàn phí tính trên lương cơ sở (sửa ở Quy tắc &amp; dữ liệu). Muốn đổi ai là đoàn viên: bấm Sửa ở dòng người đó. Mỗi dòng làm tròn riêng nên tổng có thể lệch vài đồng so với bảng bên dưới.</p>
 </section>
 <section id="v-quy-tac">
  <div class="head"><h2>Quy tắc tính &amp; dữ liệu</h2></div>
@@ -482,8 +491,9 @@ const saveCfg=()=>sync('saveConfig',{approve:S.approve,company:S.company,year:S.
 const isHR=()=>ME&&(ME.role==='HR'||ME.role==='GD'),isQL=()=>ME&&ME.role!=='NV';
 const ROLEN={QL:'Quản lý',GD:'Giám đốc',HR:'Admin HR'};
 const apCfg=t=>{const a=(S.approve||defaults().approve)[t]||{};return {roles:a.roles||[],users:a.users||[]}};
-const canAp=r=>!!ME&&r.empId!==ME.id&&(apCfg(r.type).roles.includes(ME.role)||apCfg(r.type).users.includes(ME.id));
-const apWho=t=>{const a=apCfg(t);return a.roles.map(x=>ROLEN[x]).concat(a.users.map(id=>emp(id)?.name).filter(Boolean)).join(', ')||'người được phân quyền'};
+const reqRole=r=>{const q=(S.employees||[]).concat(S.sys||[]).find(e=>e.id===r.empId);return q?q.role:'NV'};
+const canAp=r=>{if(!ME||r.empId===ME.id)return false;if(reqRole(r)==='QL')return ME.role==='GD';const a=apCfg(r.type);return a.roles.includes(ME.role)||a.users.includes(ME.id)};
+const apWho=t=>{if(t&&typeof t==='object'&&reqRole(t)==='QL')return 'Giám đốc (đơn của Quản lý)';if(t&&typeof t==='object')t=t.type;const a=apCfg(t);return a.roles.map(x=>ROLEN[x]).concat(a.users.map(id=>emp(id)?.name).filter(Boolean)).join(', ')||'người được phân quyền'};
 const ALLOW={NV:['diem-danh','don-nghi'],QL:['diem-danh','don-nghi'],GD:null,HR:null};
 function applyRole(){const a=ALLOW[ME.role];document.querySelectorAll('nav a').forEach(x=>x.hidden=!!a&&!a.includes(x.dataset.v));
  $('who').textContent=ME.name+' · '+({NV:'Nhân viên',QL:'Quản lý',GD:'Giám đốc',HR:'Admin'}[ME.role]);$('rqF').hidden=false;
@@ -580,7 +590,7 @@ function payCalc(e,y,m){
  r.b1=r.noIns?0:b1;r.b2=r.noIns?0:b2;const rd=(b,pc)=>Math.round(b*pc/100);
  r.ins=rd(r.b1,P.bhxh)+rd(r.b1,P.bhyt)+rd(r.b2,P.bhtn);
  r.insDN=rd(r.b1,P.dnBhxh)+rd(r.b1,P.dnBhyt)+rd(r.b2,P.dnBhtn);
- r.kpcd=rd(r.b1,P.kpcd);r.cdv=String(e.cdv)!=='0';r.dp=r.cdv?rd(r.b1,P.dp):0;r.dpDed=+P.dpDeduct?r.dp:0;
+ r.kpcd=rd(r.b1,P.kpcd);r.cdv=String(e.cdv)!=='0';r.dpBase=r.cdv?(r.b1>0?r.b1:((+e.insSalary||0)===0&&active?(+P.retBase||0):0)):0;r.dp=rd(r.dpBase,P.dp);r.dpDed=+P.dpDeduct?r.dp:0;
  r.taxable=Math.max(0,r.gross-Math.round(r.free)-r.otFree);
  r.ded=P.ded+(+e.deps||0)*P.depDed;
  r.tti=Math.max(0,r.taxable-r.ins-r.ded);
@@ -589,13 +599,13 @@ function payCalc(e,y,m){
  r.cost=r.gross+r.insDN+r.kpcd;return r}
 
 /* ---------- điều hướng ---------- */
-const VIEWS=['tong-quan','nhan-vien','cham-cong','diem-danh','don-nghi','phep-nam','bang-luong','bao-hiem','quy-tac'];
+const VIEWS=['tong-quan','nhan-vien','cham-cong','diem-danh','don-nghi','phep-nam','bang-luong','bao-hiem','cong-doan','quy-tac'];
 function route(){if(!ME)return;const al=ALLOW[ME.role]||VIEWS;let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):al[0];if(!al.includes(v))v=al[0];
  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));render(v)}
 function render(v){if(!ME)return;v=v||document.querySelector('section.on')?.id.slice(2)||'tong-quan';
  $('coName').textContent=S.company.name;const n=S.requests.filter(r=>r.status==='Chờ duyệt').length;$('pendN').hidden=!n;$('pendN').textContent=n;
- ({'tong-quan':rDash,'nhan-vien':rEmp,'cham-cong':rTS,'diem-danh':rCk,'don-nghi':rReq,'phep-nam':rLeave,'bang-luong':rPay,'bao-hiem':rIns,'quy-tac':rSet}[v]||rDash)()}
+ ({'tong-quan':rDash,'nhan-vien':rEmp,'cham-cong':rTS,'diem-danh':rCk,'don-nghi':rReq,'phep-nam':rLeave,'bang-luong':rPay,'bao-hiem':rIns,'cong-doan':rCdPage,'quy-tac':rSet}[v]||rDash)()}
 
 /* ---------- modal ---------- */
 function modal(html,wide){$('md').className='md'+(wide?' wide':'');$('md').innerHTML=html;$('ov').classList.add('on');const f=$('md').querySelector('input,select,button');f&&f.focus()}
@@ -617,7 +627,7 @@ function rDash(){
   <div class="avs">${act.slice(0,8).map(e=>av(e,38)).join('')}${act.length>8?`<span class="av more" style="--s:38px">+${act.length-8}</span>`:''}</div>`;
  rTeam(t,act);
  $('kpis').innerHTML=[].concat(isHR()?[[money(g),'Tổng thu nhập tháng '+m+' (đ)'],[money(net),'Thực lĩnh tháng '+m+' (đ)'],[money(cost),'Chi phí DN tháng '+m+' (đ)']]:[]).map(k=>`<div class="kpi"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('');
- $('dashPend').innerHTML=pend.length?`<table class="stack"><thead><tr><th>Nhân viên</th><th>Loại</th><th>Thời gian</th><th class="n">Ngày</th><th></th></tr></thead><tbody>${pend.map(r=>`<tr><td><div class="who">${av(emp(r.empId),28)}${esc(emp(r.empId)?.name)}</div></td><td>${esc(RQT[r.type])}</td><td>${vd(r.from)}${r.type==='TC'?' '+esc(r.tFrom)+'–'+esc(r.tTo):r.to!==r.from?' – '+vd(r.to):''}${r.half?' (nửa ngày)':''}</td><td class="n">${dur(r)}</td><td>${canAp(r)?`<button class="sm" data-ap="${esc(r.id)}">Duyệt</button> <button class="sm red" data-rj="${esc(r.id)}">Từ chối</button>`:'<span class="sub">Chờ '+esc(apWho(r.type))+' duyệt</span>'}</td></tr>`).join('')}</tbody></table>`:'<p class="mute">Không có đơn nào đang chờ.</p>';
+ $('dashPend').innerHTML=pend.length?`<table class="stack"><thead><tr><th>Nhân viên</th><th>Loại</th><th>Thời gian</th><th class="n">Ngày</th><th></th></tr></thead><tbody>${pend.map(r=>`<tr><td><div class="who">${av(emp(r.empId),28)}${esc(emp(r.empId)?.name)}</div></td><td>${esc(RQT[r.type])}</td><td>${vd(r.from)}${r.type==='TC'?' '+esc(r.tFrom)+'–'+esc(r.tTo):r.to!==r.from?' – '+vd(r.to):''}${r.half?' (nửa ngày)':''}</td><td class="n">${dur(r)}</td><td>${canAp(r)?`<button class="sm" data-ap="${esc(r.id)}">Duyệt</button> <button class="sm red" data-rj="${esc(r.id)}">Từ chối</button>`:'<span class="sub">Chờ '+esc(apWho(r))+' duyệt</span>'}</td></tr>`).join('')}</tbody></table>`:'<p class="mute">Không có đơn nào đang chờ.</p>';
  const warn=S.employees.map(e=>({e,l:leaveCalc(e)})).filter(x=>x.l.left<0||x.l.left-x.l.pend<0||(x.e.end&&x.l.left>0));
  $('dashWarn').innerHTML=warn.length?`<table class="stack"><thead><tr><th>Nhân viên</th><th>Tình trạng</th></tr></thead><tbody>${warn.map(x=>`<tr><td>${esc(x.e.name)}</td><td>${x.l.left<0?`<span class="neg">Nghỉ vượt ${num(-x.l.left)} ngày phép</span>`:x.e.end&&x.l.left>0?`Nghỉ việc ${vd(x.e.end)} – còn ${num(x.l.left)} ngày phép chưa nghỉ, phải thanh toán (khoản 3 Điều 113 BLLĐ 2019)`:`<span class="neg">Đơn chờ duyệt vượt số phép còn lại</span>`}</td></tr>`).join('')}</tbody></table>`:'<p class="mute">Không có cảnh báo.</p>';
  const tot=Array(12).fill(0);S.employees.forEach(e=>usedByMonth(e,y).forEach((v,i)=>tot[i]+=v));const mx=Math.max(1,...tot);
@@ -738,21 +748,28 @@ function decide(id,ok){const r=S.requests.find(x=>x.id===id);if(!r)return;
  if(!ok)return go();const mk=S.marks[r.empId]||{};const clash=leaveDaysList(r.from,r.to).filter(d=>mk[d]&&mk[d]!==code(r));
  clash.length?ask(`Có ${clash.length} ngày đã có ký hiệu khác trên bảng chấm công (${clash.slice(0,4).map(vd).join(', ')}). Ghi đè?`,go,'Ghi đè và duyệt'):go()}
 function unwrite(r){const mk=S.marks[r.empId]||{};(r.written||[]).forEach(d=>{if(mk[d]===code(r))delete mk[d]})}
-function reqPaper(r,word){const e=emp(r.empId)||{},c=S.company,d=(r.created||todayISO());
- return `<div class="paper" id="paper"><table style="width:100%"><tr><td class="c" style="width:42%"><div style="font-size:12pt;text-transform:uppercase">${esc(c.name)}</div><div style="font-size:12pt">${esc(e.dept)}</div></td><td class="c"><div class="qh">Cộng hòa xã hội chủ nghĩa Việt Nam</div><div class="tn">Độc lập - Tự do - Hạnh phúc</div><div style="width:150px;border-top:1px solid #000;margin:2px auto 0"></div></td></tr>
- <tr><td></td><td class="c"><i>${esc(c.city)}, ngày ${esc(d.slice(8,10))} tháng ${esc(d.slice(5,7))} năm ${esc(d.slice(0,4))}</i></td></tr></table>
- <h4>${r.type==='TC'?'Đơn đăng ký làm thêm giờ':'Đơn xin '+esc(RQT[r.type].toLowerCase())}</h4>
- <p class="c">Kính gửi: ${esc(c.approver)} ${esc(c.name)}</p>
- <table><tr><td>Tôi tên là: <b>${esc(e.name)}</b></td></tr><tr><td>Mã nhân viên: ${esc(e.code)} &nbsp;&nbsp; Chức danh: ${esc(e.title)}</td></tr><tr><td>Bộ phận: ${esc(e.dept)}</td></tr>
- ${r.type==='TC'?`<tr><td>Nay tôi đăng ký làm thêm giờ ngày ${vd(r.from)}, từ ${esc(r.tFrom)} đến ${esc(r.tTo)}, tổng cộng <b>${num(r.days,2)}</b> giờ (${catName(otOf(r).cat).toLowerCase()}).</td></tr><tr><td>Nội dung công việc: ${esc(r.reason)}</td></tr><tr><td>Tôi tự nguyện làm thêm giờ theo Điều 107 Bộ luật Lao động 2019.</td></tr>`:`<tr><td>Nay tôi làm đơn này xin được nghỉ ${r.half?'nửa ngày':''} từ ngày ${vd(r.from)} đến hết ngày ${vd(r.to)}, tổng cộng <b>${num(r.days)}</b> ngày làm việc.</td></tr>
- <tr><td>Lý do: ${esc(r.reason)}</td></tr>`}${r.handover?`<tr><td>Công việc trong thời gian nghỉ đã bàn giao cho: ${esc(r.handover)}</td></tr>`:''}
- ${r.type==='P'?(()=>{const l=leaveCalc(e);return `<tr><td>Số ngày phép năm ${esc(S.year)} được hưởng: ${num(l.total+(+e.carry||0))} ngày; đã nghỉ: ${num(l.used)} ngày.</td></tr>`})():''}
- <tr><td>Kính đề nghị ${esc(c.approver)} xem xét, chấp thuận.</td></tr></table>
- ${word?`<table style="width:100%;margin-top:24px"><tr><td class="c"><b>Người duyệt</b><br><i>(Ký, ghi rõ họ tên)</i></td><td class="c"><b>Trưởng bộ phận</b><br><i>(Ký, ghi rõ họ tên)</i></td><td class="c"><b>Người làm đơn</b><br><i>(Ký, ghi rõ họ tên)</i><br><br><br><br>${esc(e.name)}</td></tr></table>`:`<div class="sig"><div><b>Người duyệt</b><i>(Ký, ghi rõ họ tên)</i></div><div><b>Trưởng bộ phận</b><i>(Ký, ghi rõ họ tên)</i></div><div><b>Người làm đơn</b><i>(Ký, ghi rõ họ tên)</i><div style="height:70px"></div>${esc(e.name)}</div></div>`}
- <p style="font-size:11pt;margin-top:18px">Trạng thái: ${esc(r.status)}${r.decided?' ngày '+vd(r.decided):''}</p></div>`}
+function reqPaper(r,word){const e=emp(r.empId)||{},c=S.company,d=(r.created||todayISO()),ot=r.type==='TC';
+ const title=ot?'ĐƠN ĐĂNG KÝ LÀM THÊM GIỜ':'ĐƠN XIN '+String(RQT[r.type]||'NGHỈ PHÉP').toUpperCase();
+ const body=ot?`<p class="pi">Nay tôi làm đơn này đăng ký làm thêm giờ vào ngày ${vd(r.from)}, từ ${esc(r.tFrom)} đến ${esc(r.tTo)}, tổng cộng <b>${num(r.days,2)}</b> giờ (${esc(catName(otOf(r).cat).toLowerCase())}).</p><p class="pi">Nội dung công việc: ${esc(r.reason)}.</p><p class="pi">Tôi tự nguyện làm thêm giờ theo quy định tại Điều 107 Bộ luật Lao động năm 2019.</p>`
+ :`<p class="pi">Nay tôi làm đơn này kính xin ${esc(c.approver)} cho tôi được nghỉ ${r.half?'nửa ngày ':''}từ ngày ${vd(r.from)} đến hết ngày ${vd(r.to)}, tổng cộng <b>${num(r.days)}</b> ngày làm việc.</p><p class="pi">Lý do: ${esc(r.reason)}.</p>`
+ +(r.handover?`<p class="pi">Trong thời gian nghỉ, tôi đã bàn giao công việc cho: ${esc(r.handover)}.</p>`:'')
+ +(r.type==='P'?(()=>{const l=leaveCalc(e);return `<p class="pi">Số ngày phép năm ${esc(S.year)} tôi được hưởng: ${num(l.total+(+e.carry||0))} ngày; đã nghỉ: ${num(l.used)} ngày.</p>`})():'');
+ const dd=esc(d.slice(8,10)),mm=esc(d.slice(5,7));
+ const sig=word?`<table style="width:100%;margin-top:18pt"><tr><td class="c"><b>NGƯỜI DUYỆT</b><br><i>(Ký, ghi rõ họ tên)</i></td><td class="c"><b>TRƯỞNG BỘ PHẬN</b><br><i>(Ký, ghi rõ họ tên)</i></td><td class="c"><b>NGƯỜI LÀM ĐƠN</b><br><i>(Ký, ghi rõ họ tên)</i><br><br><br><br><b>${esc(e.name)}</b></td></tr></table>`
+ :`<div class="sig"><div><b>NGƯỜI DUYỆT</b><i>(Ký, ghi rõ họ tên)</i></div><div><b>TRƯỞNG BỘ PHẬN</b><i>(Ký, ghi rõ họ tên)</i></div><div><b>NGƯỜI LÀM ĐƠN</b><i>(Ký, ghi rõ họ tên)</i><div style="height:64px"></div><b>${esc(e.name)}</b></div></div>`;
+ return `<div class="paper" id="paper"><table style="width:100%;border-collapse:collapse"><tr><td class="c" style="width:42%;vertical-align:top"><div class="cq">${esc(c.name)}</div><div style="width:40%;border-top:1px solid #000;margin:1px auto 0"></div></td><td class="c" style="vertical-align:top"><div class="qh">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div><div class="tn">Độc lập - Tự do - Hạnh phúc</div><div style="width:46%;border-top:1px solid #000;margin:1px auto 0"></div></td></tr>
+ <tr><td class="c" style="font-size:13pt;padding-top:4pt">Bộ phận: ${esc(e.dept)}</td><td class="c" style="padding-top:8pt"><i>${esc(c.city)}, ngày ${dd} tháng ${mm} năm ${esc(d.slice(0,4))}</i></td></tr></table>
+ <h4>${esc(title)}</h4>
+ <p class="c" style="margin:0 0 10pt"><b>Kính gửi:</b> ${esc(c.approver)} ${esc(c.name)}</p>
+ <p class="pi">Tôi tên là: <b>${esc(e.name)}</b>; Mã nhân viên: ${esc(e.code)}.</p>
+ <p class="pi">Chức danh: ${esc(e.title)}; Bộ phận: ${esc(e.dept)}.</p>
+ ${body}
+ <p class="pi">Kính đề nghị ${esc(c.approver)} xem xét, chấp thuận. Tôi xin chân thành cảm ơn.</p>
+ ${sig}
+ <p style="font-size:11pt;margin-top:14pt;text-indent:0"><i>Trạng thái: ${esc(r.status)}${r.decided?' ngày '+vd(r.decided):''}</i></p></div>`}
 function viewReq(r){modal(reqPaper(r)+`<div class="ft"><button id="pC">Đóng</button><button id="pW">Tải file Word (.doc)</button><button class="pri" id="pP">In</button></div>`,true);
  $('pC').onclick=close;$('pP').onclick=doPrint;
- $('pW').onclick=()=>saveFile('Don_nghi_'+(emp(r.empId)?.name||'').split(' ').join('_')+'_'+r.from+'.doc',`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>body{font-family:'Times New Roman';font-size:14pt}td{vertical-align:top}.c{text-align:center}.qh{font-weight:bold;text-transform:uppercase;font-size:13pt}.tn{font-weight:bold}h4{text-align:center;text-transform:uppercase}.sig{width:100%}</style></head><body>${reqPaper(r,true)}</body></html>`,'application/msword')}
+ $('pW').onclick=()=>saveFile('Don_nghi_'+(emp(r.empId)?.name||'').split(' ').join('_')+'_'+r.from+'.doc',`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>@page{size:A4;margin:20mm 15mm 20mm 30mm}body{font-family:'Times New Roman';font-size:14pt;line-height:130%;text-align:justify}p{margin:0 0 6pt}p.pi{text-indent:1cm}td{vertical-align:top;font-size:13pt}.c{text-align:center}.qh,.cq{font-weight:bold;font-size:13pt}.cq{text-transform:uppercase}.tn{font-weight:bold;font-size:14pt}h4{text-align:center;font-size:14pt;margin:20pt 0 6pt}</style></head><body>${reqPaper(r,true)}</body></html>`,'application/msword')}
 function doPrint(){try{window.print()}catch(e){toast('Khung xem này không cho in. Hãy tải file Word hoặc mở bản HTML trên máy để in.')}}
 
 /* ---------- tổng hợp phép ---------- */
@@ -810,17 +827,23 @@ function rIns(){if(!inM)inM=curMonth();$('inMonth').innerHTML=monthOpts(inM);con
  <tr class="tot"><td></td><td>Cộng (${R.filter(x=>x.base).length} người đóng)</td><td></td><td></td><td class="n">${money(T(x=>x.base))}</td>${[0,1,2].map(i=>`<td class="n">${money(T(x=>x.dn[i]))}</td>`).join('')}<td class="n">${money(T(x=>sum(x.dn)))}</td>${[0,1,2].map(i=>`<td class="n">${money(T(x=>x.ld[i]))}</td>`).join('')}<td class="n">${money(T(x=>sum(x.ld)))}</td>${[0,1,2].map(i=>`<td class="n">${money(T(x=>x.tot[i]))}</td>`).join('')}<td class="n">${money(T(x=>sum(x.tot)))}</td><td></td></tr></tbody>`;
  $('inNote').value=pp.note||'';rCd(y,m)}
 $('inMonth').onchange=e=>{inM=+e.target.value;rIns()};
+function rCdPage(){if(!inM)inM=curMonth();$('cdMonth').innerHTML=monthOpts(inM);rCd(S.year,inM)}
+$('cdMonth').onchange=e=>{inM=+e.target.value;rCdPage()};
 function cdCalc(y,m){const P=S.pay,R=insRows(y,m).filter(x=>x.base),pc=(b,r)=>Math.round(b*r/100);
  const lv={};R.forEach(x=>{lv[x.base]=lv[x.base]||{n:0,names:[]};lv[x.base].n++;lv[x.base].names.push(x.e.name)});
  const fund=R.reduce((a,x)=>a+x.b1,0),fundM=R.filter(x=>String(x.e.cdv)!=='0').reduce((a,x)=>a+x.b1,0),nM=R.filter(x=>String(x.e.cdv)!=='0').length;
  const row=(name,base,rate,up)=>{const amt=pc(base,rate),u=pc(amt,up);return{name,base,rate,amt,up,upAmt:u,keep:100-up,keepAmt:amt-u}};
  const rows=[row('Kinh phí công đoàn (doanh nghiệp đóng)',fund,+P.kpcd,+P.kpcdUp),row('Đoàn phí công đoàn (đoàn viên đóng'+(nM<R.length?', '+nM+' người':'')+')',fundM,+P.dp,+P.dpUp)];
- if(+P.retN>0)rows.push(row('Đoàn phí của đoàn viên về hưu ('+P.retN+' người)',(+P.retN)*(+P.retBase),+P.dp,+P.dpUp));
- const T=k=>rows.reduce((a,r)=>a+r[k],0);return{lv:Object.keys(lv).map(Number).sort((a,b)=>a-b).map(k=>({base:k,n:lv[k].n,names:lv[k].names})),fund,rows,tot:{amt:T('amt'),upAmt:T('upAmt'),keepAmt:T('keepAmt')}}}
+ const ppl=S.employees.map(e=>{const p=payCalc(e,y,m);return p.active?{e,p}:null}).filter(Boolean),ret=ppl.filter(x=>x.p.cdv&&!(x.p.b1>0)&&x.p.dpBase>0);
+ if(ret.length)rows.push(row('Đoàn phí đoàn viên hưởng lương hưu, không đóng BHXH ('+ret.length+' người, tính trên lương cơ sở)',ret.length*(+P.retBase),+P.dp,+P.dpUp));
+ else if(+P.retN>0)rows.push(row('Đoàn phí của đoàn viên về hưu ngoài danh sách ('+P.retN+' người)',(+P.retN)*(+P.retBase),+P.dp,+P.dpUp));
+ const T=k=>rows.reduce((a,r)=>a+r[k],0);return{ppl,lv:Object.keys(lv).map(Number).sort((a,b)=>a-b).map(k=>({base:k,n:lv[k].n,names:lv[k].names})),fund,rows,tot:{amt:T('amt'),upAmt:T('upAmt'),keepAmt:T('keepAmt')}}}
 function rCd(y,m){const c=cdCalc(y,m),P=S.pay,n=c.lv.reduce((a,x)=>a+x.n,0);$('cdTitle').textContent='Kinh phí công đoàn tháng '+m+'/'+y;
  $('cdLv').innerHTML=`<thead><tr><th colspan="4" class="grp g1">Mức đóng bảo hiểm</th></tr><tr><th class="n">STT</th><th class="n">Mức đóng</th><th class="n">Số lượng</th><th class="n">Thành tiền</th></tr></thead><tbody>${c.lv.map((x,i)=>`<tr title="${esc(x.names.join(', '))}"><td class="n">${i+1}</td><td class="n">${money(x.base)}</td><td class="n">${esc(x.n)}</td><td class="n">${money(x.base*x.n)}</td></tr>`).join('')}<tr class="tot"><td></td><td>Tổng cộng</td><td class="n">${esc(n)}</td><td class="n">${money(c.lv.reduce((a,x)=>a+x.base*x.n,0))}</td></tr></tbody>`;
  $('cdTbl').innerHTML=`<thead><tr><th rowspan="2" class="n">STT</th><th rowspan="2">Chỉ tiêu</th><th rowspan="2" class="n">Quỹ lương BHXH</th><th rowspan="2" class="n">Tỷ lệ trích</th><th rowspan="2" class="n">Số tiền</th><th colspan="2" class="grp g1">Nộp công đoàn cấp trên</th><th colspan="2" class="grp g2">Giữ lại CĐCS</th><th rowspan="2" class="n">KP CĐCS 12 tháng</th></tr><tr><th class="n">Tỷ lệ</th><th class="n">Số tiền</th><th class="n">Tỷ lệ</th><th class="n">Số tiền</th></tr></thead><tbody>${c.rows.map((r,i)=>`<tr><td class="n">${i+1}</td><td>${esc(r.name)}</td><td class="n">${money(r.base)}</td><td class="n">${num(r.rate,1)}%</td><td class="n">${money(r.amt)}</td><td class="n">${num(r.up)}%</td><td class="n">${money(r.upAmt)}</td><td class="n">${num(r.keep)}%</td><td class="n">${money(r.keepAmt)}</td><td class="n">${money(r.keepAmt*12)}</td></tr>`).join('')}<tr class="tot"><td></td><td>Tổng cộng</td><td class="n">${money(c.fund)}</td><td class="n">${num(+P.kpcd+(+P.dp),1)}%</td><td class="n">${money(c.tot.amt)}</td><td></td><td class="n">${money(c.tot.upAmt)}</td><td></td><td class="n">${money(c.tot.keepAmt)}</td><td class="n neg">${money(c.tot.keepAmt*12)}</td></tr></tbody>`;
+ $('cdPeople').innerHTML=`<thead><tr><th class="n">STT</th><th>Nhân viên</th><th>Tình trạng</th><th>Đoàn phí tính trên</th><th class="n">Mức tính</th><th class="n">Kinh phí CĐ ${num(+P.kpcd,1)}%</th><th class="n">Đoàn phí ${num(+P.dp,1)}%</th><th class="n">Cộng</th><th></th></tr></thead><tbody>${c.ppl.map((x,i)=>{const p=x.p,e=x.e,on=p.cdv,tot=p.kpcd+p.dp,bs=p.b1>0?'Lương đóng BHXH':p.dpBase>0?'Lương cơ sở (không đóng BHXH)':'—';return `<tr class="${on?'':'mute'}"><td class="n">${i+1}</td><td><div class="who">${av(e,32)}<div><b>${esc(e.name)}</b><div class="sub">${esc(e.title||'')}</div></div></div></td><td>${on?'<span style="color:#1F7A4D;font-weight:600">Đoàn viên</span>':'Không phải đoàn viên'}</td><td>${on?esc(bs):'—'}</td><td class="n">${on?money(p.dpBase):'—'}</td><td class="n">${money(p.kpcd)}</td><td class="n">${money(p.dp)}</td><td class="n"><b>${money(tot)}</b></td><td>${isHR()?`<button class="sm" data-ee="${esc(e.id)}">Sửa</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="9" class="mute">Chưa có nhân viên.</td></tr>'}<tr class="tot"><td></td><td>Cộng ${c.ppl.length} nhân viên</td><td></td><td></td><td class="n">${money(c.ppl.reduce((a,x)=>a+(x.p.cdv?x.p.dpBase:0),0))}</td><td class="n">${money(c.ppl.reduce((a,x)=>a+x.p.kpcd,0))}</td><td class="n">${money(c.ppl.reduce((a,x)=>a+x.p.dp,0))}</td><td class="n">${money(c.ppl.reduce((a,x)=>a+x.p.kpcd+x.p.dp,0))}</td><td></td></tr></tbody>`;
  return c}
+$('cdPeople').addEventListener('click',e=>{const b=e.target.closest('button[data-ee]');if(b&&isHR())empForm(emp(b.dataset.ee))});
 function savePaid(){const ms=S.year+'-'+String(inM).padStart(2,'0'),paid=Math.max(0,Math.round(+$('inPaid').value||0)),note=$('inNote').value.trim();
  S.insPaid=(S.insPaid||[]).filter(a=>a.month!==ms).concat([{month:ms,paid,note}]);rIns();sync('saveInsPaid',{month:ms,paid,note}).then(()=>toast('Đã lưu số tiền đã nộp')).catch(()=>{})}
 $('inKpi').addEventListener('change',e=>{if(e.target.id==='inPaid')savePaid()});$('inNote').onchange=savePaid;
@@ -860,7 +883,7 @@ function rCk(){const t=todayISO();if(!ckDay)ckDay=t;$('ckDay').value=ckDay;
   return `<tr><td><div class="who">${av(e,34)}<div><b>${esc(e.name)}</b><div class="sub">${esc(e.code)}</div></div></div></td><td>${L.map(c=>{const st=site(c.siteId),out=st&&c.src==='gps'&&c.dist>st.r;return `<div class="hit"><b>${esc(String(c.t).slice(11,16))}</b> ${esc(st?st.name:'Công trình đã xóa')}${out?` <span class="neg">ngoài ${money(c.dist)} m</span>`:''}${c.src!=='gps'?' <span class="pill st-cho">nhập tay</span>':''}${c.photo&&String(c.photo).startsWith('https:')?` <a href="${esc(c.photo)}" target="_blank" rel="noopener">Ảnh</a>`:c.photo&&String(c.photo).startsWith('sb:')?` <a href="#" data-ph="${esc(c.photo)}">Ảnh</a>`:''}${c.note?` <span class="sub">${esc(c.note)}</span>`:''}${isHR()?` <button class="sm red" data-cx="${esc(c.id)}" aria-label="Xóa lượt">Xóa</button>`:''}</div>`}).join('')}</td><td>${esc(L[0].t.slice(11,16))} – ${esc(L[L.length-1].t.slice(11,16))}</td><td class="n">${k.wd?fmtM(k.mins):''}</td><td>${k.late?`<span class="neg">Trễ ${k.late<60?k.late+' phút':fmtM(k.late)}</span>`:''}${k.late&&k.early?'<br>':''}${k.early?`<span class="neg">Về sớm ${k.early<60?k.early+' phút':fmtM(k.early)}</span>`:''}</td><td class="n"><b>${k.wd?num(k.cong,2):''}</b></td><td>${ot.map(q=>{const o=otOf(q);return `${esc(q.tFrom)}–${esc(q.tTo)} <span class="pill ${stc(q.status)}">${esc(q.status)}</span>${q.status==='Đã duyệt'?`<div class="sub">Tính ${num(o.vh,2)} giờ${o.flag?' · '+esc(o.flag):''}</div>`:''}`}).join('<br>')}</td><td class="sub">${esc(k.why)}${fl.length?(k.why?'; ':'')+fl.length+' lượt cần kiểm tra':''}</td></tr>`}).join('')||'<tr><td colspan="8" class="mute">Chưa có lượt chấm công nào trong ngày.</td></tr>'}</tbody>`;
  $('ckAbsent').innerHTML=isQL()&&(absent.length||leave.length)?`${absent.length?`<div class="sub" style="margin-bottom:4px">Chưa chấm công:</div><div class="chips">${absent.map(e=>`<span class="chip">${esc(e.name)}</span>`).join('')}</div>`:''}${leave.length?`<div class="sub" style="margin:8px 0 4px">Nghỉ theo bảng chấm công:</div><div class="chips">${leave.map(e=>`<span class="chip mute">${esc(e.name)} · ${esc(S.marks[e.id][ckDay])}</span>`).join('')}</div>`:''}`:'';
  $('siteCards').innerHTML=S.sites.map(x=>{const n=S.checkins.filter(c=>c.siteId===x.id&&String(c.t).slice(0,10)===ckDay).length;
-  return `<div class="card"><div class="row between"><b>${esc(x.name)}</b><span class="pill st-duyet">${esc(n)} lượt</span></div><div class="sub">Bán kính ${esc(x.r)} m · ${esc(x.lat)}, ${esc(x.lng)}</div><div class="row" style="margin-top:8px"><a href="${U}www.google.com/maps?q=${encodeURIComponent(x.lat+','+x.lng)}" target="_blank" rel="noopener">Google Maps</a>${isHR()?` <button class="sm" data-sm="${esc(x.id)}">Sửa</button> <button class="sm red" data-sx="${esc(x.id)}">Xóa</button>`:''}</div></div>`}).join('')||`<div class="card empty"><b>Chưa có công trình</b><div class="sub">${isHR()?'Bấm “+ Thêm công trình”, đặt tên và thả ghim trên bản đồ.':'Admin chưa khai báo công trình.'}</div></div>`;
+  return `<div class="card"><div class="row between"><b>${esc(x.name)}</b><span class="pill st-duyet">${esc(n)} lượt</span></div><div class="sub">Bán kính ${esc(x.r)} m · ${esc(x.lat)}, ${esc(x.lng)}</div><div class="row" style="margin-top:8px"><a href="${U}www.google.com/maps?q=${encodeURIComponent(x.lat+','+x.lng)}" target="_blank" rel="noopener">Google Maps</a>${isHR()?` <button class="sm pri" data-sh="${esc(x.id)}">📍 Thả lại định vị</button> <button class="sm" data-sm="${esc(x.id)}">Sửa trên bản đồ</button> <button class="sm red" data-sx="${esc(x.id)}">Xóa</button>`:''}</div></div>`}).join('')||`<div class="card empty"><b>Chưa có công trình</b><div class="sub">${isHR()?'Đứng tại công trình, bấm “+ Thêm công trình” rồi “Thả định vị”.':'Admin chưa khai báo công trình.'}</div></div>`;
  if(isQL()){const cur=$('ckEmp').value;$('ckEmp').innerHTML=act.map(e=>`<option value="${esc(e.id)}" ${e.id===cur?'selected':''}>${esc(e.name)}</option>`).join('');
   $('ckSite').innerHTML=S.sites.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');if(!$('ckT').value)$('ckT').value=ckDay+'T08:00';}
  const R=S.ckRule,w=W();$('ckRule').innerHTML=`<label>Giờ vào làm<input id="w_start" type="time" value="${esc(w.start)}"></label><label>Giờ tan làm<input id="w_end" type="time" value="${esc(w.end)}"></label><label>Nghỉ trưa từ<input id="w_lf" type="time" value="${esc(w.lunchFrom)}"></label><label>Nghỉ trưa đến<input id="w_lt" type="time" value="${esc(w.lunchTo)}"></label><label>Được trễ buổi sáng (phút)<input id="w_grace" type="number" min="0" step="1" value="${esc(w.grace)}"></label><label>Số giờ công/ngày<input id="w_hours" type="number" min="1" step="0.5" value="${esc(w.hours)}"></label><label>Thiếu giờ thì tính<select id="w_partial"><option value="ratio" ${w.partial!=='half'?'selected':''}>Theo tỷ lệ giờ (VD 6 giờ = 0,75 công)</option><option value="half" ${w.partial==='half'?'selected':''}>Đủ nửa số giờ = ½ công</option></select></label><label>Số lượt tối thiểu/ngày<input id="r_min" type="number" min="1" step="1" value="${esc(R.minHits)}"></label><label>Sai số GPS tối đa (m)<input id="r_acc" type="number" min="10" step="10" value="${esc(R.maxAcc||100)}"></label><label style="grid-template-columns:auto 1fr;align-items:center;color:var(--ink)"><input type="checkbox" id="r_photo" style="min-height:20px;width:20px" ${R.photo===false?'':'checked'}> Bắt buộc chụp ảnh khi chấm công</label>`;
@@ -874,10 +897,11 @@ $('ckManual').onclick=()=>{const e=$('ckEmp').value,t=$('ckT').value,si=$('ckSit
  const c={id:'tmp'+uidg(),empId:e,t:t.slice(0,16)+':00',lat:null,lng:null,acc:null,siteId:si,dist:0,src:'tay',note:$('ckNote').value.trim()};
  S.checkins.push(c);ckDay=t.slice(0,10);rCk();toast('Đã thêm lượt nhập tay');sync('manualCheckin',{empId:e,t,siteId:si,note:c.note},true).catch(()=>{})};
 $('ckTbl').addEventListener('click',e=>{const b=e.target.closest('[data-cx]');if(!b)return;ask('Xóa lượt điểm danh này?',()=>{S.checkins=S.checkins.filter(c=>c.id!==b.dataset.cx);rCk();sync('deleteCheckin',{id:b.dataset.cx},true).catch(()=>{})},'Xóa')});
-$('siteCards').addEventListener('click',e=>{const b=e.target.closest('[data-sx],[data-sm]');if(!b)return;
+$('siteCards').addEventListener('click',e=>{const b=e.target.closest('[data-sx],[data-sm],[data-sh]');if(!b)return;
+ if(b.dataset.sh)return siteHere(site(b.dataset.sh));
  if(b.dataset.sm)return pickSite(site(b.dataset.sm));
  const x=site(b.dataset.sx);ask('Xóa công trình “'+x.name+'”? Các lượt điểm danh cũ vẫn giữ.',()=>{S.sites=S.sites.filter(s=>s.id!==x.id);saveCfg();rCk()},'Xóa')});
-$('stNew').onclick=()=>pickSite(null);
+$('stNew').onclick=()=>siteHere(null);
 $('ckWrite').onclick=()=>{const y=+ckDay.slice(0,4),m=+ckDay.slice(5,7),pre=ckDay.slice(0,7);let skip=0;
  const plan=[];S.employees.forEach(e=>{const days=[...new Set(S.checkins.filter(c=>c.empId===e.id&&String(c.t).startsWith(pre)).map(c=>c.t.slice(0,10)))];
   days.filter(d=>d<todayISO()&&employed(e,d)).forEach(d=>{const c=congCode(dayWork(e.id,d));if(!c)return;const cur=(S.marks[e.id]||{})[d];if(cur&&!['X','X/2','V'].includes(cur)&&!/^H[0-9]/.test(cur)){skip++;return}plan.push([e.id,d,c])})});
@@ -900,7 +924,26 @@ async function geocode(q){
  for(const v of [base,noNum]){try{const r=await fetch(U+'photon.komoot.io/api/?limit=5&lat=10.78&lon=106.70&q='+encodeURIComponent(v)).then(x=>x.json());
   const f=(r&&r.features||[]).filter(x=>x.geometry&&x.geometry.coordinates);if(f.length)return f.map(x=>({lat:+x.geometry.coordinates[1],lng:+x.geometry.coordinates[0],name:[x.properties.name,x.properties.street,x.properties.district,x.properties.city].filter(Boolean).join(', ')}))}catch(e){}}
  return []}
-async function pickSite(x){try{await leaflet()}catch(e){toast(e.message);return}
+
+/* Thả định vị: đứng tại công trình, bấm 1 nút là lưu tọa độ GPS (không cần bản đồ, không nhập tay) */
+function siteHere(x){const r0=x?x.r:100;
+ modal(`<h3>${x?'Thả lại định vị công trình':'Thả định vị công trình'}</h3>
+ <p class="sub">Đứng tại công trình, đặt tên rồi bấm nút bên dưới. Điện thoại sẽ tự lấy tọa độ nơi anh/chị đang đứng.</p>
+ <div class="form" style="margin-top:10px;grid-template-columns:minmax(0,1fr) 150px"><label>Tên công trình *<input id="shName" value="${esc(x?x.name:'')}" placeholder="VD: Khu dân cư Bình Trưng – Gói 2"></label><label>Bán kính hợp lệ (m)<input id="shRad" type="number" min="20" step="10" value="${esc(r0)}"></label></div>
+ <button class="pri" id="shGo" style="width:100%;margin-top:12px;min-height:54px;font-size:16px">📍 Thả định vị tại vị trí tôi đang đứng</button>
+ <div id="shR" class="sub" style="margin-top:10px"></div>
+ <div class="ft"><button id="shC">Hủy</button><button class="pri" id="shOk" disabled>Lưu công trình</button></div>`,true);
+ let pos=null;$('shC').onclick=close;
+ $('shGo').onclick=async()=>{const R=$('shR');$('shGo').disabled=true;R.textContent='Đang lấy vị trí GPS, chờ vài giây…';
+  let best=null;try{for(let i=0;i<3;i++){const p=await getPos(i?8000:15000);if(!best||p.coords.accuracy<best.coords.accuracy)best=p;if(best.coords.accuracy<=25)break}}catch(e){if(!best){R.innerHTML='<b style="color:var(--bad,#c2342a)">'+esc(e.message)+'.</b> Hãy bật định vị (GPS) trên điện thoại và cho phép trình duyệt dùng vị trí, rồi bấm lại.';$('shGo').disabled=false;return}}
+  const c=best.coords;pos=[+c.latitude.toFixed(6),+c.longitude.toFixed(6)];$('shGo').disabled=false;$('shGo').textContent='📍 Thả lại định vị';
+  const acc=Math.round(c.accuracy);R.innerHTML=`Đã thả định vị: <b>${pos[0]}, ${pos[1]}</b> (sai số ±${acc} m). <a href="${U}www.google.com/maps?q=${pos[0]},${pos[1]}" target="_blank" rel="noopener">Xem trên Google Maps</a>`+(acc>50?'<br>Sai số khá lớn: ra chỗ thoáng, chờ GPS ổn định rồi bấm thả lại cho chính xác.':'');
+  if((+$('shRad').value||0)<acc)$('shRad').value=Math.max(100,Math.ceil(acc*1.5/10)*10);$('shOk').disabled=false};
+ $('shOk').onclick=()=>{const name=$('shName').value.trim();if(!name){toast('Nhập tên công trình');$('shName').focus();return}if(!pos)return;
+  const rad=Math.max(20,+$('shRad').value||100);
+  if(x)Object.assign(x,{name,lat:pos[0],lng:pos[1],r:rad});else S.sites.push({id:'s'+uidg(),name,lat:pos[0],lng:pos[1],r:rad});
+  close();rCk();saveCfg();toast('Đã lưu định vị công trình')}}
+async function pickSite(x){try{await leaflet()}catch(e){toast('Bản đồ chưa tải được, dùng thả định vị trực tiếp');return siteHere(x)}
  const la0=x?x.lat:10.7769,lo0=x?x.lng:106.7009,r0=x?x.r:200;
  modal(`<h3>${x?'Sửa công trình':'Thêm công trình'}</h3>
  <div class="form" style="margin-top:10px;grid-template-columns:minmax(0,1fr) 150px"><label>Tên công trình *<input id="mpName" value="${esc(x?x.name:'')}" placeholder="VD: Khu dân cư Bình Trưng – Gói 2"></label><label>Bán kính hợp lệ (m)<input id="mpRad" type="number" min="20" step="10" value="${esc(r0)}"></label></div>
@@ -950,7 +993,7 @@ function rSet(){const c=S.company,P=S.pay;
  const f=(id,l,v,t='text',x='')=>`<label>${l}<input id="${esc(id)}" type="${esc(t)}" value="${esc(v)}" ${x}></label>`;
  $('setGen').innerHTML=f('s_cn','Tên công ty',c.name)+f('s_city','Địa danh ghi trên đơn',c.city)+f('s_ap','Người duyệt đơn (chức danh)',c.approver)+f('s_bx','Cơ quan BHXH nơi nộp',c.bhxhOffice||'')+f('s_y','Năm theo dõi',S.year,'number','min="2020" max="2100"')+f('s_cd','Thời điểm tính phép',S.calcDate,'date')+f('s_rd','Ngưỡng ngày làm tròn tháng',S.roundDay,'number','min="1" max="28"')+f('s_rs','Bước làm tròn số phép',S.roundStep,'number','step="0.5" min="0.5"')+`<label>Làm việc thứ Bảy<select id="s_sat"><option value="off" ${S.satMode==='off'?'selected':''}>Không (T2–T6)</option><option value="half" ${S.satMode==='half'?'selected':''}>Sáng thứ Bảy (0,5 công)</option><option value="full" ${S.satMode==='full'?'selected':''}>Cả ngày thứ Bảy</option></select></label><label>Ô trống ngày làm việc trên bảng chấm công<select id="s_blank"><option value="work" ${S.blankMode!=='absent'?'selected':''}>Coi là đi làm</option><option value="absent" ${S.blankMode==='absent'?'selected':''}>Coi là vắng (chỉ tính công khi có X, X/2 hoặc điểm danh)</option></select></label>`+f('s_ck','Link trang điểm danh riêng (https)',S.checkinUrl||'','url');
  const g=(k,l,st='1000')=>f('p_'+k,l,P[k],'number','step="'+st+'"');
- $('setPay').innerHTML=g('bhxh','BHXH NLĐ (%)','0.1')+g('bhyt','BHYT NLĐ (%)','0.1')+g('bhtn','BHTN NLĐ (%)','0.1')+g('dnBhxh','BHXH DN (%)','0.1')+g('dnBhyt','BHYT DN (%)','0.1')+g('dnBhtn','BHTN DN (%)','0.1')+g('kpcd','Kinh phí công đoàn DN (%)','0.1')+g('kpcdUp','KPCĐ nộp cấp trên (%)','1')+g('dp','Đoàn phí đoàn viên (%)','0.1')+g('dpUp','Đoàn phí nộp cấp trên (%)','1')+g('retN','Số đoàn viên về hưu','1')+g('retBase','Mức tính đoàn phí người về hưu (đ)')+`<label>Trừ đoàn phí vào lương<select id="p_dpDeduct"><option value="1" ${+P.dpDeduct?'selected':''}>Có</option><option value="0" ${+P.dpDeduct?'':'selected'}>Không</option></select></label>`+g('capBefore','Trần BHXH/BHYT trước mốc (đ)')+f('p_capFrom','Mốc đổi trần',P.capFrom,'date')+g('capAfter','Trần BHXH/BHYT từ mốc (đ)')+g('capBhtn','Trần BHTN (đ)')+g('minWage','Lương tối thiểu vùng (đ)')+g('ded','Giảm trừ bản thân (đ/tháng)')+g('depDed','Giảm trừ mỗi NPT (đ/tháng)')+g('unpaidLimit','Ngưỡng ngày không lương thôi đóng BH','1');
+ $('setPay').innerHTML=g('bhxh','BHXH NLĐ (%)','0.1')+g('bhyt','BHYT NLĐ (%)','0.1')+g('bhtn','BHTN NLĐ (%)','0.1')+g('dnBhxh','BHXH DN (%)','0.1')+g('dnBhyt','BHYT DN (%)','0.1')+g('dnBhtn','BHTN DN (%)','0.1')+g('kpcd','Kinh phí công đoàn DN (%)','0.1')+g('kpcdUp','KPCĐ nộp cấp trên (%)','1')+g('dp','Đoàn phí đoàn viên (%)','0.1')+g('dpUp','Đoàn phí nộp cấp trên (%)','1')+g('retN','Đoàn viên về hưu NGOÀI danh sách nhân viên (người)','1')+g('retBase','Lương cơ sở – mức tính đoàn phí người không đóng BHXH (đ)')+`<label>Trừ đoàn phí vào lương<select id="p_dpDeduct"><option value="1" ${+P.dpDeduct?'selected':''}>Có</option><option value="0" ${+P.dpDeduct?'':'selected'}>Không</option></select></label>`+g('capBefore','Trần BHXH/BHYT trước mốc (đ)')+f('p_capFrom','Mốc đổi trần',P.capFrom,'date')+g('capAfter','Trần BHXH/BHYT từ mốc (đ)')+g('capBhtn','Trần BHTN (đ)')+g('minWage','Lương tối thiểu vùng (đ)')+g('ded','Giảm trừ bản thân (đ/tháng)')+g('depDed','Giảm trừ mỗi NPT (đ/tháng)')+g('unpaidLimit','Ngưỡng ngày không lương thôi đóng BH','1');
  const o=O(),og=(k,l,st)=>f('o_'+k,l,o[k],'number','step="'+(st||'1')+'"');
  $('setOT').innerHTML=og('rNormal','Ngày thường (%)')+og('rWeekly','Ngày nghỉ hằng tuần (%)')+og('rHoliday','Ngày lễ, tết (%)')+og('maxDay','Tối đa giờ/ngày làm việc')+og('maxRest','Tối đa giờ/ngày nghỉ')+og('maxMonth','Tối đa giờ/tháng')+og('maxYear','Tối đa giờ/năm')
   +`<label>Đối chiếu với điểm danh<select id="o_verify"><option value="1" ${o.verify?'selected':''}>Có – chỉ trả giờ có mặt theo điểm danh</option><option value="0" ${o.verify?'':'selected'}>Không – trả đủ giờ đã duyệt</option></select></label><label>Miễn thuế TNCN tiền tăng ca<select id="o_tax"><option value="diff" ${o.tax!=='all'?'selected':''}>Phần chênh lệch so với lương giờ thường</option><option value="all" ${o.tax==='all'?'selected':''}>Toàn bộ tiền tăng ca</option></select></label>`;
@@ -1034,8 +1077,8 @@ uiApply(uiGet());
 
 /* ---------- phân quyền duyệt đơn (Admin HR phân bổ) ---------- */
 function rAp(){const ed=ME.role==='HR',T=Object.keys(RQT),P=(S.employees||[]).concat(S.sys||[]).filter(e=>e.role&&e.role!=='NV'&&!e.end);
- $('apNote').textContent=ed?'Tích chọn vai trò hoặc từng người được duyệt mỗi loại đơn. Không ai tự duyệt đơn của chính mình.':'Chỉ Admin HR được thay đổi bảng phân quyền này.';
- $('apTbl').innerHTML=`<thead><tr><th>Loại đơn</th>${['GD','HR','QL'].map(r=>`<th class="n">${ROLEN[r]}</th>`).join('')}<th>Người được chỉ định thêm</th></tr></thead><tbody>${T.map(t=>{const a=apCfg(t);
+ $('apNote').innerHTML=`<div class="aprule"><b>Quy tắc duyệt theo cấp của người nộp đơn</b><div class="apr"><span class="pill st-duyet">Nhân viên</span><span>nộp đơn → những người được tích ở bảng bên dưới duyệt.</span></div><div class="apr"><span class="pill st-cho">Quản lý</span><span>nộp đơn → <b>luôn do Giám đốc duyệt</b> (không áp dụng bảng bên dưới; Admin HR và Quản lý khác không duyệt được).</span></div><div class="apr"><span class="pill st-huy">Giám đốc</span><span>nộp đơn → chỉ người được tích hoặc chỉ định ở bảng bên dưới duyệt (nên tích Admin HR).</span></div><div class="sub" style="margin-top:6px">Không ai tự duyệt đơn của chính mình. ${ed?'Bảng dưới chỉ áp dụng cho đơn của Nhân viên và Giám đốc.':'Chỉ Admin HR được thay đổi bảng phân quyền này.'}</div></div>`;
+ $('apTbl').innerHTML=`<thead><tr><th>Loại đơn (đơn của Nhân viên / Giám đốc)</th>${['GD','HR','QL'].map(r=>`<th class="n">${ROLEN[r]} duyệt</th>`).join('')}<th>Người được chỉ định thêm</th></tr></thead><tbody>${T.map(t=>{const a=apCfg(t);
   return `<tr><td><b>${esc(RQT[t])}</b></td>${['GD','HR','QL'].map(r=>`<td class="n"><input type="checkbox" data-apt="${esc(t)}" data-apr="${esc(r)}" ${a.roles.includes(r)?'checked':''} ${ed?'':'disabled'} style="width:18px;height:18px" aria-label="${esc(ROLEN[r]+' duyệt '+RQT[t])}"></td>`).join('')}
   <td><div class="chips">${a.users.map(id=>{const e=emp(id);return e?`<span class="chip">${esc(e.name)}${ed?` <a href="#" data-apx="${esc(t)}|${esc(id)}" aria-label="Bỏ">×</a>`:''}</span>`:''}).join('')}${ed?`<select data-apu="${esc(t)}" style="max-width:190px"><option value="">+ Thêm người…</option>${P.filter(e=>!a.users.includes(e.id)).map(e=>`<option value="${esc(e.id)}">${esc(e.name)} (${esc(ROLEN[e.role]||e.role)})</option>`).join('')}</select>`:''}</div></td></tr>`}).join('')}</tbody>`}
 function apSet(t,fn){S.approve=JSON.parse(JSON.stringify(S.approve||defaults().approve));const a=S.approve[t]=S.approve[t]||{roles:[],users:[]};a.roles=a.roles||[];a.users=a.users||[];fn(a);
