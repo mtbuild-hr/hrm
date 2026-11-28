@@ -1088,7 +1088,7 @@ window.addEventListener('unhandledrejection',function(e){window.__err(String(e.r
   <div class="ng">Hệ thống</div>
   <a href="#quy-tac" data-v="quy-tac"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M3.5 6h17M3.5 12h17M3.5 18h17'/><circle class='s' cx='9' cy='6' r='2.6'/><circle class='d' cx='15.5' cy='12' r='2.6'/><circle class='s' cx='8' cy='18' r='2.6'/></svg></span><span>Quy tắc &amp; dữ liệu</span></a>
  </nav>
- <div class="me"><div class="who"><button class="avbtn" id="meAv" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện"></button><div><b id="who"></b><div class="sub" id="store"></div></div></div><div class="row"><button class="sm" id="uiBtn">Giao diện</button><button class="sm" id="pinBtn">Đổi PIN</button><button class="sm" id="outBtn">Đăng xuất</button></div><div class="ver">Phiên bản 28/11/2026 · v29</div></div>
+ <div class="me"><div class="who"><button class="avbtn" id="meAv" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện"></button><div><b id="who"></b><div class="sub" id="store"></div></div></div><div class="row"><button class="sm" id="uiBtn">Giao diện</button><button class="sm" id="pinBtn">Đổi PIN</button><button class="sm" id="outBtn">Đăng xuất</button></div><div class="ver">Phiên bản 28/11/2026 · v30</div></div>
 </header>
 <main>
 <section id="v-tong-quan">
@@ -1314,7 +1314,7 @@ const setStore=t=>{$('store').textContent=t;const p=$('prog');if(/Đang/.test(t)
 let PEND=0;
 async function sync(action,payload,again){PEND++;setStore('Đang lưu…');
  try{const r=await call(action,again?Object.assign({},payload,{__boot:1}):payload);PEND--;setStore(PEND?'Đang lưu…':'Đã lưu vào Google Sheet');if(again&&!PEND){if(r&&r.__boot)apply(r.__boot);else await refresh()}return r}
- catch(e){PEND=Math.max(0,PEND-1);setStore('');if(e.message==='AUTH'){logout('Phiên đăng nhập đã hết hạn');throw e}toast('Không lưu được: '+e.message);refresh().catch(()=>{});throw e}}
+ catch(e){PEND=Math.max(0,PEND-1);setStore('');if(e.message==='AUTH'){logout('Phiên đăng nhập đã hết hạn');throw e}toast('Không lưu được: '+e.message);if(action==='saveEmployee'){setTimeout(()=>modal(`<h3>Không lưu được hồ sơ</h3><p class="sub">Chụp màn hình khung này gửi cho người hỗ trợ.</p><p style="padding:12px;border-radius:12px;background:#fdeaea;color:#b42318;font-weight:700;word-break:break-word">${esc(e.message)}</p><p class="sub">Phiên bản: v30 · Máy chủ: ${esc((window.MT_CFG&&MT_CFG.api||'').replace(/^https?:\/\//,'').slice(0,60))}</p><div class="ft"><button class="pri" id="seX">Đóng</button></div>`),$('seX')&&0);setTimeout(()=>{const b=$('seX');if(b)b.onclick=close},50)}refresh().catch(()=>{});throw e}}
 async function refresh(){const d=await call('bootstrap',{});if(S&&JSON.stringify(d)===LASTBOOT)return;apply(d)}
 function apply(d){
  LASTBOOT=JSON.stringify(d);sSet('mtbuild-boot',LASTBOOT);
