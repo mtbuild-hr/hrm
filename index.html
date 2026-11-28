@@ -1123,7 +1123,7 @@ window.addEventListener('unhandledrejection',function(e){window.__err(String(e.r
   <div class="ng">Hệ thống</div>
   <a href="#quy-tac" data-v="quy-tac"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M3.5 6h17M3.5 12h17M3.5 18h17'/><circle class='s' cx='9' cy='6' r='2.6'/><circle class='d' cx='15.5' cy='12' r='2.6'/><circle class='s' cx='8' cy='18' r='2.6'/></svg></span><span>Quy tắc &amp; dữ liệu</span></a>
  </nav>
- <div class="me"><div class="who"><button class="avbtn" id="meAv" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện"></button><div><b id="who"></b><div class="sub" id="store"></div></div></div><div class="row"><button class="sm" id="uiBtn">Giao diện</button><button class="sm" id="pinBtn">Đổi PIN</button><button class="sm" id="outBtn">Đăng xuất</button></div><div class="ver">Phiên bản 28/11/2026 · v37</div></div>
+ <div class="me"><div class="who"><button class="avbtn" id="meAv" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện"></button><div><b id="who"></b><div class="sub" id="store"></div></div></div><div class="row"><button class="sm" id="uiBtn">Giao diện</button><button class="sm" id="pinBtn">Đổi PIN</button><button class="sm" id="outBtn">Đăng xuất</button></div><div class="ver">Phiên bản 28/11/2026 · v42</div></div>
 </header>
 <main>
 <section id="v-tong-quan">
@@ -1672,7 +1672,7 @@ function reqForm(){const act=S.employees.filter(e=>(!e.end||e.end>=todayISO())&&
   {const tmp=Object.assign({},r),sel=$('q_ap'),keep=sel.value;if(tmp.type==='TC'){tmp.to=tmp.from}else if(tmp.from&&(tmp.to||tmp.from)>=tmp.from){tmp.to=tmp.to||tmp.from;try{tmp.days=reqDays(tmp)}catch(_){}}
    const L=apCands(tmp),q=emp(r.empId),pref=(q&&q.mgr&&L.some(c=>c.id===q.mgr))?q.mgr:(L.find(c=>c.role==='GD')||L[0]||{}).id;
    sel.innerHTML=L.length?L.map(c=>`<option value="${esc(c.id)}">${esc(c.name)} · ${esc(({QL:'Quản lý',GD:'Giám đốc',HR:'Admin HR',NV:'Nhân viên'})[c.role]||c.role)}${c.title?' · '+esc(c.title):''}</option>`).join(''):'<option value="">Chưa có ai được phân quyền duyệt loại đơn này</option>';
-   sel.value=L.some(c=>c.id===keep)?keep:(pref||'');{const c=L.find(x=>x.id===sel.value),w=$('q_apw');if(w)w.innerHTML=c&&c.hasEmail===false?'<div class="warnbox">Người này chưa có email trong hồ sơ nên không nhận được thư nhắc. Nhờ Admin HR nhập email ở mục Nhân viên.</div>':c?'<div class="sub">Hệ thống sẽ gửi email nhắc người duyệt khi đơn được gửi.</div>':''}}
+   sel.value=L.some(c=>c.id===keep)?keep:(pref||'');{const c=L.find(x=>x.id===sel.value),w=$('q_apw');if(w)w.innerHTML=c&&c.hasEmail===false?'<div class="warnbox">Người này chưa có email nên không nhận được thư nhắc duyệt. '+(canEdit()?'<button class="sm pri" type="button" data-addmail="'+esc(c.id)+'">Nhập email ngay</button>':'Nhờ Admin HR nhập email.')+'</div>':c?'<div class="sub">Hệ thống sẽ gửi email nhắc người duyệt khi đơn được gửi.</div>':''}}
   const tc=r.type==='TC';['q_toL','q_hoL'].forEach(i=>$(i).hidden=tc);$('q_h').parentElement.hidden=tc;['q_tfL','q_ttL'].forEach(i=>$(i).hidden=!tc);$('q_fL').textContent=tc?'Ngày tăng ca *':'Từ ngày *';$('q_rL').textContent=tc?'Nội dung công việc tăng ca *':'Lý do *';
   if(tc)return otInfo(r);
   $('q_h').disabled=r.type!=='P'||r.from!==r.to;if($('q_h').disabled)$('q_h').checked=r.half=false;
@@ -1682,7 +1682,7 @@ function reqForm(){const act=S.employees.filter(e=>(!e.end||e.end>=todayISO())&&
    h+=`<p class="sub">Phép năm đã tích lũy đến hết tháng ${mo}/${esc(ry)}: <b>${num(l.total+l.carry)}</b> ngày (gồm tồn năm trước ${num(l.carry)}); đã nghỉ: ${num(l.used)}; đang chờ duyệt: ${num(l.pend)}; còn được nghỉ: <b>${num(Math.max(0,l.left-l.pend))}</b>; sau đơn này: <b class="${after<0?'neg':''}">${num(after)}</b></p>`;
    if(after<0){apErr=`Không được ứng phép năm: phép chỉ được nghỉ trong phạm vi đã tích lũy đến hết tháng ${mo}/${ry}. Đơn xin ${num(r.days)} ngày nhưng chỉ còn được nghỉ ${num(Math.max(0,l.left-l.pend))} ngày. Có thể đổi sang nghỉ không lương hoặc nghỉ việc riêng, hoặc chọn ngày nghỉ ở tháng sau khi phép đã tích lũy thêm.`;h+=`<div class="warnbox">${esc(apErr)}</div>`}}
   if(r.days===0)h+='<div class="warnbox">Khoảng chọn không có ngày làm việc nào.</div>';
-  const ov=S.requests.find(x=>x.empId===r.empId&&['Chờ duyệt','Đã duyệt'].includes(x.status)&&x.from<=r.to&&x.to>=r.from);if(ov)h+=`<div class="warnbox">Trùng với đơn ${vd(ov.from)} – ${vd(ov.to)} (${esc(ov.status)}).</div>`;
+  const ov=S.requests.find(x=>{if(x.empId!==r.empId||x.type==='TC'||!['Chờ duyệt','Đã duyệt'].includes(x.status)||x.from>r.to||x.to<r.from)return false;for(let d=(x.from>r.from?x.from:r.from),end=(x.to<r.to?x.to:r.to);d<=end;d=addD(d,1))if(wt(d,e)>0&&!HOL.has(d))return true;return false});if(ov)h+=`<div class="warnbox">Trùng với đơn ${vd(ov.from)} – ${vd(ov.to)} (${esc(ov.status)}).</div>`;
   if(!employed(e,r.from)||!employed(e,r.to))h+='<div class="warnbox">Có ngày nằm ngoài thời gian làm việc của nhân viên.</div>';
   $('q_info').innerHTML=h;return apErr?null:r};
  const otInfo=r=>{r.to=r.from;r.tFrom=$('q_tf').value;r.tTo=$('q_tt').value;r.half=false;
@@ -2387,14 +2387,16 @@ function admList(){const L=S.sys||[],RV=e=>e.role==='GD'?'Giám đốc':e.role==
 function admForm(x,preRole){const n=!x;x=x?Object.assign({},x):{id:'',name:'',code:'',role:preRole||'HR',sys:'1',start:todayISO(),base:12,dept:'Hành chính – Nhân sự',title:preRole==='XEM'?'Tài khoản chỉ xem':'Admin HR'};
  modal(`<h3>${n?(x.role==='XEM'?'Tạo tài khoản chỉ xem':'Tạo tài khoản Admin'):'Sửa tài khoản: '+esc(x.name)}</h3><div class="form" style="margin-top:10px"><label>Họ và tên *<input id="a_name" value="${esc(x.name)}"></label><label>Mã đăng nhập *<input id="a_code" value="${esc(x.code)}" placeholder="VD: HR01"></label>
  <label>Vai trò<select id="a_role"><option value="HR" ${x.role==='HR'?'selected':''}>Admin HR – được xem và được sửa</option><option value="GD" ${x.role==='GD'?'selected':''}>Giám đốc – xem tất cả, duyệt đơn</option><option value="XEM" ${x.role==='XEM'?'selected':''}>Chỉ xem – không được sửa</option></select></label>
- ${n?`<label>PIN đăng nhập (để trống: tạo ngẫu nhiên)<input id="a_pin" type="password" maxlength="20" autocomplete="new-password"></label>`:''}</div><p class="neg" id="aE"></p><div class="ft"><button id="aX">Quay lại</button><button class="pri" id="aS">Lưu</button></div>`);
+ <label class="full">Email nhận thư nhắc duyệt đơn (không bắt buộc)<input id="a_email" type="email" maxlength="120" value="${esc(x.email||'')}" placeholder="VD: giamdoc@congty.vn"></label>${n?`<label>PIN đăng nhập (để trống: tạo ngẫu nhiên)<input id="a_pin" type="password" maxlength="20" autocomplete="new-password"></label>`:''}</div><p class="neg" id="aE"></p><div class="ft"><button id="aX">Quay lại</button><button class="pri" id="aS">Lưu</button></div>`);
  $('aX').onclick=admList;
  $('aS').onclick=()=>{const g=k=>$('a_'+k).value.trim(),E=$('aE');if(!g('name')||!g('code')){E.textContent='Cần họ tên và mã đăng nhập';return}
   if((S.employees.concat(S.sys||[])).some(e=>e.id!==x.id&&String(e.code).toUpperCase()===g('code').toUpperCase())){E.textContent='Mã đăng nhập đã có người dùng';return}
   const pin=n?$('a_pin').value:'';if(pin&&!pinOk(pin)){E.textContent='PIN chưa đúng quy tắc: '+PINRULE;return}
-  Object.assign(x,{name:g('name'),code:g('code').toUpperCase(),role:g('role'),sys:'1',title:g('role')==='XEM'?'Tài khoản chỉ xem':g('role')==='GD'?'Giám đốc':'Admin HR'});if(pin)x.newPin=pin;
+  if(g('email')&&!/^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]+$/.test(g('email'))){E.textContent='Email chưa đúng định dạng';return}
+  Object.assign(x,{name:g('name'),email:g('email'),code:g('code').toUpperCase(),role:g('role'),sys:'1',title:g('role')==='XEM'?'Tài khoản chỉ xem':g('role')==='GD'?'Giám đốc':'Admin HR'});if(pin)x.newPin=pin;
   sync('saveEmployee',x,true).then(r=>{if(r&&r.pin)modal(`<h3>Đã tạo tài khoản</h3><p>Mã đăng nhập <b>${esc(x.code)}</b> – PIN: <b style="font-size:22px">${esc(r.pin)}</b></p><p class="sub">Ghi lại và gửi riêng. Người dùng nên tự đổi PIN sau lần đăng nhập đầu.</p><div class="ft"><button id="aB">Về danh sách</button></div>`)||($('aB').onclick=admList);else{toast('Đã lưu');admList()}}).catch(e=>{E.textContent=e.message})}}
 $('admBtn').onclick=admList;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-addmail]');if(!b)return;e.preventDefault();const id=b.dataset.addmail,x=(S.sys||[]).find(z=>z.id===id),y=(S.employees||[]).find(z=>z.id===id);if(x)admForm(x);else if(y)empForm(y)},true);
 document.addEventListener('click',e=>{const a=e.target.closest('[data-ph]');if(!a)return;e.preventDefault();const w=window.open('about:blank','_blank');call('photoUrl',{path:a.dataset.ph}).then(r=>{if(w&&/^https?:/.test(r.url))w.location.href=r.url}).catch(x=>{if(w)w.close();toast(x.message)})});
 (async()=>{let t=null;try{t=JSON.parse(sGet('mtbuild-tk')||'null')}catch(e){}
  if(t&&t.token){TOKEN=t.token;ME=t.me;let c=null;try{c=JSON.parse(sGet('mtbuild-boot')||'null')}catch(e){}
