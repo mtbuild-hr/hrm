@@ -1024,12 +1024,12 @@ header nav a[data-v="hop-dong"]{--i1:#a78bfa;--i2:#6d4de0}
 .cdst{grid-template-columns:minmax(0,1fr)!important}
 @media(min-width:1700px){.cdst{grid-template-columns:max-content minmax(0,1fr)!important}}
 .cdc.cdr .scroll{overflow-x:auto!important;max-width:100%}
-.cdc #cdTbl{table-layout:auto!important;width:100%!important;min-width:0;border-collapse:separate;border-spacing:0}
+.cdc #cdTbl{table-layout:fixed!important;width:100%!important;min-width:0;border-collapse:separate;border-spacing:0}
 .cdc #cdTbl th,.cdc #cdTbl td{position:static!important;left:auto!important;top:auto!important;bottom:auto!important;box-shadow:none!important;width:auto;min-width:0!important;max-width:none!important;white-space:nowrap;vertical-align:middle}
 .cdc #cdTbl th.n{min-width:72px!important;white-space:normal}.cdc #cdTbl th,.cdc #cdTbl td{padding-left:9px!important;padding-right:9px!important}
-.cdc #cdTbl th:first-child,.cdc #cdTbl td:first-child{min-width:200px!important;max-width:240px!important;white-space:normal;text-align:left}
+.cdc #cdTbl th:first-child,.cdc #cdTbl td:first-child{min-width:0!important;max-width:none!important;white-space:normal;text-align:left}
 .cdc #cdTbl thead th{height:auto!important;line-height:1.25;padding:10px 12px}
-.cdc.cdl{max-width:560px}.cdc #cdLv{width:100%}.cdc #cdTbl thead tr:nth-child(2) th{width:11%}.cdc #cdTbl td.n,.cdc #cdTbl th.n{text-align:right}.cdc #cdTbl{min-width:0}
+.cdc.cdl{max-width:560px}.cdc #cdLv{width:100%}.cdc #cdTbl th.grp{text-align:center}.cdc #cdTbl{min-width:760px}.cdc #cdTbl td.n,.cdc #cdTbl th.n{text-align:right}.cdc #cdTbl{min-width:0}
 /* v28: hồ sơ nhân viên dạng tab, trực quan */
 .ov.dr .md{width:min(680px,100%)!important}
 .dh{padding:30px 30px 26px!important;gap:22px!important;background:linear-gradient(125deg,var(--deep),var(--brand) 70%,#2aa0e6)!important;overflow:hidden}
@@ -1059,6 +1059,39 @@ header nav a[data-v="hop-dong"]{--i1:#a78bfa;--i2:#6d4de0}
 .pck{display:grid;gap:8px}.pcr{display:flex;align-items:center;gap:10px;font-size:15px}.pcr i{width:10px;height:10px;border-radius:50%;background:var(--brand);flex:none}.pcr i.f{background:#16a34a;box-shadow:0 0 0 4px rgba(22,163,74,.2)}.pcr b{font-weight:800}.pcr span{color:var(--mute)}
 .pemp{color:var(--mute);font-size:14.5px;padding:4px 0}
 @media(max-width:560px){.ptls{grid-template-columns:1fr}.dh{padding:22px 18px!important}.dh .av{--s:72px!important}.dh .dn{font-size:24px!important}.ptabs{padding:8px 12px}.dbody{padding:14px 12px!important}}
+/* v34: thanh kéo chỉnh độ rộng cột + thanh cuộn ngang rõ */
+.cdc .scroll{scrollbar-width:auto;scrollbar-color:var(--brand) transparent}.cdc .scroll::-webkit-scrollbar{height:14px}.cdc .scroll::-webkit-scrollbar-thumb{background:linear-gradient(90deg,var(--brand),#2aa0e6);border-radius:9px;border:3px solid transparent;background-clip:content-box}.cdc .scroll::-webkit-scrollbar-track{background:light-dark(#e8f0f8,#17283a);border-radius:9px}
+.cdc #cdTbl th{position:relative!important}.cdc #cdTbl .cwz{position:absolute;right:-4px;top:0;bottom:0;width:11px;cursor:col-resize;z-index:9;display:flex;align-items:center;justify-content:center;touch-action:none}
+.cdc #cdTbl .cwz::after{content:"";width:3px;height:55%;border-radius:3px;background:rgba(255,255,255,.55);transition:.15s}.cdc #cdTbl .cwz:hover::after,.cdc #cdTbl .cwz.on::after{background:#fff;height:80%;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.cdhint{font-size:12.5px;color:var(--mute);padding:0 20px 8px}
+/* v35: giao diện điện thoại gọn, dễ dùng */
+@media(max-width:959px){
+ header{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px 0!important;position:sticky;top:0;z-index:30}
+ header .brand{order:1;flex:1 1 auto;min-width:0;flex-direction:row!important;align-items:center;gap:10px!important;background:#fff;border-radius:14px;padding:5px 12px!important;max-width:58%}
+ header .brand,header .brand .brandlogo{margin-bottom:0!important}header .brand{padding:4px 10px!important;border-radius:14px!important;box-shadow:0 6px 14px -8px rgba(0,0,0,.45)!important}
+ header .brand{flex-wrap:nowrap!important;gap:7px!important;max-width:none!important;flex:1 1 0!important}
+ header .brand .brandlogo{width:50px!important;max-width:50px!important;height:34px!important;margin:0!important;flex:none}
+ header .brand .sub,header #coName{font-size:11px!important}
+ header .brand>div{width:auto!important;text-align:left!important;min-width:0}header .bname{display:none!important}
+ header .brand .sub,header #coName{color:#0f5a99!important;font-size:12.5px!important;font-weight:800;line-height:1.2;white-space:normal}
+ header .me{order:2;margin:0!important;padding:5px 8px!important;flex:0 0 auto;display:flex!important;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:6px!important;border-radius:14px!important;position:relative}
+ header .me .who{display:flex;align-items:center;gap:6px;min-width:0}header .me .who b{font-size:13px!important;max-width:84px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ header .me .who .sub,header .me .ver{display:none!important}
+ header .me .row{display:flex!important;gap:5px}header .me .row button{width:auto!important;padding:0 10px!important;min-height:34px!important;font-size:12.5px!important}header .me .row #outBtn{grid-column:auto}
+ header #meAv,header .me .av{--s:34px!important}
+ header nav{order:3;flex:1 0 100%;display:flex!important;flex-direction:row!important;gap:6px;overflow-x:auto;margin:0!important;padding:2px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ header nav::-webkit-scrollbar{display:none}
+ header nav .ng{display:none!important}
+ header nav a{flex:none!important;display:flex!important;flex-direction:row;align-items:center;gap:7px!important;min-height:42px;padding:0 13px!important;margin:0!important;border-radius:12px!important;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22)!important;white-space:nowrap;font-size:14px!important;font-weight:700;color:#fff!important}
+ header nav a.on{background:#fff!important;color:var(--brand)!important}
+ header nav a .ic{width:28px!important;height:28px!important;flex:none}header nav a svg{width:20px;height:20px}
+ header nav a.on{box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
+ main,.main,#app{padding-left:12px!important;padding-right:12px!important}
+ .hero{padding:18px 16px!important;border-radius:18px!important}
+ table{font-size:13.5px}
+ .scroll{max-width:100vw}
+}
+@media(max-width:560px){#empKpi .kb,#empKpi b{font-size:clamp(20px,6.5vw,28px)!important;white-space:nowrap}header .me .who b{display:none}header .me .row #uiBtn{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>
@@ -1088,7 +1121,7 @@ window.addEventListener('unhandledrejection',function(e){window.__err(String(e.r
   <div class="ng">Hệ thống</div>
   <a href="#quy-tac" data-v="quy-tac"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M3.5 6h17M3.5 12h17M3.5 18h17'/><circle class='s' cx='9' cy='6' r='2.6'/><circle class='d' cx='15.5' cy='12' r='2.6'/><circle class='s' cx='8' cy='18' r='2.6'/></svg></span><span>Quy tắc &amp; dữ liệu</span></a>
  </nav>
- <div class="me"><div class="who"><button class="avbtn" id="meAv" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện"></button><div><b id="who"></b><div class="sub" id="store"></div></div></div><div class="row"><button class="sm" id="uiBtn">Giao diện</button><button class="sm" id="pinBtn">Đổi PIN</button><button class="sm" id="outBtn">Đăng xuất</button></div><div class="ver">Phiên bản 28/11/2026 · v33</div></div>
+ <div class="me"><div class="who"><button class="avbtn" id="meAv" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện"></button><div><b id="who"></b><div class="sub" id="store"></div></div></div><div class="row"><button class="sm" id="uiBtn">Giao diện</button><button class="sm" id="pinBtn">Đổi PIN</button><button class="sm" id="outBtn">Đăng xuất</button></div><div class="ver">Phiên bản 28/11/2026 · v35</div></div>
 </header>
 <main>
 <section id="v-tong-quan">
@@ -1880,7 +1913,7 @@ function cdCalc(y,m){const P=S.pay,pc=(b,r)=>Math.round(b*r/100);
  const T=k=>rows.reduce((a,r)=>a+r[k],0);return{miss,ppl,lv:Object.keys(lv).map(Number).sort((a,b)=>a-b).map(k=>({base:k,n:lv[k].n,names:lv[k].names})),fund,rows,tot:{amt:T('amt'),upAmt:T('upAmt'),keepAmt:T('keepAmt')}}}
 function rCd(y,m){const c=cdCalc(y,m),P=S.pay,n=c.lv.reduce((a,x)=>a+x.n,0);$('cdTitle').textContent='Công đoàn tháng '+m+'/'+y;$('cdSub').textContent='Kinh phí công đoàn và đoàn phí · '+c.ppl.filter(x=>x.p.cdv).length+' đoàn viên · quỹ lương đóng '+money(c.fund)+' đ';
  $('cdLv').innerHTML=`<thead><tr><th class="n">STT</th><th class="n">Mức đóng</th><th class="n">Số lượng</th><th class="n">Thành tiền</th></tr></thead><tbody>${c.lv.map((x,i)=>`<tr title="${esc(x.names.join(', '))}"><td class="n"><span class="sn2">${i+1}</span></td><td class="n">${money(x.base)}</td><td class="n"><span class="qc">${esc(x.n)} người</span></td><td class="n">${money(x.base*x.n)}</td></tr>`).join('')}<tr class="tot"><td></td><td>Tổng cộng</td><td class="n">${esc(n)}</td><td class="n">${money(c.lv.reduce((a,x)=>a+x.base*x.n,0))}</td></tr></tbody>`;
- $('cdTbl').innerHTML=`<thead><tr><th rowspan="2">Chỉ tiêu</th><th rowspan="2" class="n">Quỹ lương đóng công đoàn</th><th rowspan="2" class="n">Tỷ lệ trích</th><th rowspan="2" class="n">Số tiền</th><th colspan="2" class="grp g1">Nộp công đoàn cấp trên</th><th colspan="2" class="grp g2">Giữ lại CĐCS</th></tr><tr><th class="n">Tỷ lệ</th><th class="n">Số tiền</th><th class="n">Tỷ lệ</th><th class="n">Số tiền</th></tr></thead><tbody>${c.rows.map((r,i)=>`<tr><td><span class="rd r${i}"></span>${esc(r.name)}</td><td class="n">${money(r.base)}</td><td class="n">${num(r.rate,1)}%</td><td class="n">${money(r.amt)}</td><td class="n">${num(r.up)}%</td><td class="n am u">${money(r.upAmt)}</td><td class="n">${num(r.keep)}%</td><td class="n am k">${money(r.keepAmt)}</td></tr>`).join('')}<tr class="tot"><td>Tổng cộng</td><td class="n">${money(c.fund)}</td><td class="n">${num(+P.kpcd+(+P.dp),1)}%</td><td class="n">${money(c.tot.amt)}</td><td></td><td class="n">${money(c.tot.upAmt)}</td><td></td><td class="n">${money(c.tot.keepAmt)}</td></tr></tbody>`;
+ $('cdTbl').innerHTML=`<colgroup><col style="width:27%"><col style="width:14%"><col style="width:8%"><col style="width:13%"><col style="width:8%"><col style="width:13%"><col style="width:8%"><col style="width:13%"></colgroup><thead><tr><th rowspan="2">Chỉ tiêu</th><th rowspan="2" class="n">Quỹ lương đóng công đoàn</th><th rowspan="2" class="n">Tỷ lệ trích</th><th rowspan="2" class="n">Số tiền</th><th colspan="2" class="grp g1">Nộp công đoàn cấp trên</th><th colspan="2" class="grp g2">Giữ lại CĐCS</th></tr><tr><th class="n">Tỷ lệ</th><th class="n">Số tiền</th><th class="n">Tỷ lệ</th><th class="n">Số tiền</th></tr></thead><tbody>${c.rows.map((r,i)=>`<tr><td><span class="rd r${i}"></span>${esc(r.name)}</td><td class="n">${money(r.base)}</td><td class="n">${num(r.rate,1)}%</td><td class="n">${money(r.amt)}</td><td class="n">${num(r.up)}%</td><td class="n am u">${money(r.upAmt)}</td><td class="n">${num(r.keep)}%</td><td class="n am k">${money(r.keepAmt)}</td></tr>`).join('')}<tr class="tot"><td>Tổng cộng</td><td class="n">${money(c.fund)}</td><td class="n">${num(+P.kpcd+(+P.dp),1)}%</td><td class="n">${money(c.tot.amt)}</td><td></td><td class="n">${money(c.tot.upAmt)}</td><td></td><td class="n">${money(c.tot.keepAmt)}</td></tr></tbody>`;
  const lk=((S.snaps||{})[y+'-'+pad2(m)]||{}).locked,ed=canEdit()&&!lk,ym=y+'-'+pad2(m),mm=money,rd=Math.round;
  const U1=+P.kpcdUp,U2=+P.dpUp,L=c.ppl.map(x=>{const p=x.p,k=p.kpcd,d=p.dp,kU=rd(k*U1/100),dU=rd(d*U2/100);return{e:x.e,p,k,kU,kK:k-kU,d,dU,dK:d-dU,t:k+d,tU:kU+dU,tK:k-kU+d-dU,ret:p.cdv&&!(p.cdb>0)&&p.dpBase>0}});
  const S0=f=>L.reduce((a,x)=>a+f(x),0),T=c.tot,r0=c.rows[0],dpA=T.amt-r0.amt,dpU=T.upAmt-r0.upAmt,dpK=T.keepAmt-r0.keepAmt;
@@ -2431,6 +2464,28 @@ document.addEventListener('wheel',e=>{const t=document.activeElement;if(t&&t.typ
  let q=0;const scan=()=>{q=0;document.querySelectorAll('main table').forEach(ensure)};const sched=()=>{if(!q)q=requestAnimationFrame(scan)};
  const m=document.querySelector('main');if(m){new MutationObserver(sched).observe(m,{childList:true,subtree:true})}sched();
 })();
+</script>
+<script>
+/* kéo để chỉnh độ rộng cột bảng Trích nộp (lưu trên trình duyệt, nhấp đúp để đặt lại) */
+(function(){const KEY='mt-cdw',T=()=>document.getElementById('cdTbl');
+ const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}},save=w=>{try{w?localStorage.setItem(KEY,JSON.stringify(w)):localStorage.removeItem(KEY)}catch(e){}};
+ function apply(t,w){const cg=t.querySelector('colgroup');if(!cg)return;const c=cg.children;if(w&&w.length===c.length){let sum=0;w.forEach((x,i)=>{c[i].style.width=x+'px';sum+=x});t.style.width=sum+'px';t.style.minWidth=sum+'px'}else{t.style.width='';t.style.minWidth=''}}
+ function build(){const t=T();if(!t||t.dataset.cw==='1'&&t.querySelector('.cwz'))return;t.dataset.cw='1';
+  const r1=t.tHead&&t.tHead.rows[0],r2=t.tHead&&t.tHead.rows[1];if(!r1||!r2)return;
+  const cells=[];[...r1.cells].slice(0,4).forEach((th,i)=>cells.push([th,i]));[...r2.cells].forEach((th,i)=>cells.push([th,4+i]));
+  cells.forEach(([th,ci])=>{if(th.querySelector('.cwz'))return;const z=document.createElement('span');z.className='cwz';z.title='Kéo để đổi độ rộng · nhấp đúp để đặt lại';z.dataset.ci=ci;th.appendChild(z)});
+  const w=load();if(w)apply(t,w);
+  if(!document.querySelector('.cdhint')){const h=document.createElement('div');h.className='cdhint';h.textContent='Mẹo: kéo vạch trắng ở tiêu đề cột để chỉnh độ rộng; nhấp đúp để đặt lại. Có thanh cuộn ngang bên dưới nếu bảng rộng hơn màn hình.';t.parentNode.parentNode.insertBefore(h,t.parentNode)}}
+ document.addEventListener('pointerdown',e=>{const z=e.target.closest&&e.target.closest('#cdTbl .cwz');if(!z)return;e.preventDefault();e.stopPropagation();
+  const t=T(),cg=t.querySelector('colgroup'),c=[...cg.children],ci=+z.dataset.ci;
+  const w=[...t.tHead.rows[0].cells].length&&c.map((x,i)=>{const th=i<4?t.tHead.rows[0].cells[i]:t.tHead.rows[1].cells[i-4];return Math.round(th.getBoundingClientRect().width)});
+  const x0=e.clientX,w0=w[ci];z.classList.add('on');z.setPointerCapture(e.pointerId);
+  const mv=ev=>{const n=w.slice();n[ci]=Math.max(52,Math.round(w0+ev.clientX-x0));apply(t,n);t._w=n},
+   up=()=>{z.classList.remove('on');z.removeEventListener('pointermove',mv);z.removeEventListener('pointerup',up);z.removeEventListener('pointercancel',up);if(t._w)save(t._w)};
+  z.addEventListener('pointermove',mv);z.addEventListener('pointerup',up);z.addEventListener('pointercancel',up)},true);
+ document.addEventListener('dblclick',e=>{const z=e.target.closest&&e.target.closest('#cdTbl .cwz');if(!z)return;save(null);const t=T();apply(t,null);t._w=null});
+ new MutationObserver(()=>{const t=T();if(t&&!t.querySelector('.cwz')){t.dataset.cw='';build()}}).observe(document.body,{childList:true,subtree:true});
+ setTimeout(build,800)})();
 </script>
 </body>
 </html>
