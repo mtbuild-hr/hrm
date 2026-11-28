@@ -1123,7 +1123,7 @@ window.addEventListener('unhandledrejection',function(e){window.__err(String(e.r
   <div class="ng">Hệ thống</div>
   <a href="#quy-tac" data-v="quy-tac"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M3.5 6h17M3.5 12h17M3.5 18h17'/><circle class='s' cx='9' cy='6' r='2.6'/><circle class='d' cx='15.5' cy='12' r='2.6'/><circle class='s' cx='8' cy='18' r='2.6'/></svg></span><span>Quy tắc &amp; dữ liệu</span></a>
  </nav>
- <div class="me"><div class="who"><button class="avbtn" id="meAv" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện"></button><div><b id="who"></b><div class="sub" id="store"></div></div></div><div class="row"><button class="sm" id="uiBtn">Giao diện</button><button class="sm" id="pinBtn">Đổi PIN</button><button class="sm" id="outBtn">Đăng xuất</button></div><div class="ver">Phiên bản 28/11/2026 · v47</div></div>
+ <div class="me"><div class="who"><button class="avbtn" id="meAv" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện"></button><div><b id="who"></b><div class="sub" id="store"></div></div></div><div class="row"><button class="sm" id="uiBtn">Giao diện</button><button class="sm" id="pinBtn">Đổi PIN</button><button class="sm" id="outBtn">Đăng xuất</button></div><div class="ver">Phiên bản 28/11/2026 · v50</div></div>
 </header>
 <main>
 <section id="v-tong-quan">
@@ -1402,9 +1402,9 @@ function leaveCalc(e,asOf,carry){
  const raw=Math.round(((+e.base||12)+r.plus)/12*r.months*1e4)/1e4,st=+S.roundStep||.5;
  r.total=Math.ceil(raw/st-1e-9)*st;
  const mk=S.marks[e.id]||{};
- for(const d in mk){if(d.slice(0,4)!=String(Y))continue;if(mk[d]==='P')r.used+=1;else if(mk[d]==='X-P')r.used+=.5}
- S.requests.forEach(q=>{if(q.empId===e.id&&q.type==='P'&&q.status==='Chờ duyệt'&&q.from.slice(0,4)==String(Y))r.pend+=q.days-(+q.klDays||0)});
- r.carry=carry!==undefined?carry:(Y>S.year?carryFor(e,Y):(+e.carry||0));if((S.leaveDone||[]).includes(Y)&&r.total+r.carry>r.used){r.used=r.total+r.carry;r.doneAll=1}r.left=r.total+r.carry-r.used;return r}
+ for(const d in mk){if(d.slice(0,4)!=String(Y)||d>D)continue;if(mk[d]==='P')r.used+=1;else if(mk[d]==='X-P')r.used+=.5}
+ S.requests.forEach(q=>{if(q.empId===e.id&&q.type==='P'&&q.status==='Chờ duyệt'&&q.from.slice(0,4)==String(Y)&&q.from<=D)r.pend+=q.days-(+q.klDays||0)});
+ r.carry=carry!==undefined?carry:(Y>S.year?carryFor(e,Y):(+e.carry||0));r.usedReal=r.used;if((S.leaveDone||[]).includes(Y)&&r.total+r.carry>r.used){r.used=r.total+r.carry;r.doneAll=1}r.left=r.total+r.carry-r.used;return r}
 function leaveDays(e,y){const mk=S.marks[e.id]||{},out=[];
  const reqs=(S.requests||[]).filter(r=>r.empId===e.id&&r.type==='P'&&r.status==='Đã duyệt');
  for(const d of Object.keys(mk).sort()){if(d.slice(0,4)!==String(y))continue;const k=mk[d];if(k!=='P'&&k!=='X-P')continue;
@@ -1660,20 +1660,20 @@ const apLine=r=>{const n=r.approver?emp(r.approver)?.name||(S.approvers||[]).fin
 function reqForm(){const act=S.employees.filter(e=>(!e.end||e.end>=todayISO())&&(isQL()||e.id===ME.id)).sort((a,b)=>(b.id===ME.id)-(a.id===ME.id));
  modal(`<h3>Tạo đơn</h3><div class="form" style="margin-top:12px">
  <label>Nhân viên *<select id="q_e">${act.map(e=>`<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('')}</select></label>
- <label>Loại đơn<select id="q_t">${Object.entries(RQT).map(([k,v])=>`<option value="${esc(k)}">${v}</option>`).join('')}</select></label>
+ <label>Loại đơn<select id="q_t">${Object.entries(RQT).map(([k,v])=>`<option value="${esc(k)}">${v}</option>`+(k==='P'?'<option value="PKL">Nghỉ phép năm + không lương (một đơn)</option>':'')).join('')}</select></label>
  <div class="full" id="q_lv"></div>
  <label><span id="q_fL">Từ ngày *</span><input type="date" id="q_f"></label><label id="q_toL">Đến ngày *<input type="date" id="q_to"></label><label id="q_tfL" hidden>Tăng ca từ<input type="time" id="q_tf" value="17:30"></label><label id="q_ttL" hidden>Đến<input type="time" id="q_tt" value="19:30"></label>
  <label style="grid-template-columns:auto 1fr;align-items:center;color:var(--ink)"><input type="checkbox" id="q_h" style="min-height:20px;width:20px"> Chỉ nghỉ nửa ngày (X-P)</label>
- <label id="q_klL" class="full" hidden>Trong đó nghỉ không lương (ngày)<input type="number" id="q_kl" min="0" step="0.5" value="0"><span class="sub">Nghỉ liền một đợt: các ngày đầu tính phép năm, các ngày cuối tính không lương. Để 0 nếu nghỉ toàn bộ bằng phép năm.</span></label>
+ <label id="q_klL" class="full" hidden>Số ngày nghỉ không lương (các ngày cuối của đơn)<input type="number" id="q_kl" min="0" step="0.5" value="0"><span class="sub" id="q_klH"></span></label>
  <label id="q_hoL">Người nhận bàn giao<input id="q_ho"></label>
  <label class="full">Người duyệt (cấp trên) *<select id="q_ap"></select></label><div class="full" id="q_apw"></div>
  <label class="full"><span id="q_rL">Lý do *</span><textarea id="q_r"></textarea></label></div>
  <div id="q_info"></div>
  <div class="ft"><button id="qC">Hủy</button><button class="pri" id="qS">Gửi đơn</button></div>`);
  const t=todayISO();$('q_f').value=t;$('q_to').value=t;
- const info=()=>{const r={empId:$('q_e').value,type:$('q_t').value,from:$('q_f').value,to:$('q_to').value||$('q_f').value,half:$('q_h').checked};
+ const info=()=>{const pk=$('q_t').value==='PKL';const r={empId:$('q_e').value,type:pk?'P':$('q_t').value,from:$('q_f').value,to:$('q_to').value||$('q_f').value,half:$('q_h').checked};
   {const e0=emp(r.empId),w=$('q_lv');if(e0&&w){const dt=/^\d{4}-\d{2}-\d{2}$/.test(r.to)?r.to:todayISO(),y0=+dt.slice(0,4),m0=+dt.slice(5,7),l=leaveCalc(e0,new Date(Date.UTC(y0,m0,0)).toISOString().slice(0,10)),left=Math.max(0,l.left-l.pend),chip=(k,v,c)=>`<div style="flex:1;min-width:110px;padding:8px 12px;border-radius:12px;background:var(--bg2,#f1f5fa);border:1px solid var(--line)"><div class="sub" style="font-size:12px">${k}</div><b style="font-size:20px;color:${c||'inherit'}">${v}</b></div>`;
-   w.innerHTML=`<div class="sub" style="margin-bottom:4px">Phép năm ${y0} của <b>${esc(e0.name)}</b> (tích lũy đến hết tháng ${m0}, không ứng trước)</div><div style="display:flex;gap:8px;flex-wrap:wrap">${chip('Được nghỉ (tích lũy)',num(l.total+l.carry))}${chip('Đã nghỉ',num(l.used))}${l.pend?chip('Chờ duyệt',num(l.pend)):''}${chip('Còn được nghỉ',num(left),left>0?'#0a8f4e':'#b42318')}</div>`}}
+   w.innerHTML=`<div class="sub" style="margin-bottom:4px">Phép năm ${y0} của <b>${esc(e0.name)}</b> (tích lũy đến hết tháng ${m0}, không ứng trước)</div><div style="display:flex;gap:8px;flex-wrap:wrap">${chip('Được nghỉ (tích lũy)',num(l.total+l.carry))}${chip('Đã nghỉ (thực tế)',num(l.usedReal))}${l.pend?chip('Chờ duyệt',num(l.pend)):''}${chip('Còn được nghỉ',num(left),left>0?'#0a8f4e':'#b42318')}</div>${l.doneAll?`<div class="warnbox" style="margin-top:8px">Năm ${y0} đang được <b>chốt phép</b> (Tổng hợp phép → ô “Đã chốt phép năm ${y0}”): phần phép còn lại coi như đã hủy nên còn được nghỉ = 0. Nếu năm ${y0} chưa kết thúc, bỏ tích ô này.</div>`:''}`}}
   {const tmp=Object.assign({},r),sel=$('q_ap'),keep=sel.value;if(tmp.type==='TC'){tmp.to=tmp.from}else if(tmp.from&&(tmp.to||tmp.from)>=tmp.from){tmp.to=tmp.to||tmp.from;try{tmp.days=reqDays(tmp)}catch(_){}}
    const L=apCands(tmp),q=emp(r.empId),pref=(q&&q.mgr&&L.some(c=>c.id===q.mgr))?q.mgr:(L.find(c=>c.role==='GD')||L[0]||{}).id;
    sel.innerHTML=L.length?L.map(c=>`<option value="${esc(c.id)}">${esc(c.name)} · ${esc(({QL:'Quản lý',GD:'Giám đốc',HR:'Admin HR',NV:'Nhân viên'})[c.role]||c.role)}${c.title?' · '+esc(c.title):''}</option>`).join(''):'<option value="">Chưa có ai được phân quyền duyệt loại đơn này</option>';
@@ -1681,15 +1681,17 @@ function reqForm(){const act=S.employees.filter(e=>(!e.end||e.end>=todayISO())&&
   const tc=r.type==='TC';['q_toL','q_hoL'].forEach(i=>$(i).hidden=tc);$('q_h').parentElement.hidden=tc;['q_tfL','q_ttL'].forEach(i=>$(i).hidden=!tc);$('q_fL').textContent=tc?'Ngày tăng ca *':'Từ ngày *';$('q_rL').textContent=tc?'Nội dung công việc tăng ca *':'Lý do *';
   if(tc)return otInfo(r);
   $('q_h').disabled=r.type!=='P'||r.from!==r.to;if($('q_h').disabled)$('q_h').checked=r.half=false;
-  $('q_klL').hidden=r.type!=='P'||r.half;if($('q_klL').hidden)$('q_kl').value=0;r.klDays=r.type==='P'&&!r.half?(+$('q_kl').value||0):0;
+  if(pk){$('q_h').checked=r.half=false;$('q_h').disabled=true}$('q_klL').hidden=!pk;if(!pk)$('q_kl').value=0;r.klDays=pk?(+$('q_kl').value||0):0;
   if(!r.from||r.to<r.from){$('q_info').innerHTML='<div class="warnbox">Khoảng ngày không hợp lệ.</div>';return null}
-  r.days=reqDays(r);const e=emp(r.empId);let h=`<p>Số ngày làm việc nghỉ: <b>${num(r.days)}</b>${r.klDays>0?` · gồm phép năm <b>${num(r.days-r.klDays)}</b> + không lương <b>${num(r.klDays)}</b>`:''}</p>`;
+  r.days=reqDays(r);const e=emp(r.empId);if(pk&&autoKl&&r.days>0){const l0=leaveCalc(e,new Date(Date.UTC(+r.to.slice(0,4),+r.to.slice(5,7),0)).toISOString().slice(0,10)),av=Math.max(0,Math.floor((l0.left-l0.pend)*2)/2);r.klDays=Math.max(0,r.days-Math.min(r.days,av));$('q_kl').value=r.klDays}
+  if(pk)$('q_klH').textContent='Phép năm dùng cho các ngày đầu, không lương cho các ngày cuối. Phần mềm tự chia theo số phép còn lại; anh/chị có thể sửa số này.';
+  let h=`<p>Số ngày làm việc nghỉ: <b>${num(r.days)}</b>${r.klDays>0?` · gồm phép năm <b>${num(r.days-r.klDays)}</b> + không lương <b>${num(r.klDays)}</b>`:''}</p>`;
   let apErr='';if(r.klDays>0){const ds=leaveDaysList(r.from,r.to,e);let acc=0;for(let i=ds.length-1;i>=0&&acc<r.klDays-1e-9;i--)acc+=wt(ds[i],e);
    if(r.klDays<0||r.klDays>=r.days){apErr='Số ngày không lương phải nhỏ hơn tổng số ngày của đơn. Nếu nghỉ cả đợt không lương, hãy chọn loại đơn "Nghỉ không lương".'}
    else if(Math.abs(acc-r.klDays)>1e-9){apErr='Số ngày không lương không khớp với các ngày làm việc cuối đơn (thứ Bảy có thể chỉ tính nửa ngày).'}
    if(apErr)h+=`<div class="warnbox">${esc(apErr)}</div>`}
   if(r.type==='P'&&!apErr){const ry=r.to.slice(0,4),mo=+r.to.slice(5,7),asOf=new Date(Date.UTC(+ry,mo,0)).toISOString().slice(0,10),l=leaveCalc(e,asOf);const paid=r.days-(r.klDays||0),after=l.left-l.pend-paid;
-   h+=`<p class="sub">Phép năm đã tích lũy đến hết tháng ${mo}/${esc(ry)}: <b>${num(l.total+l.carry)}</b> ngày (gồm tồn năm trước ${num(l.carry)}); đã nghỉ: ${num(l.used)}; đang chờ duyệt: ${num(l.pend)}; còn được nghỉ: <b>${num(Math.max(0,l.left-l.pend))}</b>; sau đơn này: <b class="${after<0?'neg':''}">${num(after)}</b></p>`;
+   h+=`<p class="sub">Phép năm đã tích lũy đến hết tháng ${mo}/${esc(ry)}: <b>${num(l.total+l.carry)}</b> ngày (gồm tồn năm trước ${num(l.carry)}); đã nghỉ: ${num(l.usedReal)}; đang chờ duyệt: ${num(l.pend)}; còn được nghỉ: <b>${num(Math.max(0,l.left-l.pend))}</b>; sau đơn này: <b class="${after<0?'neg':''}">${num(after)}</b></p>`;
    if(after<0){apErr=`Không được ứng phép năm: phép chỉ được nghỉ trong phạm vi đã tích lũy đến hết tháng ${mo}/${ry}. Đơn có ${num(paid)} ngày phép năm nhưng chỉ còn được nghỉ ${num(Math.max(0,l.left-l.pend))} ngày.`;const need=Math.ceil((paid-Math.max(0,l.left-l.pend))*2)/2+(r.klDays||0);h+=`<div class="warnbox">${esc(apErr)} Có thể chuyển bớt sang nghỉ không lương: <button class="sm pri" type="button" data-autokl="${need}">Tự chia: ${num(need)} ngày không lương</button></div>`}}
   if(r.days===0)h+='<div class="warnbox">Khoảng chọn không có ngày làm việc nào.</div>';
   const ov=S.requests.find(x=>{if(x.empId!==r.empId||x.type==='TC'||!['Chờ duyệt','Đã duyệt'].includes(x.status)||x.from>r.to||x.to<r.from)return false;for(let d=(x.from>r.from?x.from:r.from),end=(x.to<r.to?x.to:r.to);d<=end;d=addD(d,1))if(wt(d,e)>0&&!HOL.has(d))return true;return false});if(ov)h+=`<div class="warnbox">Trùng với đơn ${vd(ov.from)} – ${vd(ov.to)} (${esc(ov.status)}).</div>`;
@@ -1708,7 +1710,7 @@ function reqForm(){const act=S.employees.filter(e=>(!e.end||e.end>=todayISO())&&
   const nt=nightOf(a,b)/60,rt=otRate(cat);
   $('q_info').innerHTML=`<p>Tăng ca <b>${num(h,2)} giờ</b> · ${catName(cat)} · hưởng ít nhất <b>${Math.round(rt*100)}%</b> lương giờ${nt?` · trong đó ${num(nt,2)} giờ ban đêm (cộng thêm 30% và 20%)`:''}.</p><p class="sub">Đã đăng ký tháng này: ${num(sum(r.from.slice(0,7)),2)}/${esc(o.maxMonth)} giờ; năm: ${num(sum(r.from.slice(0,4)),2)}/${esc(o.maxYear)} giờ. Đơn tăng ca do Giám đốc duyệt. Nhớ điểm danh khi kết thúc tăng ca.</p>${err?`<div class="warnbox">${esc(err)}</div>`:''}${(()=>{const lv=S.requests.find(q=>q.empId===r.empId&&q.type!=='TC'&&['Chờ duyệt','Đã duyệt'].includes(q.status)&&q.from<=r.from&&q.to>=r.from);return lv&&!err?`<div class="warnbox">Ngày này đang có đơn ${esc(RQT[lv.type].toLowerCase())} (${esc(lv.status.toLowerCase())}). Kiểm tra lại trước khi gửi.</div>`:''})()}`;
   return err?null:r};
- ['q_e','q_t','q_f','q_to','q_h','q_tf','q_tt','q_ap','q_kl'].forEach(i=>$(i).addEventListener('change',info));$('q_kl').addEventListener('input',info);$('q_info').addEventListener('click',ev=>{const b=ev.target.closest('[data-autokl]');if(b){$('q_kl').value=b.dataset.autokl;info()}});info();
+ let autoKl=false;$('q_t').addEventListener('change',()=>{autoKl=$('q_t').value==='PKL'});$('q_kl').addEventListener('input',()=>{autoKl=false});['q_e','q_t','q_f','q_to','q_h','q_tf','q_tt','q_ap','q_kl'].forEach(i=>$(i).addEventListener('change',info));$('q_kl').addEventListener('input',info);$('q_info').addEventListener('click',ev=>{const b=ev.target.closest('[data-autokl]');if(b){$('q_kl').value=b.dataset.autokl;info()}});info();
  $('qC').onclick=close;$('qS').onclick=()=>{const r=info();if(!r)return;if(!$('q_ap').value){toast('Cần chọn người duyệt (cấp trên)');return}if(!$('q_r').value.trim()){toast(r.type==='TC'?'Cần ghi nội dung công việc':'Cần ghi lý do');return}if(!r.days){toast('Không có ngày làm việc để nghỉ');return}
   Object.assign(r,{reason:$('q_r').value.trim(),handover:$('q_ho').value.trim(),approver:$('q_ap').value});close();S.requests.push(Object.assign({},r,{id:'tmp'+uidg(),status:'Chờ duyệt',created:todayISO(),written:[]}));render();toast('Đã gửi đơn, chờ duyệt');sync('createRequest',r,true).then(res=>{if(res&&res.mailError)toast('Đã gửi đơn nhưng chưa gửi được email nhắc: '+res.mailError)}).catch(()=>{})}}
 function code(r){return r.type==='P'?(r.half?'X-P':'P'):r.type}
