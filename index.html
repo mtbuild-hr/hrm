@@ -1004,6 +1004,12 @@ table[data-rh] tbody tr:not(.tot) td{height:var(--rh);padding-top:2px;padding-bo
 
 .ctal.soft{border-left-color:#1a86d0;background:linear-gradient(120deg,light-dark(#f2f8ff,#16273a),light-dark(#fff,#16273a))}
 .ctm{margin-top:10px;padding:8px 12px;border-radius:12px;background:light-dark(#fff6ec,#2e2218);border:1px dashed light-dark(#ffc791,#6b4524);font-size:14px}
+
+.ctchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.ctb.ok2{background:light-dark(#e8f3fd,#18304a);color:light-dark(#0f5fa3,#8ec5f2);border:1px solid light-dark(#c4def5,#2a4a6e)}
+.ctw{margin:0 0 10px;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.4;border-left:5px solid}
+.ctw.soon{background:light-dark(#fff1e0,#3a2514);border-color:#ff7a1a;color:light-dark(#8a3b00,#ffd0a3)}
+.ctw.over{background:light-dark(#fde8ea,#3a1a1f);border-color:#c81e3a;color:light-dark(#8f1128,#ffb3bf)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>
@@ -1032,7 +1038,7 @@ window.addEventListener('unhandledrejection',function(e){window.__err(String(e.r
   <div class="ng">Hệ thống</div>
   <a href="#quy-tac" data-v="quy-tac"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M3.5 6h17M3.5 12h17M3.5 18h17'/><circle class='s' cx='9' cy='6' r='2.6'/><circle class='d' cx='15.5' cy='12' r='2.6'/><circle class='s' cx='8' cy='18' r='2.6'/></svg></span><span>Quy tắc &amp; dữ liệu</span></a>
  </nav>
- <div class="me"><div class="who"><button class="avbtn" id="meAv" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện"></button><div><b id="who"></b><div class="sub" id="store"></div></div></div><div class="row"><button class="sm" id="uiBtn">Giao diện</button><button class="sm" id="pinBtn">Đổi PIN</button><button class="sm" id="outBtn">Đăng xuất</button></div><div class="ver">Phiên bản 28/11/2026 · v21</div></div>
+ <div class="me"><div class="who"><button class="avbtn" id="meAv" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện"></button><div><b id="who"></b><div class="sub" id="store"></div></div></div><div class="row"><button class="sm" id="uiBtn">Giao diện</button><button class="sm" id="pinBtn">Đổi PIN</button><button class="sm" id="outBtn">Đăng xuất</button></div><div class="ver">Phiên bản 28/11/2026 · v23</div></div>
 </header>
 <main>
 <section id="v-tong-quan">
@@ -2074,14 +2080,20 @@ const ctTiles=e=>{const i=ctInfo(e)||{st:'none'},IC={s:'<rect x="3.5" y="5" widt
  const kx=e.ctType==='KXD'||(!e.ctEnd&&e.ctType);
  const left=i.st==='open'?T('d','Không thời hạn','Còn hiệu lực','ok'):i.st==='none'?T('d','–','Chưa có hợp đồng'):i.st==='over'?T('d',-i.d,'Ngày quá hạn','over'):i.st==='soon'?T('d',i.d,i.d===0?'Hết hạn hôm nay':'Ngày còn lại','soon'):T('d',i.d,'Ngày còn lại','ok');
  return `<div class="cttiles">${T('s',e.ctSign?vd(e.ctSign):'–','Ngày ký')}${T('e',kx?'Không thời hạn':e.ctEnd?vd(e.ctEnd):'–','Ngày kết thúc','k2')}${left}</div>`};
-function ctRenew(e){if(!canEdit()||!e)return;const t=todayISO(),cur=e.ctType||'XD';
- modal(`<h3>Gia hạn / Tái ký hợp đồng</h3><p class="sub">${esc(e.name)} · hiện tại: ${esc(CTT[e.ctType]||'chưa có')}${e.ctSign?' · ký '+vd(e.ctSign):''}${e.ctEnd?' · hết hạn '+vd(e.ctEnd):''}</p>
- <div class="form" style="margin-top:12px"><label class="full">Hướng xử lý<select id="cr_a"><option value="gh">Gia hạn (ký phụ lục, kéo dài hợp đồng hiện tại)</option><option value="tk">Tái ký hợp đồng mới</option><option value="hh">Không gia hạn – hết hợp đồng</option></select></label>
+const ctSeq=e=>{const h=ctHistOf(e);return {n:h.filter(x=>x.h==='Tái ký').length+1,g:h.filter(x=>x.h==='Gia hạn').length,cv:h.some(x=>x.h==='Ký chính thức')}};
+const ctChips=e=>{const i=ctInfo(e);if(!i||i.st==='none')return '';const q=ctSeq(e);
+ const tv=e.ctType==='TV',W=tv?'Cần ký hợp đồng chính thức hoặc ghi nhận kết thúc thử việc.':'Cần gia hạn, tái ký hoặc ghi nhận hết hợp đồng.',N=tv?'Thời gian thử việc':'Hợp đồng';
+ const warn=i.st==='over'?`<div class="ctw over"><b>${N} đã hết hạn ${-i.d} ngày.</b> ${W}</div>`:i.st==='soon'?`<div class="ctw soon"><b>${i.d===0?N+' hết hạn hôm nay.':N+' còn '+i.d+' ngày là hết hạn.'}</b> ${W}</div>`:'';
+ const ch=tv?`<span class="ctb soon">Đang thử việc</span><span class="ctb ok2">Chưa ký hợp đồng chính thức</span>`:`<span class="ctb ok2">Hợp đồng lần ${q.n}${q.n===1?' (chưa tái ký)':' (đã tái ký '+(q.n-1)+' lần)'}</span><span class="ctb ok2">Đã gia hạn ${q.g} lần</span>${q.cv?'<span class="ctb ok2">Đã qua thử việc</span>':''}`;
+ return `${warn}<div class="ctchips">${ch}</div>`};
+function ctRenew(e){if(!canEdit()||!e)return;const t=todayISO(),cur=e.ctType==='TV'?'XD':(e.ctType||'XD');
+ modal(`<h3>${e.ctType==='TV'?'Ký hợp đồng chính thức sau thử việc':'Gia hạn / Tái ký hợp đồng'}</h3><p class="sub">${esc(e.name)} · hiện tại: ${esc(CTT[e.ctType]||'chưa có')}${e.ctSign?' · ký '+vd(e.ctSign):''}${e.ctEnd?' · hết hạn '+vd(e.ctEnd):''}</p>
+ <div class="form" style="margin-top:12px"><label class="full">Hướng xử lý<select id="cr_a">${e.ctType==='TV'?'<option value="cv">Đạt thử việc – ký hợp đồng chính thức</option><option value="hh">Không đạt – kết thúc thử việc</option>':'<option value="gh">Gia hạn (ký phụ lục, kéo dài hợp đồng hiện tại)</option><option value="tk">Tái ký hợp đồng mới</option><option value="hh">Không gia hạn – hết hợp đồng</option>'}</select></label>
  <div class="full form" id="cr_f" style="padding:0;margin:0"><label>Loại hợp đồng<select id="cr_t">${Object.keys(CTT).map(k=>`<option value="${k}" ${k===cur?'selected':''}>${CTT[k]}</option>`).join('')}</select></label><label>Số hợp đồng / phụ lục<input id="cr_n" maxlength="40" value="${esc(e.ctNo||'')}"></label>
  <label id="cr_sl">Ngày ký<input id="cr_s" type="date" value="${t}"></label><label id="cr_el">Ngày kết thúc mới<input id="cr_e" type="date" value=""></label></div>
  <p class="note full" id="cr_h" style="display:none">Hệ thống sẽ ghi <b>ngày nghỉ việc = ${e.ctEnd?vd(e.ctEnd):'ngày kết thúc hợp đồng'}</b> cho nhân viên này. Sau ngày đó họ không còn được tính công, lương.</p></div>
  <div class="ft"><button id="crC">Hủy</button><button class="pri" id="crS">Xác nhận</button></div>`);
- const sync2=()=>{const a=$('cr_a').value,hh=a==='hh',kx=$('cr_t').value==='KXD';$('cr_f').style.display=hh?'none':'';$('cr_h').style.display=hh?'':'none';$('cr_el').style.display=kx?'none':'';$('cr_sl').firstChild.textContent=a==='gh'?'Ngày ký phụ lục':'Ngày ký hợp đồng mới'};
+ const sync2=()=>{const a=$('cr_a').value,hh=a==='hh',kx=$('cr_t').value==='KXD';$('cr_f').style.display=hh?'none':'';$('cr_h').style.display=hh?'':'none';$('cr_el').style.display=kx?'none':'';$('cr_sl').firstChild.textContent=a==='gh'?'Ngày ký phụ lục':a==='cv'?'Ngày ký hợp đồng chính thức':'Ngày ký hợp đồng mới'};
  $('cr_a').onchange=sync2;$('cr_t').onchange=sync2;sync2();$('crC').onclick=close;
  $('crS').onclick=()=>{const a=$('cr_a').value,x=Object.assign({},e),hist=ctHistOf(e);
   if(a==='hh'){if(!e.ctEnd){toast('Chưa có ngày kết thúc hợp đồng để ghi ngày nghỉ việc');return}
@@ -2089,16 +2101,18 @@ function ctRenew(e){if(!canEdit()||!e)return;const t=todayISO(),cur=e.ctType||'X
   else{const ty=$('cr_t').value,s=$('cr_s').value,en=ty==='KXD'?'':$('cr_e').value;
    if(!s){toast('Cần nhập ngày ký');return}if(ty!=='KXD'&&!en){toast('Cần nhập ngày kết thúc mới');return}
    if(en&&en<=s){toast('Ngày kết thúc phải sau ngày ký');return}if(a==='gh'&&en&&e.ctEnd&&en<=e.ctEnd){toast('Ngày kết thúc mới phải sau ngày kết thúc cũ ('+vd(e.ctEnd)+')');return}
-   hist.push({d:s,h:a==='gh'?'Gia hạn':'Tái ký',t:ty,n:$('cr_n').value.trim(),s:a==='gh'?(e.ctSign||s):s,e:en,pe:e.ctEnd||''});
-   x.ctType=ty;x.ctNo=$('cr_n').value.trim();x.ctEnd=en;if(a==='tk'||!e.ctSign)x.ctSign=s}
+   hist.push({d:s,h:a==='gh'?'Gia hạn':a==='cv'?'Ký chính thức':'Tái ký',t:ty,n:$('cr_n').value.trim(),s:a==='gh'?(e.ctSign||s):s,e:en,pe:e.ctEnd||''});
+   if(a==='cv'&&ty==='TV'){toast('Hợp đồng chính thức không thể là loại Thử việc');return}
+   x.ctType=ty;x.ctNo=$('cr_n').value.trim();x.ctEnd=en;if(a==='tk'||a==='cv'||!e.ctSign)x.ctSign=s}
   x.ctHist=JSON.stringify(hist.slice(-30));close();
-  sync('saveEmployee',x,true).then(()=>{toast(a==='hh'?'Đã ghi nhận hết hợp đồng':a==='gh'?'Đã gia hạn hợp đồng':'Đã tái ký hợp đồng');const n=emp(e.id);if(n)profile(n)}).catch(()=>{})}}
+  sync('saveEmployee',x,true).then(()=>{toast(a==='hh'?'Đã ghi nhận kết thúc hợp đồng':a==='gh'?'Đã gia hạn hợp đồng':a==='cv'?'Đã ký hợp đồng chính thức':'Đã tái ký hợp đồng');const n=emp(e.id);if(n)profile(n)}).catch(()=>{})}}
 function rCtAlert(){const b=$('ctAlert');if(!b)return;if(!isHR()){b.innerHTML='';return}
  const L=S.employees.map(e=>({e,i:ctInfo(e)})).filter(x=>x.i&&(x.i.st==='soon'||x.i.st==='over')).sort((a,b)=>a.i.d-b.i.d);
  const M=S.employees.filter(e=>{const i=ctInfo(e);return i&&i.st==='none'}),miss=M.length?`<div class="ctm"><b>${M.length} nhân viên chưa nhập hợp đồng</b> (${esc(M.slice(0,4).map(e=>e.name).join(', '))}${M.length>4?'…':''}). ${canEdit()?'Vào Nhân viên → Sửa → mục Hợp đồng lao động để nhập ngày ký và ngày kết thúc, hệ thống mới cảnh báo được.':''}</div>`:'';
+ if(L.length&&!window.__ctToast){window.__ctToast=1;try{toast('Có '+L.length+' hợp đồng sắp hết hạn hoặc quá hạn, xem khung Hợp đồng cần xử lý')}catch(x){}}
  if(!L.length){b.innerHTML=miss?`<div class="panel ctal soft"><h3 style="margin:0 0 4px">Hợp đồng lao động</h3><div class="sub">Chưa có hợp đồng nào sắp hết hạn.</div>${miss}</div>`:'';return}
  b.innerHTML=`<div class="panel ctal"><div class="row between"><h3 style="margin:0">Hợp đồng cần xử lý</h3><span class="ctb ${L.some(x=>x.i.st==='over')?'over':'soon'}">${L.length} người</span></div><div class="sub">Còn từ ${CT_WARN} ngày trở xuống hoặc đã quá hạn. HR cần gia hạn, tái ký hoặc ghi nhận hết hợp đồng.</div>
- <div class="ctl">${L.map(({e,i})=>`<div class="ctr">${av(e,40)}<div class="ctn"><b>${esc(e.name)}</b><div class="sub">${esc(e.title||e.dept||'')} · ${esc(CTT[e.ctType]||'')} · hết hạn ${vd(e.ctEnd)}</div></div><span class="ctb ${i.st}">${i.st==='over'?'Quá hạn '+(-i.d)+' ngày':i.d===0?'Hết hạn hôm nay':'Còn '+i.d+' ngày'}</span>${canEdit()?`<button class="pri sm" data-ctr="${esc(e.id)}">Gia hạn / Tái ký</button>`:`<button class="sm" data-pf="${esc(e.id)}">Xem hồ sơ</button>`}</div>`).join('')}</div>${miss}</div>`}
+ <div class="ctl">${L.map(({e,i})=>`<div class="ctr">${av(e,40)}<div class="ctn"><b>${esc(e.name)}</b><div class="sub">${esc(e.title||e.dept||'')} · ${esc(CTT[e.ctType]||'')} · ${e.ctType==='TV'?'chưa ký chính thức':'lần '+ctSeq(e).n} · hết hạn ${vd(e.ctEnd)}</div></div><span class="ctb ${i.st}">${i.st==='over'?'Quá hạn '+(-i.d)+' ngày':i.d===0?'Hết hạn hôm nay':'Còn '+i.d+' ngày'}</span>${canEdit()?`<button class="pri sm" data-ctr="${esc(e.id)}">${e.ctType==='TV'?'Ký hợp đồng chính thức':'Gia hạn / Tái ký'}</button>`:`<button class="sm" data-pf="${esc(e.id)}">Xem hồ sơ</button>`}</div>`).join('')}</div>${miss}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ctr]');if(b){e.preventDefault();e.stopPropagation();ctRenew(emp(b.dataset.ctr))}},true);
 function profile(e){if(!e)return;const t=todayISO(),l=leaveCalc(e),y=S.year,m=curMonth(),w=monthWork(e,y,m),L=dayCk(e.id,t),st=todaySt(e,t);
  const mo=Math.max(0,(+t.slice(0,4)-+e.start.slice(0,4))*12+(+t.slice(5,7)-+e.start.slice(5,7))),ten=mo>=12?Math.floor(mo/12)+' năm'+(mo%12?' '+mo%12+' tháng':''):mo+' tháng';
@@ -2108,7 +2122,7 @@ function profile(e){if(!e)return;const t=todayISO(),l=leaveCalc(e),y=S.year,m=cu
  <div class="dbody">
  <div class="dsec"><h4>Thông tin cá nhân</h4>${K('Mã nhân viên',esc(e.code))}${K('Ngày sinh',e.dob?vd(e.dob):'')}${K('Quê quán',esc(e.hometown||''))}</div>
  <div class="dsec"><h4>Công việc</h4>${K('Chức danh',esc(e.title||''))}${K('Bộ phận',esc(e.dept||''))}${K('Ngày vào làm',vd(e.start))}${K('Thâm niên',ten)}${K('Nghỉ việc',e.end?vd(e.end):'Đang làm')}${K('Vai trò',esc(ROLE[e.role]||e.role||''))}${K('Thứ Bảy',esc({off:'Nghỉ',half:'Làm nửa ngày',full:'Làm cả ngày'}[e.sat]||'Theo công ty ('+({off:'nghỉ',half:'nửa ngày',full:'cả ngày'}[S.satMode]||'nghỉ')+')'))}${K('Quản lý trực tiếp',e.mgr&&emp(e.mgr)?esc(emp(e.mgr).name):'')}${K('Chế độ phép',esc(e.base)+' ngày/năm')}</div>
- ${sens?`<div class="dsec ctsec"><h4>Hợp đồng lao động</h4>${ctTiles(e)}${K('Loại hợp đồng',esc(CTT[e.ctType]||''))}${K('Số hợp đồng',esc(e.ctNo||''))}${canEdit()&&!e.end?'<div style="margin-top:10px"><button class="pri sm" id="pfR">Gia hạn / Tái ký</button></div>':''}${ctHistOf(e).length?`<div class="cth"><h5>Lịch sử gia hạn, tái ký (${ctHistOf(e).length})</h5>${ctHistOf(e).slice().reverse().map(x=>`<div class="cti"><b>${esc(x.h)}</b> · ${x.d?vd(x.d):''}<div class="sub">${esc(CTT[x.t]||'')}${x.n?' · '+esc(x.n):''}${x.h==='Hết hợp đồng'?' · hết hạn '+(x.e?vd(x.e):''):(x.s?' · từ '+vd(x.s):'')+(x.e?' đến '+vd(x.e):'')+(x.pe?' (trước đó đến '+vd(x.pe)+')':'')}</div></div>`).join('')}</div>`:''}</div>`:''}
+ ${sens?`<div class="dsec ctsec"><h4>Hợp đồng lao động</h4>${ctTiles(e)}${ctChips(e)}${K('Loại hợp đồng',esc(CTT[e.ctType]||''))}${K('Số hợp đồng',esc(e.ctNo||''))}${canEdit()&&!e.end?'<div style="margin-top:10px"><button class="pri sm" id="pfR">'+(e.ctType==='TV'?'Ký hợp đồng chính thức':'Gia hạn / Tái ký')+'</button></div>':''}${ctHistOf(e).length?`<div class="cth"><h5>Lịch sử hợp đồng (${ctHistOf(e).length})</h5>${ctHistOf(e).slice().reverse().map(x=>`<div class="cti"><b>${esc(x.h)}</b> · ${x.d?vd(x.d):''}<div class="sub">${esc(CTT[x.t]||'')}${x.n?' · '+esc(x.n):''}${x.h==='Hết hợp đồng'?' · hết hạn '+(x.e?vd(x.e):''):(x.s?' · từ '+vd(x.s):'')+(x.e?' đến '+vd(x.e):'')+(x.pe?' (trước đó đến '+vd(x.pe)+')':'')}</div></div>`).join('')}</div>`:''}</div>`:''}
  ${sens?`<div class="dsec"><h4>Bảo hiểm xã hội</h4>${K('Mã số BHXH',esc(e.bhxhNo||''))}${K('Tham gia từ',e.bhxhFrom?vd(e.bhxhFrom):'')}${K('Kết thúc đóng',e.bhxhTo?vd(e.bhxhTo):'Đang đóng')}${K('Lương đóng BHXH',mn(e.insSalary))}${K('Đoàn viên công đoàn',String(e.cdv)==='0'?'Không':'Có')}</div><div class="dsec"><h4>Chuyển khoản lương</h4>${K('Ngân hàng',esc(e.bankName||''))}${K('Số tài khoản',esc(e.bankAcc||''))}${K('Chủ tài khoản',esc(e.bankHolder||(e.bankAcc?e.name:'')))}</div>
  <div class="dsec"><h4>Lương và phụ cấp</h4>${K('Lương hợp đồng',mn(e.salary))}${K('Phụ cấp tính BH/thuế',mn(e.allowTax))}${K('Phụ cấp ăn trưa',mn(e.allowFree))}${K('Người phụ thuộc',e.deps==null?'':esc(e.deps))}</div>`:''}
  </div>
