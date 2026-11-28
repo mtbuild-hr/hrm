@@ -937,6 +937,14 @@ main section>.head input:not([type=date]):not([type=checkbox])::placeholder{colo
 .rcg button.cx.tdy b{color:#fff}
 .rcg button.cx.sel{background:linear-gradient(150deg,#2b3a9c,#6a4de0 60%,#a68ff5);border-color:#6a4de0;box-shadow:0 0 0 2px #ff7a1a}
 .rcg button.cx.sel b{color:#fff}
+
+/* ===== v14: nút không xuống dòng + kéo chỉnh độ cao dòng ===== */
+td button,td .sm,.scroll td button{white-space:nowrap}
+.rzr{position:absolute;left:0;right:0;bottom:-4px;height:9px;cursor:row-resize;z-index:8;touch-action:none;user-select:none}
+.rzr::after{content:"";position:absolute;left:12%;right:12%;top:4px;height:2px;border-radius:2px;background:transparent;transition:background .12s}
+tr:hover>td>.rzr::after,.rzr.on::after{background:#ffb066}
+body.rzrow,body.rzrow *{cursor:row-resize!important;user-select:none!important}
+table[data-rh] tbody tr:not(.tot) td{height:var(--rh);padding-top:2px;padding-bottom:2px;vertical-align:middle}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>
@@ -965,7 +973,7 @@ window.addEventListener('unhandledrejection',function(e){window.__err(String(e.r
   <div class="ng">Hệ thống</div>
   <a href="#quy-tac" data-v="quy-tac"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M3.5 6h17M3.5 12h17M3.5 18h17'/><circle class='s' cx='9' cy='6' r='2.6'/><circle class='d' cx='15.5' cy='12' r='2.6'/><circle class='s' cx='8' cy='18' r='2.6'/></svg></span><span>Quy tắc &amp; dữ liệu</span></a>
  </nav>
- <div class="me"><div class="who"><button class="avbtn" id="meAv" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện"></button><div><b id="who"></b><div class="sub" id="store"></div></div></div><div class="row"><button class="sm" id="uiBtn">Giao diện</button><button class="sm" id="pinBtn">Đổi PIN</button><button class="sm" id="outBtn">Đăng xuất</button></div><div class="ver">Phiên bản 28/11/2026 · v12</div></div>
+ <div class="me"><div class="who"><button class="avbtn" id="meAv" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện"></button><div><b id="who"></b><div class="sub" id="store"></div></div></div><div class="row"><button class="sm" id="uiBtn">Giao diện</button><button class="sm" id="pinBtn">Đổi PIN</button><button class="sm" id="outBtn">Đăng xuất</button></div><div class="ver">Phiên bản 28/11/2026 · v14</div></div>
 </header>
 <main>
 <section id="v-tong-quan">
@@ -1276,14 +1284,14 @@ function otOf(q){const a=hm(q.tFrom),b0=hm(q.tTo),b=b0<=a?b0+1440:b0,cat=HOL.has
 const otRate=c=>(c==='holiday'?O().rHoliday:c==='weekly'?O().rWeekly:O().rNormal)/100;
 const catName=c=>c==='holiday'?'Ngày lễ, tết':c==='weekly'?'Ngày nghỉ hằng tuần':'Ngày thường';
 function monthWork(e,y,m){
- const r={std:0,paid:0,work:0,leave:0,hol:0,R:0,O:0,TS:0,KL:0,V:0,out:0};const mk=S.marks[e.id]||{};
+ const r={std:0,paid:0,work:0,leave:0,hol:0,R:0,O:0,TS:0,KL:0,V:0,out:0,pend:0};const mk=S.marks[e.id]||{};
  for(let i=1;i<=dim(y,m);i++){const d=y+'-'+String(m).padStart(2,'0')+'-'+String(i).padStart(2,'0');const w=wt(d,e);if(!w)continue;r.std+=w;
   if(!employed(e,d)){r.out+=w;continue}const k=mk[d];
   if(k==='Ô')r.O+=w;else if(k==='TS')r.TS+=w;else if(k==='KL')r.KL+=w;else if(k==='V')r.V+=w;
   else if(/^H[0-9]/.test(k||'')){const f=Math.min(1,parseFloat(k.slice(1))/((+W().hours||8)*w));r.work+=w*f;r.paid+=w*f;r.KL+=w*(1-f)}
   else if(k==='X'){r.work+=w;r.paid+=w}else if(k==='X/2'){r.work+=w/2;r.paid+=w/2;r.KL+=w/2}
   else if(k==='P'){r.leave+=w;r.paid+=w}else if(k==='X-P'){r.leave+=w/2;r.work+=w/2;r.paid+=w}
-  else if(k==='R'){r.R+=w;r.paid+=w}else if(k==='L'||HOL.has(d)){r.hol+=w;r.paid+=w}else if(S.blankMode==='absent'){r.V+=w}else{r.work+=w;r.paid+=w}}
+  else if(k==='R'){r.R+=w;r.paid+=w}else if(k==='L'||HOL.has(d)){r.hol+=w;r.paid+=w}else{r.pend+=w}}
  return r}
 function pit(t){const B=[[10e6,.05],[30e6,.10],[60e6,.20],[100e6,.30],[Infinity,.35]];let tax=0,lo=0;for(const[hi,rt]of B){if(t>lo)tax+=(Math.min(t,hi)-lo)*rt;lo=hi}return tax}
 const commOf=(id,key)=>(((S.comm||{})[key]||{}).alloc||[]).filter(a=>a.empId===id).reduce((t,a)=>t+(+a.amount||0),0);
@@ -1424,7 +1432,7 @@ const LOCKMSG='Dữ liệu tháng cũ đã khóa, chỉ Admin HR được sửa'
 function lockBar(el,ym){if(!el)return;let b=el.previousElementSibling;if(!b||!b.classList||!b.classList.contains('lockbar')){b=document.createElement('div');b.className='lockbar';el.parentNode.insertBefore(b,el)}
  const lk=lockedD(ym+'-01');b.hidden=!lk;b.textContent=lk?'🔒 Tháng '+ym.slice(5)+'/'+ym.slice(0,4)+' đã khóa: chỉ Admin HR được sửa. Anh/chị vẫn xem được đầy đủ dữ liệu.':''}
 function rTS(){if(!tsM)tsM=curMonth();$('tsMonth').innerHTML=monthOpts(tsM);lockBar($('tsTbl').parentElement,S.year+'-'+String(tsM).padStart(2,'0'));
- {const bh=$('tsBlankHint');if(bh)bh.textContent=S.blankMode==='absent'?'ô trắng = chưa chấm công (chưa tính công)':'ô trống ngày làm việc = đi làm'}
+ {const bh=$('tsBlankHint');if(bh)bh.textContent='ô trắng = chưa chấm công (chưa tính công)'}
  $('brush').innerHTML=SYM.map(s=>`<button class="${brush===s.k?'on':''} ${symCls(s.k)}" data-b="${s.k}" title="${esc(s.t)}"><b>${esc(s.k)}</b><small>${esc(({'P':'Nghỉ phép năm','X-P':'Nửa ngày phép','L':'Lễ, Tết','R':'Việc riêng','Ô':'Nghỉ ốm','TS':'Thai sản','KL':'Không lương','X':'Đi làm','X/2':'Nửa công','V':'Vắng'})[s.k]||s.t.replace(/\s*[–(].*$/,''))}</small></button>`).join('')+`<button data-b="" class="clr ${brush===''?'on':''}" title="Xóa ký hiệu"><b>Xóa</b><small>Bỏ ký hiệu</small></button>`;$('tsS1').hidden=$('tsBP').hidden=!canEdit();$('tsBrushHint').textContent='Đang chọn: '+(brush===''?'Xóa ký hiệu':brush+' – '+((SYM.find(s=>s.k===brush)||{t:''}).t));
  const y=S.year,m=tsM,n=dim(y,m),q=$('tsQ').value.trim().toLowerCase();
  const days=Array.from({length:n},(_,i)=>{const d=y+'-'+String(m).padStart(2,'0')+'-'+String(i+1).padStart(2,'0');const w=pd(d).getUTCDay();return{d,i:i+1,w,cl:HOL.has(d)?'hl':w===0?'w0':w===6?'w5':''}});
@@ -1917,7 +1925,7 @@ function csv(name,rows){sync('exportSheet',{name:name.replace(/\.csv$/,''),rows}
 /* ---------- quy tắc & dữ liệu ---------- */
 function rSet(){const c=S.company,P=S.pay;
  const f=(id,l,v,t='text',x='')=>`<label>${l}<input id="${esc(id)}" type="${esc(t)}" value="${esc(v)}" ${x}></label>`;
- $('setGen').innerHTML=f('s_cn','Tên công ty',c.name)+f('s_city','Địa danh ghi trên đơn',c.city)+f('s_ap','Người duyệt đơn (chức danh)',c.approver)+f('s_bx','Cơ quan BHXH nơi nộp',c.bhxhOffice||'')+f('s_y','Năm theo dõi',S.year,'number','min="2020" max="2100"')+f('s_cd','Thời điểm tính phép',S.calcDate,'date')+f('s_rd','Ngưỡng ngày làm tròn tháng',S.roundDay,'number','min="1" max="28"')+f('s_rs','Bước làm tròn số phép',S.roundStep,'number','step="0.5" min="0.5"')+`<label>Làm việc thứ Bảy<select id="s_sat"><option value="off" ${S.satMode==='off'?'selected':''}>Không (T2–T6)</option><option value="half" ${S.satMode==='half'?'selected':''}>Sáng thứ Bảy (0,5 công)</option><option value="full" ${S.satMode==='full'?'selected':''}>Cả ngày thứ Bảy</option></select></label><label>Ô trống ngày làm việc trên bảng chấm công<select id="s_blank"><option value="work" ${S.blankMode!=='absent'?'selected':''}>Coi là đi làm</option><option value="absent" ${S.blankMode==='absent'?'selected':''}>Coi là vắng (chỉ tính công khi có X, X/2 hoặc điểm danh)</option></select></label>`+f('s_ck','Link trang điểm danh riêng (https)',S.checkinUrl||'','url');
+ $('setGen').innerHTML=f('s_cn','Tên công ty',c.name)+f('s_city','Địa danh ghi trên đơn',c.city)+f('s_ap','Người duyệt đơn (chức danh)',c.approver)+f('s_bx','Cơ quan BHXH nơi nộp',c.bhxhOffice||'')+f('s_y','Năm theo dõi',S.year,'number','min="2020" max="2100"')+f('s_cd','Thời điểm tính phép',S.calcDate,'date')+f('s_rd','Ngưỡng ngày làm tròn tháng',S.roundDay,'number','min="1" max="28"')+f('s_rs','Bước làm tròn số phép',S.roundStep,'number','step="0.5" min="0.5"')+`<label>Làm việc thứ Bảy<select id="s_sat"><option value="off" ${S.satMode==='off'?'selected':''}>Không (T2–T6)</option><option value="half" ${S.satMode==='half'?'selected':''}>Sáng thứ Bảy (0,5 công)</option><option value="full" ${S.satMode==='full'?'selected':''}>Cả ngày thứ Bảy</option></select></label>`+f('s_ck','Link trang điểm danh riêng (https)',S.checkinUrl||'','url');
  const g=(k,l,st='1000')=>f('p_'+k,l,P[k],'number','step="'+st+'"');
  $('setPay').innerHTML=g('bhxh','BHXH NLĐ (%)','0.1')+g('bhyt','BHYT NLĐ (%)','0.1')+g('bhtn','BHTN NLĐ (%)','0.1')+g('dnBhxh','BHXH DN (%)','0.1')+g('dnBhyt','BHYT DN (%)','0.1')+g('dnBhtn','BHTN DN (%)','0.1')+g('kpcd','Kinh phí công đoàn DN (%)','0.1')+g('kpcdUp','KPCĐ nộp cấp trên (%)','1')+g('dp','Đoàn phí đoàn viên (%)','0.1')+g('dpUp','Đoàn phí nộp cấp trên (%)','1')+g('retN','Đoàn viên về hưu NGOÀI danh sách nhân viên (người)','1')+g('retBase','Lương cơ sở – mức tính đoàn phí người không đóng BHXH (đ)')+`<label>Trừ đoàn phí vào lương<select id="p_dpDeduct"><option value="1" ${+P.dpDeduct?'selected':''}>Có</option><option value="0" ${+P.dpDeduct?'':'selected'}>Không</option></select></label>`+g('capBefore','Trần BHXH/BHYT trước mốc (đ)')+f('p_capFrom','Mốc đổi trần',P.capFrom,'date')+g('capAfter','Trần BHXH/BHYT từ mốc (đ)')+g('capBhtn','Trần BHTN (đ)')+g('minWage','Lương tối thiểu vùng (đ)')+g('ded','Giảm trừ bản thân (đ/tháng)')+g('depDed','Giảm trừ mỗi NPT (đ/tháng)')+g('unpaidLimit','Ngưỡng ngày không lương thôi đóng BH','1');
  const o=O(),og=(k,l,st)=>f('o_'+k,l,o[k],'number','step="'+(st||'1')+'"');
@@ -2145,6 +2153,25 @@ document.addEventListener('wheel',e=>{const t=document.activeElement;if(t&&t.typ
  new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.matches&&n.matches('input[type=number][step="1000"]'))conv(n);scan(n)}))}).observe(document.documentElement,{childList:true,subtree:true});
  scan(document)})();
 </script>
-<script>setTimeout(function(){if(!window.__ok&&!document.getElementById("errBox"))window.__err("Phần mã giao diện không chạy được. Thường do dán thiếu nội dung file Index.html (dòng cuối phải là </html>), hoặc chưa tạo phiên bản triển khai mới sau khi dán.")},1500)</script>
+<script>setTimeout(function(){if(!window.__ok&&!document.getElementById("errBox"))window.__err("Phần mã giao diện không chạy được. Thường do dán thiếu nội dung file Index.html (dòng cuối phải là </html>), hoặc chưa tạo phiên bản triển khai mới sau khi dán.")},1500)
+;/* kéo lên xuống để chỉnh độ cao dòng (lưu theo từng bảng; bấm đúp để đặt lại) */
+(function(){const KEY=id=>'mtbuild-rh-'+id;
+ const rd=id=>{try{return +localStorage.getItem(KEY(id))||0}catch(e){return 0}},wr=(id,v)=>{try{if(v)localStorage.setItem(KEY(id),String(v));else localStorage.removeItem(KEY(id))}catch(e){}};
+ const setH=(t,h)=>{if(h){t.dataset.rh=h;t.style.setProperty('--rh',h+'px')}else{delete t.dataset.rh;t.style.removeProperty('--rh')}};
+ function ensure(t){if(!t.id||!t.tBodies[0])return;const sv=rd(t.id);if(sv&&!t.dataset.rh)setH(t,sv);
+  [...t.tBodies[0].rows].forEach(r=>{if(r.classList.contains('tot')||!r.cells.length)return;const c=r.cells[0];if(c.querySelector(':scope>.rzr')||c.colSpan>1)return;
+   if(getComputedStyle(c).position==='static')c.style.position='relative';
+   const h=document.createElement('span');h.className='rzr';h.title='Kéo lên xuống để chỉnh độ cao dòng · bấm đúp để đặt lại';c.appendChild(h)})}
+ let drag=null;
+ document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('.rzr');if(!h)return;const tr=h.closest('tr'),t=h.closest('table');if(!t||!t.id)return;e.preventDefault();e.stopPropagation();
+  drag={t,y:e.clientY,base:Math.round(tr.getBoundingClientRect().height),h};h.classList.add('on');document.body.classList.add('rzrow');try{h.setPointerCapture(e.pointerId)}catch(x){}},true);
+ document.addEventListener('pointermove',e=>{if(!drag)return;const v=Math.min(400,Math.max(28,Math.round(drag.base+e.clientY-drag.y)));drag.cur=v;setH(drag.t,v)});
+ const end=()=>{if(!drag)return;drag.h.classList.remove('on');document.body.classList.remove('rzrow');if(drag.cur)wr(drag.t.id,drag.cur);drag=null};
+ document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+ document.addEventListener('dblclick',e=>{const h=e.target.closest&&e.target.closest('.rzr');if(!h)return;const t=h.closest('table');wr(t.id,0);setH(t,0)});
+ let q=0;const scan=()=>{q=0;document.querySelectorAll('main table').forEach(ensure)};const sched=()=>{if(!q)q=requestAnimationFrame(scan)};
+ const m=document.querySelector('main');if(m){new MutationObserver(sched).observe(m,{childList:true,subtree:true})}sched();
+})();
+</script>
 </body>
 </html>
