@@ -1,0 +1,1 @@
+window.MT_CFG = { api: 'https://cinkdlmchbmysxawosmw.supabase.co/functions/v1/rapid-service', apis: { mtbuild: 'https://itgtcewznwpahbywpicm.supabase.co/functions/v1/HRM', metaace: 'https://cinkdlmchbmysxawosmw.supabase.co/functions/v1/rapid-service' } };
