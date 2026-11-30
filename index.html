@@ -1266,6 +1266,14 @@ html[data-nv] #v-diem-danh>.note,html[data-nv] #ckLink,html[data-nv] #ckKpi,html
 label:has(>#lvDate){flex-wrap:wrap}#lvDate{flex:1 1 170px;min-width:170px;padding-left:12px;padding-right:8px;font-size:15px;text-align:left}
 .cd .ld{color:#6f8398;font-weight:600}.bkd .ll{display:block;font-size:10px;color:var(--mute);font-weight:600;margin-top:1px}.bkd .ll.m1{color:var(--hot);font-weight:800}
 @media(max-width:700px){.cd .ld{font-size:10.5px!important}}
+/* lịch theo bản đã duyệt: ô gọn, ngày ở giữa, âm lịch dưới; màu nghỉ theo loại */
+:root{--gR:linear-gradient(150deg,#263b92,#6b4de3 55%,#b095f8);--gO:linear-gradient(150deg,#e8590c,#ff7a30 55%,#ffb27a);--gT:linear-gradient(150deg,#a3205a,#d9467f 55%,#ff9fc0)}
+.calg{gap:6px;max-width:780px;margin-inline:auto}
+.cd{min-height:68px!important;padding:6px 2px!important;align-items:center}
+.cd .top{flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:2px!important;width:100%}
+.cd .ld{padding-top:0!important;line-height:1!important;font-size:10.5px}
+.cd.sun:not(.hol):not(.lvc):not(.tdy){background:#fff1f2!important;border-color:#ffd5da!important}.cd.sun:not(.hol):not(.lvc):not(.tdy) .sd{color:#e11d48!important}
+.chip.bad{background:#fee2e2;color:#b91c1c;border:1px solid #fecaca;cursor:pointer;font:inherit;font-weight:600}.chip.bad:hover{background:#fecaca}
 /* tick tính lương */
 th.tk,td.tk{width:44px;text-align:center;padding-left:8px;padding-right:8px}.tk input{width:20px;height:20px;accent-color:var(--brand,#1070BA);cursor:pointer}.tk input:disabled{cursor:not-allowed;opacity:.6}
 tr.off>td:not(.tk){opacity:.42;text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25)}tr.off .sub,tr.off .who b{text-decoration:none}
@@ -1711,13 +1719,15 @@ function dayWork(empId,day){const L=dayCk(empId,day);if(!L.length)return null;co
  const ee=emp(empId),wd=wt(day,ee)>0&&!HOL.has(day),std=(+w.hours||8)*60*(wd?wt(day,ee):0);
  const late=wd&&first>st+(+w.grace||0)?first-st:0;
  let mins=0,why='';
+ const lastN=String(L[L.length-1].note||'').toUpperCase(),closed=day<todayISO()||(day===todayISO()&&new Date().getHours()*60+new Date().getMinutes()>=en),noOut=wd&&closed&&(lastN==='VÀO'||lastN==='ĐẾN');
  if(!wd)why='Ngày nghỉ – chỉ tính tăng ca đã duyệt';
+ else if(noOut)why='Chưa chấm ra – không ghi nhận công';
  else if(L.length<(R.minHits||1))why='Thiếu lượt (cần ≥ '+R.minHits+')';
  else{const s0=late?first:st,e0=Math.min(last,en);mins=Math.max(0,e0-s0)-ovl(s0,e0,hm(w.lunchFrom),hm(w.lunchTo))}
  const early=wd&&mins&&last<en?en-last:0;
  let cong=0;if(wd&&std){cong=mins>=std-1?1:(w.partial==='half'?(mins>=std/2?.5:0):Math.round(mins/std*100)/100)}
- return{L,first,last,late,early,mins,cong,wd,why}}
-const congCode=d=>!d||!d.wd?null:d.cong>=1?'X':d.cong<=0?'V':W().partial==='half'?'X/2':'H'+Math.round(d.mins/60*100)/100;
+ return{L,first,last,late,early,mins,cong,wd,why,noOut}}
+const congCode=d=>!d||!d.wd||d.noOut?null:d.cong>=1?'X':d.cong<=0?'V':W().partial==='half'?'X/2':'H'+Math.round(d.mins/60*100)/100;
 /* Một đơn tăng ca: số giờ đăng ký, giờ đêm, loại ngày, giờ thực tế đối chiếu điểm danh */
 function otOf(q){const a=hm(q.tFrom),b0=hm(q.tTo),b=b0<=a?b0+1440:b0,cat=HOL.has(q.from)?'holiday':wt(q.from,emp(q.empId))===0?'weekly':'normal';
  let x=a,y=b,flag='';
@@ -2456,7 +2466,8 @@ function rCk0(){const t=todayISO();if(!ckDay)ckDay=t;$('ckDay').value=ckDay;try{
  const outN=rows.reduce((a,x)=>a+x.L.filter(c=>{const st=site(c.siteId);return c.src==='gps'&&st&&c.dist>st.r}).length,0);
  const leave=act.filter(e=>{const k=(S.marks[e.id]||{})[ckDay];return k&&!['X','X/2','V'].includes(k)});
  const absent=act.filter(e=>!rows.some(x=>x.e.id===e.id)&&!leave.includes(e));
- $('ckKpi').innerHTML=(isQL()?[[rows.length+'/'+act.length,'Người đã chấm công'],[rows.reduce((a,x)=>a+x.L.length,0),'Lượt chấm công'],[rows.filter(x=>{const k=dayWork(x.e.id,ckDay);return k&&k.late}).length,'Đi trễ'],[outN,'Lượt ngoài phạm vi'],[absent.length,'Chưa chấm (không nghỉ phép)']]:[[rows.reduce((a,x)=>a+x.L.length,0),'Lượt chấm công của tôi']]).map(k=>`<div class="kpi"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('');
+  const nd0=isQL()?(()=>{const o=[];for(let i=0;i<7;i++){const d=addD(t,-i);S.employees.forEach(e=>{if(!employed(e,d))return;const k=dayWork(e.id,d);if(k&&k.noOut)o.push({e,d,k})})}return o})():[];
+ $('ckKpi').innerHTML=(isQL()?[[rows.length+'/'+act.length,'Người đã chấm công'],[rows.reduce((a,x)=>a+x.L.length,0),'Lượt chấm công'],[rows.filter(x=>{const k=dayWork(x.e.id,ckDay);return k&&k.late}).length,'Đi trễ'],[outN,'Lượt ngoài phạm vi'],[absent.length,'Chưa chấm (không nghỉ phép)'],[nd0.length,'Chưa chấm ra (7 ngày)']]:[[rows.reduce((a,x)=>a+x.L.length,0),'Lượt chấm công của tôi']]).map(k=>`<div class="kpi"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('');
  const otDay=S.requests.filter(q=>q.type==='TC'&&q.from===ckDay&&q.status!=='Đã hủy'&&q.status!=='Từ chối');
  $('ckTbl').innerHTML=`<thead><tr><th>Nhân viên</th><th>Các lượt chấm trong ngày</th><th class="n">Giờ công</th><th class="n">Công</th><th>Ghi chú</th></tr></thead><tbody>${rows.map(({e,L})=>{const k=dayWork(e.id,ckDay),ot=otDay.filter(q=>q.empId===e.id);
   const kd=c=>String(c.note||'').toUpperCase(),sites=[...new Set(L.map(c=>{const st=site(c.siteId);return st?st.name:''}).filter(Boolean))];
@@ -2465,7 +2476,7 @@ function rCk0(){const t=todayISO();if(!ckDay)ckDay=t;$('ckDay').value=ckDay;try{
   if(kd(L[L.length-1])==='VÀO'&&L.length>1)flags.push('Lượt cuối là VÀO, chưa có RA');
   const bad=L.filter(c=>c.src!=='gps'||(site(c.siteId)&&c.dist>site(c.siteId).r)).length;
   return `<tr><td><div class="who">${av(e,34)}<div><b>${esc(e.name)}</b><div class="sub">${esc(e.code)} · ${esc(L[0].t.slice(11,16))} – ${esc(L[L.length-1].t.slice(11,16))}</div></div></div></td><td><div class="ckch">${L.map(c=>{const st=site(c.siteId),out=st&&c.src==='gps'&&c.dist>st.r,n=kd(c),cl=n==='RA'?'o':n==='ĐẾN'?'m':'i';return `<span class="ckc ${cl}"><b>${esc(n||'LƯỢT')}</b> ${esc(String(c.t).slice(11,16))}${out?` <i class="neg">ngoài ${money(c.dist)} m</i>`:''}${c.src!=='gps'?' <i>nhập tay</i>':''}${c.photo&&String(c.photo).startsWith('https:')?` <a href="${esc(c.photo)}" target="_blank" rel="noopener">Ảnh</a>`:c.photo&&String(c.photo).startsWith('sb:')?` <a href="#" data-ph="${esc(c.photo)}">Ảnh</a>`:''}${canEdit()?` <button class="ckx" data-cx="${esc(c.id)}" aria-label="Xóa lượt ${esc(n)} ${esc(String(c.t).slice(11,16))}" title="Xóa lượt này">×</button>`:''}</span>`}).join('')}</div><div class="ckloc lcg">${L.map(c=>ckPlace(c,e)).join('')}</div></td><td class="n">${k.wd?fmtM(k.mins):'—'}</td><td class="n"><b>${k.wd?num(k.cong,2):'—'}</b></td><td class="ckn">${k.late?`<span class="pill st-tu">Trễ ${k.late<60?k.late+' phút':fmtM(k.late)}</span> `:''}${k.early?`<span class="pill st-tu">Về sớm ${k.early<60?k.early+' phút':fmtM(k.early)}</span> `:''}${ot.map(q=>{const o=otOf(q);return `<span class="pill ${stc(q.status)}">Tăng ca ${esc(q.tFrom)}–${esc(q.tTo)} · ${esc(q.status)}${q.status==='Đã duyệt'?' · '+num(o.vh,2)+' giờ':''}</span> `}).join('')}${k.why?`<span class="sub">${esc(k.why)}</span> `:''}${flags.map(f=>`<span class="pill st-cho">${esc(f)}</span> `).join('')}${bad?`<span class="sub">${bad} lượt cần kiểm tra</span>`:''}</td></tr>`}).join('')||'<tr><td colspan="5" class="mute">Chưa có lượt chấm công nào trong ngày.</td></tr>'}</tbody>`;
- $('ckAbsent').innerHTML=isQL()&&(absent.length||leave.length)?`${absent.length?`<div class="abh"><i class="ad r"></i>Chưa chấm công</div><div class="chips">${absent.map(e=>`<span class="chip">${esc(e.name)}</span>`).join('')}</div>`:''}${leave.length?`<div class="abh" style="margin-top:12px"><i class="ad g"></i>Nghỉ theo bảng chấm công</div><div class="chips">${leave.map(e=>`<span class="chip mute">${esc(e.name)} · ${esc(S.marks[e.id][ckDay])}</span>`).join('')}</div>`:''}`:'';
+ $('ckAbsent').innerHTML=isQL()&&(absent.length||leave.length||nd0.length)?`${nd0.length?`<div class="abh"><i class="ad r"></i>Chấm vào nhưng chưa chấm ra · không ghi nhận công</div><div class="chips">${nd0.map(x=>`<button type="button" class="chip bad" data-nd="${esc(x.e.id)}|${x.d}" title="Bấm để bổ sung giờ ra">${esc(x.e.name)} · ${esc(vd(x.d).slice(0,5))} · vào ${esc(String(x.k.L[0].t).slice(11,16))}</button>`).join('')}</div><div class="sub" style="margin:4px 0 8px">7 ngày gần nhất. ${canEdit()?'Bấm vào tên để bổ sung giờ ra.':'Admin HR sẽ bổ sung giờ ra.'}</div>`:''}${absent.length?`<div class="abh"><i class="ad r"></i>Chưa chấm công</div><div class="chips">${absent.map(e=>`<span class="chip">${esc(e.name)}</span>`).join('')}</div>`:''}${leave.length?`<div class="abh" style="margin-top:12px"><i class="ad g"></i>Nghỉ theo bảng chấm công</div><div class="chips">${leave.map(e=>`<span class="chip mute">${esc(e.name)} · ${esc(S.marks[e.id][ckDay])}</span>`).join('')}</div>`:''}`:'';
  $('siteCards').innerHTML=S.sites.map(x=>{const n=S.checkins.filter(c=>c.siteId===x.id&&String(c.t).slice(0,10)===ckDay).length;
   return `<div class="card"><div class="row between"><b>${esc(x.name)}</b><span class="pill st-duyet">${esc(n)} lượt</span></div><div class="sub">Bán kính ${esc(x.r)} m · ${esc(x.lat)}, ${esc(x.lng)}</div><div class="row" style="margin-top:8px"><a href="${U}www.google.com/maps?q=${encodeURIComponent(x.lat+','+x.lng)}" target="_blank" rel="noopener">Google Maps</a>${canEdit()?` <button class="sm pri" data-sh="${esc(x.id)}">📍 Thả lại định vị</button> <button class="sm" data-sm="${esc(x.id)}">Sửa trên bản đồ</button> <button class="sm red" data-sx="${esc(x.id)}">Xóa</button>`:''}</div></div>`}).join('')||`<div class="card empty"><b>Chưa có công trình</b><div class="sub">${canEdit()?'Đứng tại công trình, bấm “+ Thêm công trình” rồi “Thả định vị”.':'Admin chưa khai báo công trình.'}</div></div>`;
  if(isQL()){const cur=$('ckEmp').value;$('ckEmp').innerHTML=act.map(e=>`<option value="${esc(e.id)}" ${e.id===cur?'selected':''}>${esc(e.name)}</option>`).join('');
@@ -2493,6 +2504,10 @@ function rCkHist(){const all=S.checkins||[],tm=todayISO().slice(0,7);
   const chips=x.L.map(c=>{const n=String(c.note||'').toUpperCase(),cl=n==='RA'?'o':n==='ĐẾN'?'m':'i';return `<span class="ckc ${cl}"><b>${esc(n||'LƯỢT')}</b> ${esc(String(c.t).slice(11,16))}</span>`}).join('');
   return `<tr><td data-l="Ngày"><b>${esc(DOW[pd(x.d).getUTCDay()])}</b> ${esc(vd(x.d).slice(0,5))}</td><td data-l="Nhân viên"><div class="who">${av(x.e,30)}<div><b>${esc(x.e.name)}</b><div class="sub">${esc(x.e.code)}</div></div></div></td><td data-l="Các lượt chấm"><div class="ckch">${chips}</div></td><td data-l="Công trình">${sites.length?esc(sites.join(', ')):'<span class="sub">—</span>'}</td><td class="n" data-l="Giờ công">${k&&k.wd?fmtM(k.mins):'—'}</td><td class="n" data-l="Công"><b>${k&&k.wd?num(k.cong,2):'—'}</b></td><td data-l="Ghi chú">${k&&k.late?`<span class="pill st-tu">Trễ ${k.late<60?k.late+' phút':fmtM(k.late)}</span> `:''}${k&&k.early?`<span class="pill st-tu">Về sớm ${k.early<60?k.early+' phút':fmtM(k.early)}</span> `:''}${x.out?`<span class="pill st-cho">${x.out} lượt ngoài phạm vi</span> `:''}${x.man?`<span class="sub">${x.man} lượt nhập tay</span>`:''}</td><td><button class="sm" data-hd="${esc(x.d)}">Chi tiết ›</button></td></tr>`}).join('')||'<tr><td colspan="8" class="mute">Không có lượt điểm danh nào theo bộ lọc này</td></tr>'}</tbody>`;
  $('ckHInfo').textContent='Hiển thị '+rows.length+(rows.length!==nAll?'/'+nAll:'')+' ngày. Ứng dụng giữ lịch sử khoảng 100 ngày gần nhất; dữ liệu cũ hơn nằm trong bản sao lưu Google Sheet.'}
+$('ckAbsent').addEventListener('click',e=>{const b=e.target.closest('[data-nd]');if(!b)return;const [id,d]=b.dataset.nd.split('|');ckDay=d;ckSetTab('day');rCk();
+ if(!canEdit()){toast('Chỉ Admin HR bổ sung được giờ ra');return}
+ const L=dayCk(id,d);try{$('ckEmp').value=id;$('ckT').value=d+'T'+(W().end||'17:00');$('ckNote').value='RA';if(L.length)$('ckSite').value=L[L.length-1].siteId}catch(_){}
+ $('ckManual').scrollIntoView({block:'center',behavior:'smooth'});toast('Kiểm tra giờ ra rồi bấm "Thêm lượt nhập tay"')});
 $('ckTabs').addEventListener('click',e=>{const b=e.target.closest('[data-ct]');if(!b)return;ckSetTab(b.dataset.ct);rCk()});
 $('ckHTbl').addEventListener('click',e=>{const b=e.target.closest('[data-hd]');if(!b)return;ckDay=b.dataset.hd;ckSetTab('day');rCk();window.scrollTo({top:0,behavior:'smooth'})});
 function rCk(){if(ckTab==='hist'){ckSetTab('hist');rCkHist()}else{ckSetTab('day');rCk0()}}
@@ -2509,10 +2524,10 @@ $('siteCards').addEventListener('click',e=>{const b=e.target.closest('[data-sx],
  if(b.dataset.sm)return pickSite(site(b.dataset.sm));
  const x=site(b.dataset.sx);ask('Xóa công trình “'+x.name+'”? Các lượt điểm danh cũ vẫn giữ.',()=>{S.sites=S.sites.filter(s=>s.id!==x.id);saveCfg();rCk()},'Xóa')});
 $('stNew').onclick=()=>siteHere(null);
-$('ckWrite').onclick=()=>{const y=+ckDay.slice(0,4),m=+ckDay.slice(5,7),pre=ckDay.slice(0,7);let skip=0;
+$('ckWrite').onclick=()=>{const y=+ckDay.slice(0,4),m=+ckDay.slice(5,7),pre=ckDay.slice(0,7);let skip=0,noOutN=0;
  const plan=[];S.employees.forEach(e=>{const days=[...new Set(S.checkins.filter(c=>c.empId===e.id&&String(c.t).startsWith(pre)).map(c=>c.t.slice(0,10)))];
-  days.filter(d=>(d<todayISO()||(d===todayISO()&&((x=>x.length&&x[x.length-1].note==='RA')(dayCk(e.id,d))||(new Date().getHours()*60+new Date().getMinutes())>=hm(W().end))))&&employed(e,d)).forEach(d=>{const c=congCode(dayWork(e.id,d));if(!c)return;const cur=(S.marks[e.id]||{})[d];if(cur&&!['X','X/2','V'].includes(cur)&&!/^H[0-9]/.test(cur)){skip++;return}plan.push([e.id,d,c])})});
- ask(`Ghi ${plan.length} ngày công từ điểm danh tháng ${esc(m)}/${esc(y)} vào bảng chấm công (đủ giờ = X, thiếu giờ ghi số giờ thực tế, không có giờ công = V; ngày hôm nay chỉ ghi khi người đó đã bấm GIỜ RA hoặc đã quá giờ tan làm, ngày nghỉ hằng tuần chỉ tính tăng ca). ${skip} ngày đã có ký hiệu nghỉ sẽ giữ nguyên.`,()=>{plan.forEach(([e,d,k])=>{(S.marks[e]=S.marks[e]||{})[d]=k});render();toast('Đã ghi '+plan.length+' ngày công');sync('setMarks',{list:plan.map(([e,d,k])=>({empId:e,date:d,code:k}))}).catch(()=>{})},'Ghi công')};
+  days.filter(d=>(d<todayISO()||(d===todayISO()&&((x=>x.length&&x[x.length-1].note==='RA')(dayCk(e.id,d))||(new Date().getHours()*60+new Date().getMinutes())>=hm(W().end))))&&employed(e,d)).forEach(d=>{const dw0=dayWork(e.id,d);if(dw0&&dw0.noOut)noOutN++;const c=congCode(dw0);if(!c)return;const cur=(S.marks[e.id]||{})[d];if(cur&&!['X','X/2','V'].includes(cur)&&!/^H[0-9]/.test(cur)){skip++;return}plan.push([e.id,d,c])})});
+ ask(`Ghi ${plan.length} ngày công từ điểm danh tháng ${esc(m)}/${esc(y)} vào bảng chấm công (đủ giờ = X, thiếu giờ ghi số giờ thực tế, không có giờ công = V; ngày hôm nay chỉ ghi khi người đó đã bấm GIỜ RA hoặc đã quá giờ tan làm, ngày nghỉ hằng tuần chỉ tính tăng ca). ${skip} ngày đã có ký hiệu nghỉ sẽ giữ nguyên.${noOutN?` ${noOutN} ngày chấm vào nhưng chưa chấm ra sẽ KHÔNG ghi công, anh/chị bổ sung giờ ra rồi ghi lại.`:''}`,()=>{plan.forEach(([e,d,k])=>{(S.marks[e]=S.marks[e]||{})[d]=k});render();toast('Đã ghi '+plan.length+' ngày công');sync('setMarks',{list:plan.map(([e,d,k])=>({empId:e,date:d,code:k}))}).catch(()=>{})},'Ghi công')};
 
 /* ---------- chấm công GPS 1 nút ---------- */
 let CKP=null,CKPIN=null,CKM=null,CKBUSY=false,CKWATCH=0;
