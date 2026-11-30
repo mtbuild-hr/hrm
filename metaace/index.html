@@ -1262,6 +1262,10 @@ html[data-nv] #v-diem-danh>.note,html[data-nv] #ckLink,html[data-nv] #ckKpi,html
 .zl .gst{margin:2px 0 0;padding:0;background:none;border:0;font-size:12.5px;text-align:left;color:#6b7280}.zl .gst.ok{color:#059669}.zl .gst.warn{color:#b45309}.zl .gst.bad{color:#dc2626}
 .zl .gbtns{margin-top:8px}.zl .gbtn.alt{background:#eef3fb;color:#1070BA;border:1px solid #c6d6ee}.zl .glnk{color:#1070BA}.zl .gwarn{margin:4px 0}
 @media(max-width:700px){.zl .gmap{height:56vh}}
+/* ô chọn ngày không bị cắt chữ trên điện thoại */
+label:has(>#lvDate){flex-wrap:wrap}#lvDate{flex:1 1 170px;min-width:170px;padding-left:12px;padding-right:8px;font-size:15px;text-align:left}
+.cd .ld{color:#6f8398;font-weight:600}.bkd .ll{display:block;font-size:10px;color:var(--mute);font-weight:600;margin-top:1px}.bkd .ll.m1{color:var(--hot);font-weight:800}
+@media(max-width:700px){.cd .ld{font-size:10.5px!important}}
 /* tick tính lương */
 th.tk,td.tk{width:44px;text-align:center;padding-left:8px;padding-right:8px}.tk input{width:20px;height:20px;accent-color:var(--brand,#1070BA);cursor:pointer}.tk input:disabled{cursor:not-allowed;opacity:.6}
 tr.off>td:not(.tk){opacity:.42;text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25)}tr.off .sub,tr.off .who b{text-decoration:none}
@@ -1860,7 +1864,7 @@ const BKS={P:'Phép',R:'Riêng',KL:'Không lương',Ô:'Ốm',TS:'Thai sản'};
 function rBook(){const t=todayISO(),WD=['CN','T2','T3','T4','T5','T6','T7'],WDN=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];const N=innerWidth<700?7:14;if(!bkS)bkS=bkAdd(t,N===7?-2:-6);
  const days=[];for(let i=0;i<N;i++)days.push(bkAdd(bkS,i));const last=days[N-1],lv=lvMap(),staff=S.employees.filter(e=>employed(e,last)||employed(e,days[0])).sort((a,b)=>a.name.localeCompare(b.name,'vi'));
  const per={},cnt={};days.forEach((d,i)=>{(lv.get(d)||[]).forEach(x=>{(per[x.e.id]=per[x.e.id]||[])[i]=x.c;cnt[d]=(cnt[d]||[]).concat(x.e)})});
- let h=`<div class="bkw"><div class="bks"><div class="bkin" style="${N===7?'min-width:0':''}"><div class="bkh"><div></div><div class="bkd" style="grid-template-columns:repeat(${N},minmax(0,1fr))">`+days.map(d=>{const w=new Date(d+'T00:00:00Z').getUTCDay();return `<div class="${(w===0?'we ':'')+(d===t?'td':'')}">${WD[w]}<b>${+d.slice(8)}</b></div>`}).join('')+'</div></div>';
+ let h=`<div class="bkw"><div class="bks"><div class="bkin" style="${N===7?'min-width:0':''}"><div class="bkh"><div></div><div class="bkd" style="grid-template-columns:repeat(${N},minmax(0,1fr))">`+days.map(d=>{const w=new Date(d+'T00:00:00Z').getUTCDay();const lu=lunarOf(d);return `<div class="${(w===0?'we ':'')+(d===t?'td':'')}">${WD[w]}<b>${+d.slice(8)}</b><small class="ll${lu.d===1?' m1':''}" title="Âm lịch ${lu.d}/${lu.m}">${lu.d===1?lu.d+'/'+lu.m:lu.d}</small></div>`}).join('')+'</div></div>';
  staff.forEach(e=>{const a=per[e.id]||[];let bars='';for(let i=0;i<N;){const c=a[i];if(!c){i++;continue}let j=i;while(j+1<N&&a[j+1]===c)j++;bars+=`<div class="bkp tp-${tpc(c)}" data-day="${days[i]}" title="${esc(e.name)} · ${esc(RQT[c]||c)} · ${vd(days[i])}${j>i?' – '+vd(days[j]):''}" style="left:calc(100%/${N}*${i} + 2px);width:calc(100%/${N}*${j-i+1} - 4px)">${j>i?esc(BKS[c]||c):''}</div>`;i=j+1}
   const sh=days.map((d,i)=>new Date(d+'T00:00:00Z').getUTCDay()===0?`<div class="sh" style="left:calc(100%/${N}*${i});width:calc(100%/${N})"></div>`:'').join(''),tdx=days.indexOf(t),nw=tdx>=0?`<div class="nw" style="left:calc(100%/${N}*${tdx});width:calc(100%/${N})"></div>`:'';
   h+=`<div class="bkr"><div class="bkn">${av(e,28)}<span>${esc(e.name)}<small>${esc(e.title||e.dept||'')}</small></span></div><div class="bkl">${sh}${nw}${bars}</div></div>`});
