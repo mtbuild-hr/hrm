@@ -1,8 +1,8 @@
 {
  "name": "HRM Me Ta Ace",
  "short_name": "Me Ta Ace",
- "id": "./",
- "start_url": "./",
+ "id": "/hrm/me-ta-ace",
+ "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
