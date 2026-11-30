@@ -2936,5 +2936,40 @@ document.addEventListener('wheel',e=>{const t=document.activeElement;if(t&&t.typ
  new MutationObserver(()=>{const t=T();if(t&&!t.querySelector('.cwz')){t.dataset.cw='';build()}}).observe(document.body,{childList:true,subtree:true});
  setTimeout(build,800)})();
 </script>
+<style>
+@media(max-width:600px){
+.stack.cards{border-collapse:separate;border-spacing:0}
+.stack.cards tbody tr{display:block;background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;padding:6px 14px 8px;margin:0 0 12px;box-shadow:0 2px 8px rgba(16,40,80,.07)}
+.stack.cards td{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:5px 0;padding-inline-start:0;text-align:end;border-bottom:1px dashed var(--line);font-variant-numeric:tabular-nums}
+.stack.cards td::before{float:none;width:auto;margin:0;flex:0 1 50%;text-align:start;font-size:12.5px;line-height:1.35}
+.scroll:has(>table.cards){max-height:none!important;overflow:visible!important;height:auto!important}
+.stack.cards td.ttl{display:block;text-align:start;font-weight:700;font-size:15px;padding:8px 0;border-bottom:2px solid var(--line);margin-bottom:2px}
+.stack.cards td.ttl::before,.stack.cards td.stt{display:none}
+.stack.cards td.em{display:none}
+.stack.cards tr.tot{background:#0f5fa8!important;color:#fff;border-color:#0f5fa8}
+#pyTbl.cards tr.tot td,#lvTbl.cards tr.tot td,#inTbl.cards tr.tot td,#cdPeople.cards tr.tot td,.stack.cards tr.tot td{position:static!important;border-top:0!important;box-shadow:none!important}
+.stack.cards tr.tot td.ttl{background:transparent!important;display:block}
+.stack.cards tr.tot td{color:#fff!important;background:transparent!important;border-color:rgba(255,255,255,.3)!important}
+.stack.cards tr.tot td::before{color:rgba(255,255,255,.8)!important}
+.stack.cards tfoot,.stack.cards tfoot tr{display:block}
+.stack.cards tfoot tr{background:var(--brand,#0f5fa8);color:#fff;border-radius:14px;padding:6px 14px 8px;margin:0 0 12px}
+.stack.cards tfoot td{display:flex;justify-content:space-between;gap:14px;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.3);color:#fff;text-align:end}
+.stack.cards tfoot td::before{color:rgba(255,255,255,.8)}
+.stack.cards tfoot td:first-child{font-weight:700;font-size:15px;display:block;text-align:start}
+.stack.cards tfoot td:first-child::before{display:none}
+.stack.cards td:last-child{border-bottom:0}
+.stack.cards td.n{text-align:end}
+}
+</style>
+<script>(function(){var T='#pyTbl,#inTbl,#cdPeople,#lvTbl,#lvMon,#lvDetT,#rptBox table';
+function labs(t){var h=t.tHead;if(!h||!h.rows.length)return[];var r0=h.rows[0],r1=h.rows[1],L=[],j=0;
+for(var c of r0.cells){var g=(c.textContent||'').replace(/\s+/g,' ').trim();
+if(c.colSpan>1){for(var k=0;k<c.colSpan;k++){var s=r1&&r1.cells[j+k];L.push(g+(s?' · '+s.textContent.replace(/\s+/g,' ').trim():''))}j+=c.colSpan}else L.push(g)}return L}
+var mq=window.matchMedia('(max-width:600px)');
+function run(){document.querySelectorAll(T).forEach(function(t){if(!mq.matches){if(t.dataset.cd){t.classList.remove('stack','cards');delete t.dataset.cd}return}var b=t.tBodies[0];if(!b||!b.rows.length)return;
+var L=labs(t);if(L.length!==b.rows[0].cells.length){t.classList.remove('stack','cards');return}
+t.classList.add('stack','cards');t.dataset.cd='1';
+t.querySelectorAll('tbody td:not([data-cl]),tfoot td:not([data-cl])').forEach(function(c){var i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=L[i]||'';c.dataset.cl='1';if(/^(Họ và tên|Nhân viên)$/.test(L[i]))c.classList.add('ttl');else if(L[i]==='STT')c.classList.add('stt');if(!c.textContent.trim()&&!c.querySelector('input,select,button,img,svg')&&!c.classList.contains('ttl'))c.classList.add('em')})})}
+new MutationObserver(run).observe(document.body,{childList:true,subtree:true});try{mq.addEventListener('change',run)}catch(e){}setTimeout(run,600)})();</script>
 </body>
 </html>
