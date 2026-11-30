@@ -1,9 +1,9 @@
 {
  "name": "HRM MT Build",
  "short_name": "MT Build",
- "id": "./",
- "start_url": "./",
- "scope": "./",
+ "id": "/hrm/mt-build",
+ "start_url": "./index.html",
+ "scope": "./index.html",
  "display": "standalone",
  "orientation": "portrait",
  "lang": "vi",
