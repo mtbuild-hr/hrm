@@ -1505,7 +1505,7 @@ window.addEventListener('unhandledrejection',function(e){if(window.__foreign(Str
 </section>
 
 <section id="v-don-nghi">
- <div class="row between head"><div><h2>Nghỉ phép &amp; tăng ca</h2><div class="sub" id="rqSub"></div></div><div class="row"><select id="rqF" aria-label="Lọc trạng thái"><option value="">Tất cả trạng thái</option><option>Chờ duyệt</option><option>Đã duyệt</option><option>Từ chối</option><option>Đã hủy</option></select><button id="rqRs">Đơn xin nghỉ việc</button><button class="pri" id="rqAdd">+ Tạo đơn</button></div></div>
+ <div class="row between head"><div><h2>Nghỉ phép &amp; tăng ca</h2><div class="sub" id="rqSub"></div></div><div class="row"><select id="rqF" aria-label="Lọc trạng thái"><option value="">Tất cả trạng thái</option><option>Chờ duyệt</option><option>Đã duyệt</option><option>Từ chối</option><option>Đã hủy</option></select><button class="pri" id="rqAdd">+ Tạo đơn</button></div></div>
  <div class="kpis" id="rqKpi"></div>
  <div class="rqtop"><div class="rqL"><div class="sec"><span class="sn">1</span><h3>Đơn đang chờ duyệt</h3><span class="sub" id="rqPendSub"></span></div>
  <div class="rqg" id="rqPend"></div></div>
@@ -1676,7 +1676,7 @@ let SYNCINFO={t:'',err:''};
 async function refresh(){let d;try{d=await call('bootstrap',{})}catch(e){SYNCINFO.err=e.message||'lỗi';throw e}SYNCINFO={t:new Date().toLocaleTimeString('vi-VN',{hour12:false}),err:''};if(S&&JSON.stringify(d)===LASTBOOT){try{rCkInfo()}catch(e){}return}apply(d)}
 function apply(d){
  SYNCINFO={t:new Date().toLocaleTimeString('vi-VN',{hour12:false}),err:''};LASTBOOT=JSON.stringify(d);sSet('mtbuild-boot',LASTBOOT);
- S=Object.assign(defaults(),d.cfg||{},{execUrl:d.execUrl||'',employees:(d.employees||[]).filter(e=>String(e.sys)!=='1'),sys:(d.employees||[]).filter(e=>String(e.sys)==='1'),marks:d.marks||{},where:d.where||[],team:d.team||[],teamCk:d.teamCk||[],comm:d.comm||{},approvers:d.approvers||[],requests:d.requests||[],resign:d.resign||[],reports:d.reports||[],rptDue:d.rptDue||'16:45',checkins:d.checkins||[],adj:d.adj||{},holidays:d.holidays||[],sites:d.sites||[],insPaid:d.insPaid||[],snaps:d.snaps||{}});
+ S=Object.assign(defaults(),d.cfg||{},{execUrl:d.execUrl||'',employees:(d.employees||[]).filter(e=>String(e.sys)!=='1'),sys:(d.employees||[]).filter(e=>String(e.sys)==='1'),marks:d.marks||{},where:d.where||[],team:d.team||[],teamCk:d.teamCk||[],dir:d.dir||[],comm:d.comm||{},approvers:d.approvers||[],requests:d.requests||[],resign:d.resign||[],reports:d.reports||[],rptDue:d.rptDue||'16:45',checkins:d.checkins||[],adj:d.adj||{},holidays:d.holidays||[],sites:d.sites||[],insPaid:d.insPaid||[],snaps:d.snaps||{}});
  Object.keys(DRAFT).forEach(k=>{if(!DRAFT[k].length)return;const c=S.comm[k]||(S.comm[k]={rows:[],alloc:[],tax:true});c.rows=(c.rows||[]).concat(DRAFT[k])});
  S.pay=Object.assign(defaults().pay,(d.cfg&&d.cfg.pay)||S.pay||{});S.company=Object.assign(defaults().company,S.company||{});rebuildHol();uiApply(uiGet());applyRole();route();if(!AVL){AVL=1;loadAv()}}
 const saveCfg=()=>sync('saveConfig',{leaveDone:S.leaveDone,leaveLimit:S.leaveLimit,approve:S.approve,company:S.company,year:S.year,calcDate:S.calcDate,roundDay:S.roundDay,roundStep:S.roundStep,satMode:S.satMode,blankMode:S.blankMode,pay:S.pay,ckRule:S.ckRule,work:W(),ot:O(),checkinUrl:S.checkinUrl||'',holidays:S.holidays,sites:S.sites}).then(()=>toast('Đã lưu cấu hình')).catch(()=>{});
@@ -1741,6 +1741,7 @@ function wt(d,e){const w=pd(d).getUTCDay();if(w===0)return 0;if(w===6){const m=(
 const employed=(e,d)=>(!e.start||d>=e.start)&&(!e.end||d<=e.end);
 let PEER={ok:false,t:0,co:'',E:[],S:[],W:[],LV:[],raw:''};
 const emp=id=>S.employees.find(e=>e.id===id)||(S.sys||[]).find(e=>e.id===id)||(PEER.E||[]).find(e=>e.id===id);
+const empD=id=>emp(id)||(S.dir||[]).find(e=>e.id===id);/* chỉ dùng cho trường Điểm danh công trình (tab Vị trí, Hôm nay) */
 function leaveDaysList(from,to,e){const r=[];for(let d=from;d<=to;d=addD(d,1)){if(wt(d,e)>0&&!HOL.has(d))r.push(d)}return r}
 function reqDays(r){const e=emp(r.empId),l=leaveDaysList(r.from,r.to,e);if(r.half&&r.from===r.to&&l.length)return wt(l[0],e)/2;return l.reduce((a,d)=>a+wt(d,e),0)}
 
@@ -2074,7 +2075,7 @@ function rReq(){try{rRs()}catch(e){}rqCalR();const f=$('rqF').value;const all=S.
   <div class="rqd"><div class="rdt"><small>${tc?'Ngày':'Thời gian nghỉ'}</small><span>${vd(r.from)}${tc?' · '+esc(r.tFrom)+'–'+esc(r.tTo):(r.to&&r.to!==r.from?' → '+vd(r.to):'')}</span></div><div class="rdn"><b>${dur(r)}</b><small>${tc?'giờ':'ngày'}</small></div>${+r.klDays>0?'<div class="rqs" style="grid-column:1/-1">'+num(r.days-r.klDays)+' ngày phép năm + '+num(r.klDays)+' ngày nghỉ không lương</div>':''}</div>
   ${r.reason?`<div class="rqr">“${esc(r.reason)}”</div>`:''}${apLine(r).replace('class="sub" style="margin-top:3px"','class="rqw"')}<div class="rqa">${rqAct(r).replace(/<\/button>\s*<button/g,'</button><button')}</div></div></div>`}).join('')||`<div class="rqe"><i>✓</i><div><b>Không có đơn nào chờ duyệt</b><div class="sub">Đơn mới gửi lên sẽ hiện ở đây để cấp trên duyệt.</div></div></div>`;
  $('rqTbl').innerHTML=`<thead><tr><th>Nhân viên</th><th>Loại đơn</th><th>Từ ngày</th><th>Đến ngày</th><th class="n">Ngày / giờ</th><th>Lý do</th><th>Trạng thái</th><th></th></tr></thead><tbody>${L.map(r=>{const e=emp(r.empId);return `<tr><td><div class="who2">${e?av(e,30):''}<b>${esc(e?.name)}</b></div></td><td>${rqType(r)}</td><td>${vd(r.from)}${r.type==='TC'?' '+esc(r.tFrom)+'–'+esc(r.tTo):''}</td><td>${r.type==='TC'?'':vd(r.to)}</td><td class="n"><b>${dur(r)}</b>${+r.klDays>0?'<div class="sub">'+num(r.days-r.klDays)+' phép năm + '+num(r.klDays)+' nghỉ không lương</div>':''}</td><td>${esc(r.reason)}</td><td><span class="pill ${stc(r.status)}">${esc(r.status)}</span>${apLine(r)}</td><td style="white-space:nowrap"><button class="sm" data-rv="${esc(r.id)}">Xem đơn</button> ${rqAct(r)}</td></tr>`}).join('')||'<tr><td colspan="8" class="mute">Chưa có đơn.</td></tr>'}</tbody>`}
-$('rqF').onchange=rReq;$('rqAdd').onclick=()=>reqForm();$('rqRs').onclick=()=>{RSF=null;rsForm()};
+$('rqF').onchange=rReq;$('rqAdd').onclick=()=>reqForm();
 $('v-don-nghi').addEventListener('click',e=>{const b=e.target.closest('#rqTbl button,#rqPend button');if(!b)return;if(!b)return;const r=S.requests.find(x=>x.id===(b.dataset.rv||b.dataset.rc||b.dataset.rx||b.dataset.rm));if(!r)return;
  if(b.dataset.rm){b.disabled=true;sync('remindRequest',{id:r.id},true).then(res=>{const nm=emp(r.approver)?.name||(S.approvers||[]).find(x=>x.id===r.approver)?.name||'người duyệt';if(res&&res.mailError)modal(`<h3>Chưa gửi được email nhắc</h3><p>Đơn đã ghi nhận nhưng thư gửi tới <b>${esc(nm)}</b> không đi được.</p><p style="padding:12px;border-radius:12px;background:#fdeaea;color:#b42318;font-weight:700;word-break:break-word">${esc(res.mailError)}</p><p class="sub">Chụp khung này gửi người hỗ trợ.</p><div class="ft"><button class="pri" id="meX">Đóng</button></div>`),setTimeout(()=>{const x=$('meX');if(x)x.onclick=close},50);else toast('Đã gửi email nhắc '+nm)}).catch(err=>toast(String(err&&err.message||err))).finally(()=>{b.disabled=false});return}
  if(b.dataset.rv)viewReq(r);
@@ -2084,7 +2085,7 @@ const apLine=r=>{const n=r.approver?emp(r.approver)?.name||(S.approvers||[]).fin
 function reqForm(){const act=S.employees.filter(e=>(!e.end||e.end>=todayISO())&&(isQL()||e.id===ME.id)).sort((a,b)=>(b.id===ME.id)-(a.id===ME.id));
  modal(`<h3>Tạo đơn</h3><div class="form" style="margin-top:12px">
  <label>Nhân viên *<select id="q_e">${act.map(e=>`<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('')}</select></label>
- <label>Loại đơn<select id="q_t">${Object.entries(RQT).map(([k,v])=>`<option value="${esc(k)}">${v}</option>`+(k==='P'?'<option value="PKL">Nghỉ phép năm + không lương (một đơn)</option>':'')).join('')}</select></label>
+ <label>Loại đơn<select id="q_t">${Object.entries(RQT).map(([k,v])=>`<option value="${esc(k)}">${v}</option>`+(k==='P'?'<option value="PKL">Nghỉ phép năm + không lương (một đơn)</option>':'')).join('')}<option value="RS">Đơn xin nghỉ việc</option></select></label>
  <div class="full" id="q_lv"></div>
  <label><span id="q_fL">Từ ngày *</span><input type="date" id="q_f"></label><label id="q_toL">Đến ngày *<input type="date" id="q_to"></label><label id="q_tfL" hidden>Tăng ca từ<input type="time" id="q_tf" value="17:30"></label><label id="q_ttL" hidden>Đến<input type="time" id="q_tt" value="19:30"></label>
  <label style="grid-template-columns:auto 1fr;align-items:center;color:var(--ink)"><input type="checkbox" id="q_h" style="min-height:20px;width:20px"> Chỉ nghỉ nửa ngày (X-P)</label>
@@ -2135,6 +2136,7 @@ function reqForm(){const act=S.employees.filter(e=>(!e.end||e.end>=todayISO())&&
   const nt=nightOf(a,b)/60,rt=otRate(cat);
   $('q_info').innerHTML=`<p>Tăng ca <b>${num(h,2)} giờ</b> · ${catName(cat)} · hưởng ít nhất <b>${Math.round(rt*100)}%</b> lương giờ${nt?` · trong đó ${num(nt,2)} giờ ban đêm (cộng thêm 30% và 20%)`:''}.</p><p class="sub">Đã đăng ký tháng này: ${num(sum(r.from.slice(0,7)),2)}/${esc(o.maxMonth)} giờ; năm: ${num(sum(r.from.slice(0,4)),2)}/${esc(o.maxYear)} giờ. Đơn tăng ca do Giám đốc duyệt. Nhớ điểm danh khi kết thúc tăng ca.</p>${err?`<div class="warnbox">${esc(err)}</div>`:''}${(()=>{const lv=S.requests.find(q=>q.empId===r.empId&&q.type!=='TC'&&['Chờ duyệt','Đã duyệt'].includes(q.status)&&q.from<=r.from&&q.to>=r.from);return lv&&!err?`<div class="warnbox">Ngày này đang có đơn ${esc(RQT[lv.type].toLowerCase())} (${esc(lv.status.toLowerCase())}). Kiểm tra lại trước khi gửi.</div>`:''})()}`;
   return err?null:r};
+ $('q_t').addEventListener('change',()=>{if($('q_t').value==='RS'){const id=$('q_e').value;setTimeout(()=>{RSF=null;close();rsForm(id)},0)}});
  let autoKl=false;$('q_t').addEventListener('change',()=>{autoKl=$('q_t').value==='PKL'});$('q_kl').addEventListener('input',()=>{autoKl=false});['q_e','q_t','q_f','q_to','q_h','q_tf','q_tt','q_ap','q_kl'].forEach(i=>$(i).addEventListener('change',info));$('q_kl').addEventListener('input',info);$('q_info').addEventListener('click',ev=>{const b=ev.target.closest('[data-autokl]');if(b){$('q_kl').value=b.dataset.autokl;info()}});info();
  $('qC').onclick=close;$('qS').onclick=()=>{const r=info();if(!r)return;if(!$('q_ap').value){toast('Cần chọn người duyệt (cấp trên)');return}if(!$('q_r').value.trim()){toast(r.type==='TC'?'Cần ghi nội dung công việc':'Cần ghi lý do');return}if(!r.days){toast('Không có ngày làm việc để nghỉ');return}
   Object.assign(r,{reason:$('q_r').value.trim(),handover:$('q_ho').value.trim(),approver:$('q_ap').value});close();S.requests.push(Object.assign({},r,{id:'tmp'+uidg(),status:'Chờ duyệt',created:todayISO(),written:[]}));render();toast('Đã gửi đơn, chờ duyệt');sync('createRequest',r,true).then(res=>{if(res&&res.mailError)toast('Đã gửi đơn nhưng chưa gửi được email nhắc: '+res.mailError)}).catch(()=>{})}}
@@ -2193,8 +2195,8 @@ function rsPaper(f){const e=emp(f.empId)||{},c=S.company,d=f.date||todayISO();
  <p class="pi">Rất mong ${esc(f.to||'Ban Giám đốc')} xem xét và chấp thuận cho tôi được phép thôi việc. Tôi xin chân thành cảm ơn.</p>
  <table style="width:100%;margin-top:18pt;border-collapse:collapse"><tr><td class="c" style="width:50%;vertical-align:top"><b>GIÁM ĐỐC</b><br><i>(Ký, ghi rõ họ tên)</i><br><br><br><br><b>${esc(f.gd||'')}</b></td><td class="c" style="vertical-align:top"><b>NGƯỜI LÀM ĐƠN</b><br><i>(Ký, ghi rõ họ tên)</i><br><br><br><br><b>${esc(e.name||'')}</b></td></tr></table></div>`}
 function rsWord(f){const e=emp(f.empId)||{};saveFile('Don_xin_nghi_viec_'+String(e.name||'').split(' ').join('_')+'_'+(f.last||'')+'.doc',`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>@page{size:A4;margin:20mm 20mm 20mm 30mm}body{font-family:'Times New Roman';font-size:14pt;line-height:130%;text-align:justify}p{margin:0 0 6pt}p.pi{text-indent:1cm}td{vertical-align:top;font-size:13pt}.c{text-align:center}.qh{font-weight:bold;font-size:13pt;white-space:nowrap}.cq{font-weight:bold;font-size:13pt;text-transform:uppercase}.tn{font-weight:bold;font-size:14pt}h4{text-align:center;font-size:14pt;margin:20pt 0 6pt}</style></head><body>${rsPaper(f)}</body></html>`,'application/msword')}
-function rsForm(){const act=S.employees.filter(e=>(!e.end||e.end>=todayISO())&&(isQL()||e.id===ME.id)).sort((a,b)=>(b.id===ME.id)-(a.id===ME.id));
- const f=RSF||{empId:act[0]?act[0].id:'',date:todayISO(),so:'……/NV/MT',to:'Ban Giám đốc '+S.company.name,last:'',reason:'',hand:'',handDept:'',work:'',gd:S.company.repName||''};
+function rsForm(pre){const act=S.employees.filter(e=>(!e.end||e.end>=todayISO())&&(isQL()||e.id===ME.id)).sort((a,b)=>(b.id===ME.id)-(a.id===ME.id));
+ const f=RSF||{empId:pre&&act.some(e=>e.id===pre)?pre:(act[0]?act[0].id:''),date:todayISO(),so:'……/NV/MT',to:'Ban Giám đốc '+S.company.name,last:'',reason:'',hand:'',handDept:'',work:'',gd:S.company.repName||''};
  modal(`<h3>Đơn xin nghỉ việc</h3><div class="sub">Điền thông tin, xem trước rồi tải file Word. Điền đơn, xuất Word hoặc bấm Gửi đơn để Giám đốc / Admin HR duyệt trong phần mềm.</div><div class="form" style="margin-top:12px">
  <label>Nhân viên *<select id="rs_e">${act.map(e=>`<option value="${esc(e.id)}" ${e.id===f.empId?'selected':''}>${esc(e.name)}</option>`).join('')}</select></label>
  <label>Ngày làm đơn<input id="rs_d" type="date" value="${esc(f.date)}"></label>
@@ -2725,7 +2727,7 @@ function ckWhereList(){const L=$('whList');if(!L)return;const td=todayISO(),mp=n
  const sn=id=>(S.sites.find(x=>x.id===id)||{}).name||'Ngoài công trình';
  const pt=c=>String(c.t).slice(11,16)+' '+(String(c.note||'').toUpperCase()==='RA'?'ra':sn(c.siteId));
  const mp1=c=>c.lat&&c.lng?`<a class="whm" href="https://www.google.com/maps?q=${encodeURIComponent(c.lat+','+c.lng)}" target="_blank" rel="noopener">Xem vị trí</a>`:'';
- let rows=S.employees.filter(e=>employed(e,td)).map(e=>{const p=by[e.id]||[],c=p[p.length-1],n=c?String(c.note||'').toUpperCase():'';return{e,p,c,st:!c?3:n==='RA'?2:1}});
+ let rows=S.employees.concat((S.dir||[]).filter(x=>!S.employees.some(e=>e.id===x.id))).filter(e=>employed(e,td)).map(e=>{const p=by[e.id]||[],c=p[p.length-1],n=c?String(c.note||'').toUpperCase():'';return{e,p,c,st:!c?3:n==='RA'?2:1}});
  const tot=rows.length,ok=rows.filter(r=>r.st<3).length;$('whCnt').textContent=ok+'/'+tot+' người đã chấm công';
  if(WHF==='in')rows=rows.filter(r=>r.st===1);else if(WHF==='none')rows=rows.filter(r=>r.st===3);
  const q=WHQ.trim().toLowerCase();if(q)rows=rows.filter(r=>(r.e.name+' '+(r.e.code||'')).toLowerCase().includes(q));
@@ -2762,7 +2764,7 @@ function leavesAll(){const mp=new Map();[...(S.team||[]),...PEER.LV,...(S.reques
 function vtData(day){const td=day||todayISO(),mp=new Map(),isT=td===todayISO();
  [...(isT?(S.where||[]):[]),...(isT?PEER.W:[]),...(S.teamCk||[]).filter(c=>String(c.t).slice(0,10)===td),...(S.checkins||[]).filter(c=>String(c.t).slice(0,10)===td)].forEach(c=>mp.set(c.empId+'|'+c.t,c));
  const by={};[...mp.values()].sort((a,b)=>String(a.t).localeCompare(String(b.t))).forEach(c=>(by[c.empId]=by[c.empId]||[]).push(c));
- const rows=S.employees.filter(e=>employed(e,td)).concat(isT?PEER.E:[]).map(e=>{const p=by[e.id]||[],c=p[p.length-1],n=c?String(c.note||'').toUpperCase():'';
+ const rows=S.employees.concat((S.dir||[]).filter(x=>!S.employees.some(e=>e.id===x.id))).filter(e=>employed(e,td)).concat(isT?PEER.E:[]).map(e=>{const p=by[e.id]||[],c=p[p.length-1],n=c?String(c.note||'').toUpperCase():'';
   const st=!c?3:n==='RA'?2:1,site=c?allSites().find(x=>x.id===c.siteId):null,loc=c?llOf(c):null;
   let out=st===1&&!site;if(site&&loc&&llOf(site)&&site.r)out=hav(loc[0],loc[1],+site.lat,+site.lng)>+site.r;
   return{e,p,c,st,site,loc,out,k:st===1?(out?'out':'in'):st===2?'back':'none'}});
@@ -2834,14 +2836,14 @@ const PQC={P:'#6FA3D4',R:'#6DB9C9',KL:'#8A96A5',Ô:'#E0B05B',TS:'#D98AA8',TC:'#9
 const hnWk=d=>{const w=pd(d).getUTCDay(),m=addD(d,-((w+6)%7));return Array.from({length:7},(_,i)=>addD(m,i))};
 const hnOn=(r,d)=>r.from<=d&&(r.to||r.from)>=d;
 function hnBack(r){const e=emp(r.empId);let d=addD(r.to||r.from,1);for(let i=0;i<14;i++){if(wt(d,e)>0&&!HOL.has(d))return d;d=addD(d,1)}return d}
-function hnRender(){const box=$('ckHN');if(!box)return;const td=todayISO();if(!HND)HND=td;const d=HND,LV=leavesAll().filter(r=>S.employees.some(e=>e.id===r.empId)||PEER.E.some(e=>e.id===r.empId));
+function hnRender(){const box=$('ckHN');if(!box)return;const td=todayISO();if(!HND)HND=td;const d=HND,LV=leavesAll().filter(r=>S.employees.some(e=>e.id===r.empId)||(S.dir||[]).some(e=>e.id===r.empId)||PEER.E.some(e=>e.id===r.empId));
  const off=LV.filter(r=>r.type!=='TC'&&hnOn(r,d)),ot=LV.filter(r=>r.type==='TC'&&r.from===d),hol=HOL.get(d),dow=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'][pd(d).getUTCDay()];
- const card=(r,c,tag,main)=>{const e=emp(r.empId);return `<div class="hnc" style="--c:${c}">${av(e,42)}<div class="hm"><b>${esc(e.name)}${e.peer?`<span class="pco">${esc(e.peer)}</span>`:''}</b><span class="sub">${main}</span>${r.reason?`<div class="rs">Lý do: ${esc(r.reason)}</div>`:''}</div><span class="tg">${tag}</span></div>`};
+ const card=(r,c,tag,main)=>{const e=empD(r.empId);return `<div class="hnc" style="--c:${c}">${av(e,42)}<div class="hm"><b>${esc(e.name)}${e.peer?`<span class="pco">${esc(e.peer)}</span>`:''}</b><span class="sub">${main}</span>${r.reason?`<div class="rs">Lý do: ${esc(r.reason)}</div>`:''}</div><span class="tg">${tag}</span></div>`};
  let K='';if(d===td){const rows=vtData().rows,offIds=new Set(off.map(r=>r.empId)),here=rows.filter(r=>r.st<3).length,none=rows.filter(r=>r.st===3&&!offIds.has(r.e.id));
   K=`<div class="hnk"><div style="--c:#5FAE8E"><b>${here}</b><span>Đã điểm danh</span></div><div style="--c:#D98A8A"><b>${off.length}</b><span>Đang nghỉ</span></div><div style="--c:#9A8FD6"><b>${ot.length}</b><span>Tăng ca</span></div><div style="--c:#8A96A5"><b>${none.length}</b><span>Chưa bấm</span></div></div>`;
   box.dataset.none=JSON.stringify(none.map(r=>r.e.id))}
  const wk=hnWk(d).map(x=>{const n=LV.filter(r=>r.type!=='TC'&&hnOn(r,x)).length;return `<button type="button" data-hnd="${x}" class="${x===d?'on':''}">${['CN','T2','T3','T4','T5','T6','T7'][pd(x).getUTCDay()]}<b>${x.slice(8)}</b><i>${n||''}</i></button>`}).join('');
- const none=d===td?JSON.parse(box.dataset.none||'[]').map(id=>emp(id)).filter(Boolean):[];
+ const none=d===td?JSON.parse(box.dataset.none||'[]').map(id=>empD(id)).filter(Boolean):[];
  box.innerHTML=`<div class="hnh"><button type="button" data-hnn="-1" aria-label="Ngày trước">‹</button><h3>${dow}, ${vd(d).slice(0,5)}/${d.slice(0,4)}</h3><button type="button" data-hnn="1" aria-label="Ngày sau">›</button>${d!==td?'<button type="button" class="t" data-hnd="'+td+'">Hôm nay</button>':''}</div>
  <div class="hnw">${wk}</div>${hol?`<div class="hnc" style="--c:#E0B05B"><div class="hm"><b>Ngày lễ: ${esc(hol)}</b></div></div>`:''}${K}
  <div class="hns">ĐANG NGHỈ · ${off.length}</div>${off.map(r=>card(r,PQC[r.type]||'#D98A8A',r.half?'Nửa ngày':'Cả ngày',`${esc(RQT[r.type]||r.type)} · ${vd(r.from).slice(0,5)}${(r.to||r.from)!==r.from?' – '+vd(r.to).slice(0,5):''} · đi làm lại ${vd(hnBack(r)).slice(0,5)}`)).join('')||'<div class="sub" style="padding:4px 6px">Không có ai nghỉ</div>'}
@@ -2878,7 +2880,11 @@ let LLP=null;
 function leaflet(){if(window.L&&window.L.map)return Promise.resolve();if(LLP)return LLP;
  LLP=new Promise((ok,no)=>{const c=document.createElement('link');c.rel='stylesheet';c.href=U+'unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(c);
   const sc=document.createElement('script');sc.src=U+'unpkg.com/leaflet@1.9.4/dist/leaflet.js';sc.onload=()=>ok();sc.onerror=()=>{LLP=null;no(new Error('Không tải được bản đồ, kiểm tra mạng'))};document.head.appendChild(sc)});return LLP}
-function baseMap(el,lat,lng,z){const m=L.map(el).setView([lat,lng],z);L.tileLayer(U+'tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m);setTimeout(()=>m.invalidateSize(),200);return m}
+function baseMap(el,lat,lng,z){const m=L.map(el).setView([lat,lng],z);let alt=false;
+ const mk=(u,o)=>L.tileLayer(u,Object.assign({maxZoom:19,referrerPolicy:'origin',attribution:'© OpenStreetMap'},o||{}));
+ let tl=mk(U+'{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png',{subdomains:'abcd',attribution:'© OpenStreetMap © CARTO'}).addTo(m);
+ tl.on('tileerror',()=>{if(alt)return;alt=true;m.removeLayer(tl);tl=mk(U+'tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(m)});
+ [200,700,1800].forEach(t=>setTimeout(()=>{try{m.invalidateSize()}catch(e){}},t));return m}
 const parseLL=t=>{const m=String(t).match(/(-?\d{1,2}\.\d{3,})\s*[, ]\s*(-?\d{1,3}\.\d{3,})/);return m?[+m[1],+m[2]]:null};
 /* Tìm địa chỉ: thử nhiều cách viết (địa chỉ VN có số nhà, tên quận cũ thường không khớp), rồi dùng nguồn dự phòng */
 async function geocode(q){
