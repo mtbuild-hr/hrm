@@ -2880,10 +2880,11 @@ let LLP=null;
 function leaflet(){if(window.L&&window.L.map)return Promise.resolve();if(LLP)return LLP;
  LLP=new Promise((ok,no)=>{const c=document.createElement('link');c.rel='stylesheet';c.href=U+'unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(c);
   const sc=document.createElement('script');sc.src=U+'unpkg.com/leaflet@1.9.4/dist/leaflet.js';sc.onload=()=>ok();sc.onerror=()=>{LLP=null;no(new Error('Không tải được bản đồ, kiểm tra mạng'))};document.head.appendChild(sc)});return LLP}
-function baseMap(el,lat,lng,z){const m=L.map(el).setView([lat,lng],z);let alt=false;
+function baseMap(el,lat,lng,z){const m=L.map(el).setView([lat,lng],z);let alt=false,got=0,bad=0;
  const mk=(u,o)=>L.tileLayer(u,Object.assign({maxZoom:19,referrerPolicy:'origin',attribution:'© OpenStreetMap'},o||{}));
- let tl=mk(U+'{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png',{subdomains:'abcd',attribution:'© OpenStreetMap © CARTO'}).addTo(m);
- tl.on('tileerror',()=>{if(alt)return;alt=true;m.removeLayer(tl);tl=mk(U+'tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(m)});
+ let tl=mk(U+'tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(m);
+ tl.on('tileload',()=>{got++});
+ tl.on('tileerror',()=>{bad++;if(alt||got||bad<2)return;alt=true;m.removeLayer(tl);tl=mk(U+'server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri'}).addTo(m)});
  [200,700,1800].forEach(t=>setTimeout(()=>{try{m.invalidateSize()}catch(e){}},t));return m}
 const parseLL=t=>{const m=String(t).match(/(-?\d{1,2}\.\d{3,})\s*[, ]\s*(-?\d{1,3}\.\d{3,})/);return m?[+m[1],+m[2]]:null};
 /* Tìm địa chỉ: thử nhiều cách viết (địa chỉ VN có số nhà, tên quận cũ thường không khớp), rồi dùng nguồn dự phòng */
@@ -3512,6 +3513,7 @@ td.c.auto{background-image:linear-gradient(135deg,var(--brand) 0,var(--brand) 7p
 .wx{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--mute);padding-bottom:4px}
 .whm{margin-left:4px;color:var(--brand);font-weight:600;text-decoration:none;white-space:nowrap}.whm:hover{text-decoration:underline}
 @media(max-width:700px){.wr{grid-template-columns:10px 1fr auto;row-gap:2px}.wr .wnow{grid-column:3;text-align:right}.wr .wj{grid-column:2/-1;white-space:normal}.wr .wmp{display:none}.wx{grid-column:1/-1}}
+@media print{html body>header,html body>nav,html body>main,html body>#login,html body .toast,html .ov .ft,html .ov:not(.on){display:none!important}html .ov .md>*:not(.paper){display:none!important}html body{background:#fff!important}}
 </style>
 </body>
 </html>
