@@ -2,7 +2,8 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<style id="fg">html{visibility:hidden!important}</style>
+<style id="fg">html{visibility:hidden!important}
+</style>
 <script>
 /* Chống clickjacking: chỉ hiển thị khi mở trực tiếp hoặc nằm trong khung của chính Google Apps Script; trang lạ nhúng vào thì ẩn toàn bộ */
 (function(){
@@ -1340,6 +1341,14 @@ tr.off>td:not(.tk){opacity:.42;text-decoration:line-through;text-decoration-colo
 .vp .vav.vn{display:grid;place-items:center;width:32px;height:32px;margin:6px 6px 0;background:var(--brand,#3F7CB8);color:#fff;font:800 14px system-ui;box-shadow:0 5px 10px -3px rgba(10,37,64,.5),0 0 0 3px #fff}.vp .vav.vn.ra{background:#D98A8A}
 .vtd{display:flex;align-items:center;gap:8px;margin:0 0 10px}.vtd b{flex:1;font-size:15px}.vtd button{border:1px solid var(--line);background:var(--bg);border-radius:12px;width:38px;height:38px;font-size:18px;cursor:pointer}.vtd button.t{width:auto;padding:0 12px;font-size:12.5px;font-weight:700;color:var(--brand)}.vtd button:disabled{opacity:.35}
 .gmp{border:0;background:var(--brand-s,#E4EEF8);border-radius:9px;padding:2px 7px;margin-left:6px;cursor:pointer;font-size:12px}.gxy{margin-top:6px;max-width:340px}.gxy[hidden]{display:none}.gmore{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.gmore button{border:1px solid var(--line);background:var(--bg);border-radius:11px;padding:7px 12px;font-weight:700;color:var(--brand);cursor:pointer;font-size:12.5px}
+
+.ntc{margin:0 0 16px}.ntc .nh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.ntc .nh h3{margin:0}
+.nti{background:var(--panel2);border:1px solid var(--line);border-inline-start:4px solid var(--brand);padding:14px 16px;margin-bottom:10px;border-radius:var(--rad,10px)}
+.nti h4{margin:0 0 2px;font-size:16px;line-height:1.3}.nti .nm{color:var(--mute);font-size:12.5px;margin-bottom:8px}
+.nti ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}.nti li{line-height:1.5;font-size:14px}.nti li b{color:var(--brand)}
+.nti .nw{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}.nti.old{opacity:.65}
+.ntl{display:grid;gap:8px;margin:10px 0}.ntl .r{display:flex;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line);padding:8px 10px;border-radius:8px}
+@media(max-width:700px){.nti{padding:12px 13px}.nti li{font-size:14px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>
@@ -1425,12 +1434,13 @@ window.addEventListener('unhandledrejection',function(e){if(String(e.reason&&e.r
   <div class="ng">Hệ thống</div>
   <a href="#quy-tac" data-v="quy-tac"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M3.5 6h17M3.5 12h17M3.5 18h17'/><circle class='s' cx='9' cy='6' r='2.6'/><circle class='d' cx='15.5' cy='12' r='2.6'/><circle class='s' cx='8' cy='18' r='2.6'/></svg></span><span>Quy tắc &amp; dữ liệu</span></a>
  </nav>
- <div class="me"><div class="who"><button class="avbtn" id="meAv" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện"></button><div><b id="who"></b><div class="sub" id="store"></div></div></div><button class="sm" id="moreBtn" aria-label="Menu tài khoản" aria-haspopup="true">⋯</button><div class="row"><button class="sm" id="uiBtn">Giao diện</button><button class="sm" id="pinBtn">Đổi PIN</button><button class="sm" id="coBtn" hidden>Chuyển công ty</button><button class="sm" id="outBtn">Đăng xuất</button></div><div class="ver">Phiên bản 28/12/2026 · v160</div></div>
+ <div class="me"><div class="who"><button class="avbtn" id="meAv" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện"></button><div><b id="who"></b><div class="sub" id="store"></div></div></div><button class="sm" id="moreBtn" aria-label="Menu tài khoản" aria-haspopup="true">⋯</button><div class="row"><button class="sm" id="uiBtn">Giao diện</button><button class="sm" id="pinBtn">Đổi PIN</button><button class="sm" id="coBtn" hidden>Chuyển công ty</button><button class="sm" id="outBtn">Đăng xuất</button></div><div class="ver">Phiên bản 28/12/2026 · v161</div></div>
 </header>
 <main>
 <section id="v-tong-quan">
  <div class="coban" id="coBan2" hidden></div>
  <div class="hero" id="hero"></div>
+ <div id="noticeBox"></div>
  <div id="ctAlert"></div>
  <div class="kpis" id="kpis"></div>
  <div class="calwrap"><div class="panel calbox"><div class="calhd"><div><div class="calm" id="calTitle">Lịch</div><div class="calsub" id="calSub"></div></div><div class="row"><button class="cbtn" id="calBk" hidden>Ai nghỉ khi nào</button><button class="cbtn" id="calPrev" aria-label="Tháng trước">‹</button><button class="cbtn" id="calToday">Hôm nay</button><button class="cbtn" id="calNext" aria-label="Tháng sau">›</button></div></div><div class="calbody" id="calGrid"></div><div class="callg"><span class="lg2"><i style="background:linear-gradient(150deg,#d9420b,#ff7a1a,#ffb070)"></i>Ngày lễ</span><span class="lg2"><i style="background:linear-gradient(150deg,#0d5a93,#58b3e3)"></i>Phép năm</span><span class="lg2"><i style="background:linear-gradient(150deg,#0b7a86,#7fdbe5)"></i>Việc riêng, không lương</span><span class="lg2"><i style="background:linear-gradient(150deg,#b3265f,#ff9fc0)"></i>Ốm</span><span class="lg2"><i style="background:linear-gradient(150deg,#7a2a99,#e0a6f2)"></i>Thai sản</span><span class="lg2"><i style="background:linear-gradient(150deg,#2b3a9c,#a68ff5)"></i>Sinh nhật</span><span class="lg2"><i style="background:#dbeafe;box-shadow:0 0 0 2px #1070BA;border-radius:50%;width:12px;height:12px"></i>Hôm nay</span><span class="mute">Số nhỏ: ngày âm lịch · cam “1/M”: mùng 1 · tím: ngày rằm</span></div></div>
@@ -1484,7 +1494,7 @@ window.addEventListener('unhandledrejection',function(e){if(String(e.reason&&e.r
 <section id="v-diem-danh">
  <div class="row between head"><div><h2>Điểm danh công trình</h2><div class="sub" id="ckSub"></div></div>
   <div class="row"><button id="ckPrev" aria-label="Ngày trước">‹</button><input type="date" id="ckDay" aria-label="Ngày"><button id="ckNext" aria-label="Ngày sau">›</button><button id="ckMap">Bản đồ trong ngày</button></div></div>
- <div id="ckRm"></div><div id="ck3" class="ck3" role="tablist" aria-label="Điểm danh"></div><div id="ckVT" hidden></div><div id="ckHN" hidden></div>
+ <div id="noticeBox2"></div><div id="ckRm"></div><div id="ck3" class="ck3" role="tablist" aria-label="Điểm danh"></div><div id="ckVT" hidden></div><div id="ckHN" hidden></div>
 <div class="seg" id="ckTabs" role="group" aria-label="Chế độ xem" style="margin:2px 0 12px"><button type="button" data-ct="day" aria-pressed="true">Theo ngày</button><button type="button" data-ct="hist" aria-pressed="false">Lịch sử điểm danh</button></div>
  <div id="ckHist" hidden>
   <div class="panel" style="margin-bottom:12px"><div class="form" id="ckHF"></div></div>
@@ -1708,7 +1718,7 @@ function apply(d){
  S=Object.assign(defaults(),d.cfg||{},{execUrl:d.execUrl||'',employees:(d.employees||[]).filter(e=>String(e.sys)!=='1'),sys:(d.employees||[]).filter(e=>String(e.sys)==='1'),marks:d.marks||{},where:d.where||[],team:d.team||[],teamCk:d.teamCk||[],dir:d.dir||[],comm:d.comm||{},approvers:d.approvers||[],requests:(d.requests||[]).filter(r=>r.type!=='BS'),bs:(d.requests||[]).filter(r=>r.type==='BS'),vb:d.docs||[],vt:d.vt||{},resign:d.resign||[],reports:d.reports||[],rptDue:d.rptDue||'16:45',checkins:d.checkins||[],adj:d.adj||{},holidays:d.holidays||[],sites:d.sites||[],insPaid:d.insPaid||[],snaps:d.snaps||{}});
  Object.keys(DRAFT).forEach(k=>{if(!DRAFT[k].length)return;const c=S.comm[k]||(S.comm[k]={rows:[],alloc:[],tax:true});c.rows=(c.rows||[]).concat(DRAFT[k])});
  S.pay=Object.assign(defaults().pay,(d.cfg&&d.cfg.pay)||S.pay||{});S.company=Object.assign(defaults().company,S.company||{});rebuildHol();uiApply(uiGet());applyRole();route();if(!AVL){AVL=1;loadAv()}}
-const saveCfg=()=>sync('saveConfig',{perm:S.perm||{},leaveDone:S.leaveDone,leaveLimit:S.leaveLimit,gpsHide:S.gpsHide||[],approve:S.approve,company:S.company,year:S.year,calcDate:S.calcDate,roundDay:S.roundDay,roundStep:S.roundStep,satMode:S.satMode,blankMode:S.blankMode,pay:S.pay,ckRule:S.ckRule,work:W(),ot:O(),checkinUrl:S.checkinUrl||'',holidays:S.holidays,sites:S.sites}).then(()=>toast('Đã lưu cấu hình')).catch(()=>{});
+const saveCfg=()=>sync('saveConfig',{perm:S.perm||{},leaveDone:S.leaveDone,leaveLimit:S.leaveLimit,gpsHide:S.gpsHide||[],approve:S.approve,company:S.company,year:S.year,calcDate:S.calcDate,roundDay:S.roundDay,roundStep:S.roundStep,satMode:S.satMode,blankMode:S.blankMode,pay:S.pay,ckRule:S.ckRule,work:W(),ot:O(),checkinUrl:S.checkinUrl||'',holidays:S.holidays,sites:S.sites,notices:S.notices}).then(()=>toast('Đã lưu cấu hình')).catch(()=>{});
 const isHR=()=>ME&&(ME.role==='HR'||ME.role==='GD'||ME.role==='XEM'),canEdit=()=>!!ME&&ME.role==='HR',isQL=()=>ME&&ME.role!=='NV';
 const ROLEN={QL:'Quản lý',GD:'Giám đốc',HR:'Admin HR',XEM:'Chỉ xem'};
 const apCfg=t=>{const a=(S.approve||{})[t]||defaults().approve[t]||{};return {roles:a.roles||[],users:a.users||[]}};
@@ -1923,7 +1933,7 @@ function asMe(f){if(!ME||ME.role!=='QL')return f();const r=ME.role,E=S.employees
 function render(v){if(!ME)return;v=v||document.querySelector('section.on')?.id.slice(2)||'tong-quan';
  document.documentElement.toggleAttribute('data-nv',ME.role==='NV'||(ME.role==='QL'&&PERS.has(v)));
  $('coName').textContent=S.company.name;try{rptBadge()}catch(e){}const n=S.requests.filter(r=>r.status==='Chờ duyệt'&&!gdHide(r)).length;{const cn=isHR()?S.employees.filter(e=>{const i=ctInfo(e);return i&&(i.st==='soon'||i.st==='over')}).length:0;$('ctN').hidden=!cn;$('ctN').textContent=cn}bsBadge();$('pendN').hidden=!n;$('pendN').textContent=n;
- {const fn=({'tong-quan':rDash,'nhan-vien':rEmp,'hop-dong':rCtPage,'cham-cong':rTS,'diem-danh':rCk,'don-nghi':rReq,'bo-sung':rBS,'van-thu':rVS,'phep-nam':rLeave,'bang-luong':rPay,'bao-hiem':rIns,'cong-doan':rCdPage,'quy-tac':rSet}[v]||rDash);PERS.has(v)?asMe(fn):fn()}
+ {const fn=({'tong-quan':rDash,'nhan-vien':rEmp,'hop-dong':rCtPage,'cham-cong':rTS,'diem-danh':rCk,'don-nghi':rReq,'bo-sung':rBS,'van-thu':rVS,'phep-nam':rLeave,'bang-luong':rPay,'bao-hiem':rIns,'cong-doan':rCdPage,'quy-tac':rSet}[v]||rDash);PERS.has(v)?asMe(fn):fn();try{rNotice()}catch(er){}}
  if(!canEdit()){const ro={'quy-tac':'#v-quy-tac input,#v-quy-tac select,#v-quy-tac textarea,#v-quy-tac button','bang-luong':'#pyTbl input','bao-hiem':'#inPaid,#inNote,#v-bao-hiem [data-inedit]'}[v];if(ro)document.querySelectorAll(ro).forEach(x=>{x.disabled=true})}}
 
 /* ---------- modal ---------- */
@@ -1939,7 +1949,35 @@ function ask(msg,ok,label){modal(`<h3>Xác nhận</h3><p>${esc(msg)}</p><div cla
 
 /* ---------- tổng quan ---------- */
 const curMonth=()=>{const t=todayISO();return t.slice(0,4)==String(S.year)?+t.slice(5,7):12};
-function rDash(){try{if($('tmCo'))$('tmCo').textContent=CO_LIST.length>1?' · '+coCur().n:'';coBanner();if(ME&&(ME.role==='GD'||ME.role==='HR')&&coOther())loadPeer().catch(()=>{})}catch(er){}
+/*NTC*/
+/* ---------- Thông báo trên Tổng quan ---------- */
+const noticeSeed=()=>{const m=CO_CUR==='metaace';return [{id:'tb-tet-dl-2027',no:m?'31/TB-MTA':'76/TB-MTB',date:'2026-12-05',from:'2026-12-05',to:'2027-01-04',title:'Thông báo lịch nghỉ Tết Dương lịch năm 2027',
+ body:'Công ty '+(m?'TNHH Me Ta ACE':'TNHH MT Build')+' thông báo đến toàn thể nhân viên lịch nghỉ Tết Dương lịch năm 2027 như sau:\nThời gian nghỉ: từ Thứ Sáu, ngày 01/01/2027 đến hết Chủ nhật, ngày 03/01/2027 (ngày 01/01/2027 nghỉ lễ, hưởng nguyên lương).\nThời gian làm bù: nửa buổi làm việc của Thứ Bảy, ngày 02/01/2027 được làm bù vào Thứ Bảy, ngày 09/01/2027 (ngày 09/01/2027 làm việc nguyên ngày).\nThời gian làm việc trở lại: Thứ Hai, ngày 04/01/2027.\nĐề nghị các Phòng ban chủ động sắp xếp công việc, bàn giao đầy đủ để đảm bảo tiến độ công việc chung của Công ty được ổn định trước và sau kỳ nghỉ.'}]};
+const ntcList=()=>Array.isArray(S.notices)?S.notices:noticeSeed();
+const ntcOn=n=>{const t=todayISO();return (!n.from||n.from<=t)&&(!n.to||t<=n.to)};
+function ntcBody(b){return '<ul>'+String(b||'').split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^([^:]{3,42}):\s+(.+)$/);return '<li>'+(m?'<b>'+esc(m[1])+':</b> '+esc(m[2]):esc(x))+'</li>'}).join('')+'</ul>'}
+function rNotice(){const hr=!!ME&&ME.role==='HR',all=ntcList(),act=all.filter(ntcOn);
+ const html=(!act.length&&!hr)?'':`<div class="ntc"><div class="nh"><h3>Thông báo của công ty</h3>${hr?'<button class="sm ntcMg">Quản lý thông báo</button>':''}</div>${act.length?act.map(n=>`<div class="nti"><h4>${esc(n.title)}</h4><div class="nm">${n.no?'Số '+esc(n.no)+' · ':''}${n.date?'ngày '+esc(vd(n.date))+' · ':''}${n.to?'hiển thị đến '+esc(vd(n.to)):''}</div>${ntcBody(n.body)}</div>`).join(''):'<div class="sub">Chưa có thông báo nào đang hiển thị.</div>'}</div>`;
+ ['noticeBox','noticeBox2'].forEach(i=>{const b=$(i);if(b){b.innerHTML=html;b.querySelectorAll('.ntcMg').forEach(x=>x.onclick=ntcManage)}})}
+function ntcSave(list){S.notices=list;saveCfg();rNotice()}
+function ntcManage(){const all=ntcList();
+ modal(`<h3>Quản lý thông báo</h3><div class="sub">Thông báo hiện ở đầu Tổng quan cho tất cả mọi người trong khoảng ngày đã đặt. Chỉ Admin HR thêm, sửa, xóa được.</div><div class="ntl">${all.length?all.map(n=>`<div class="r"><div><b>${esc(n.title)}</b><div class="sub">${ntcOn(n)?'Đang hiển thị':'Không hiển thị'} · ${n.from?esc(vd(n.from)):'…'} đến ${n.to?esc(vd(n.to)):'…'}</div></div><button class="sm" data-ne="${esc(n.id)}">Sửa</button></div>`).join(''):'<div class="sub">Chưa có thông báo nào.</div>'}</div><div class="ft"><button id="ntC">Đóng</button><button class="pri" id="ntN">+ Thêm thông báo</button></div>`);
+ $('ntC').onclick=close;$('ntN').onclick=()=>ntcForm('');document.querySelectorAll('[data-ne]').forEach(b=>b.onclick=()=>ntcForm(b.dataset.ne))}
+function ntcForm(id){const all=ntcList(),n=all.find(x=>x.id===id)||{id:'',no:'',title:'',body:'',from:todayISO(),to:'',date:todayISO()};
+ modal(`<h3>${id?'Sửa thông báo':'Thêm thông báo'}</h3><div class="form" style="margin-top:12px">
+ <label>Tiêu đề *<input id="nt_t" maxlength="200" value="${esc(n.title)}"></label>
+ <label>Số hiệu văn bản (nếu có)<input id="nt_no" maxlength="60" value="${esc(n.no||'')}" placeholder="Ví dụ: 76/TB-MTB"></label>
+ <label>Nội dung *<textarea id="nt_b" rows="8" maxlength="4000" placeholder="Mỗi ý một dòng. Dòng có dạng “Thời gian nghỉ: …” sẽ in đậm phần đầu.">${esc(n.body)}</textarea></label>
+ <label>Hiển thị từ ngày<input id="nt_f" type="date" value="${esc(n.from||'')}"></label>
+ <label>Hiển thị đến hết ngày<input id="nt_e" type="date" value="${esc(n.to||'')}"></label></div>
+ <div class="ft">${id?'<button class="red" id="nt_x">Xóa</button>':''}<button id="nt_c">Hủy</button><button class="pri" id="nt_s">Lưu</button></div>`);
+ $('nt_c').onclick=ntcManage;
+ if($('nt_x'))$('nt_x').onclick=()=>{ntcSave(all.filter(x=>x.id!==id));toast('Đã xóa thông báo');ntcManage()};
+ $('nt_s').onclick=()=>{const t=$('nt_t').value.trim(),b=$('nt_b').value.trim(),f=$('nt_f').value,e=$('nt_e').value;
+  if(!t||!b)return toast('Nhập tiêu đề và nội dung');if(f&&e&&e<f)return toast('Ngày kết thúc phải sau ngày bắt đầu');
+  const it={id:id||('n'+Date.now().toString(36)),no:$('nt_no').value.trim(),title:t,body:b,from:f,to:e,date:n.date||todayISO()};
+  ntcSave(id?all.map(x=>x.id===id?it:x):all.concat([it]));toast('Đã lưu thông báo');ntcManage()}}
+function rDash(){try{rNotice()}catch(er){}try{if($('tmCo'))$('tmCo').textContent=CO_LIST.length>1?' · '+coCur().n:'';coBanner();if(ME&&(ME.role==='GD'||ME.role==='HR')&&coOther())loadPeer().catch(()=>{})}catch(er){}
  rCal();rCtAlert();
  const t=todayISO(),y=S.year,m=curMonth(),act=S.employees.filter(e=>employed(e,t<y+'-12-31'?t:y+'-12-31'));
  const off=S.employees.filter(e=>{const k=(S.marks[e.id]||{})[t];return k&&k!=='L'});
@@ -2322,7 +2360,7 @@ function reqForm(){const act=S.employees.filter(e=>(!e.end||e.end>=todayISO())&&
  const t=todayISO();$('q_f').value=t;$('q_to').value=t;
  const info=()=>{const pk=$('q_t').value==='PKL';const r={empId:$('q_e').value,type:pk?'P':$('q_t').value,from:$('q_f').value,to:$('q_to').value||$('q_f').value,half:$('q_h').checked};
   const lvPanel=(r,paid)=>{const e0=emp(r.empId),w=$('q_lv');if(e0&&w){const dt=/^\d{4}-\d{2}-\d{2}$/.test(r.to)?r.to:todayISO(),y0=+dt.slice(0,4),m0=+dt.slice(5,7),l=leaveCalc(e0,new Date(Date.UTC(y0,m0,0)).toISOString().slice(0,10)),left=Math.max(0,l.left-l.pend),chip=(k,v,c)=>`<div style="flex:1;min-width:110px;padding:8px 12px;border-radius:12px;background:var(--bg2,#f1f5fa);border:1px solid var(--line)"><div class="sub" style="font-size:12px">${k}</div><b style="font-size:20px;color:${c||'inherit'}">${v}</b></div>`;
-   w.innerHTML=`<div class="sub" style="margin-bottom:4px">Phép năm ${y0} của <b>${esc(e0.name)}</b> (tích lũy đến hết tháng ${m0}, không ứng trước)${carryNote(l,y0)} · <b>v160</b></div><div style="display:flex;gap:8px;flex-wrap:wrap">${chip('Được nghỉ (tích lũy)',num(l.total+l.carry))}${chip('Đã nghỉ (thực tế)',num(l.usedReal))}${l.pend?chip('Chờ duyệt',num(l.pend)):''}${paid!=null&&paid>0?(paid>left?chip('Đơn này xin phép năm',num(paid),'#b42318')+chip('Vượt phép (không được ứng)',num(paid-left),'#b42318'):chip('Đơn này dùng phép',num(paid),'#1070BA')+chip('Còn sau đơn này',num(left-paid),'#0a8f4e')):chip('Còn được nghỉ',num(left),left>0?'#0a8f4e':'#b42318')}</div>${l.doneAll?`<div class="warnbox" style="margin-top:8px">Năm ${y0} đang được <b>chốt phép</b> (Tổng hợp phép → ô “Đã chốt phép năm ${y0}”): phần phép còn lại coi như đã hủy nên còn được nghỉ = 0. Nếu năm ${y0} chưa kết thúc, bỏ tích ô này.</div>`:''}`}};lvPanel(r,null);
+   w.innerHTML=`<div class="sub" style="margin-bottom:4px">Phép năm ${y0} của <b>${esc(e0.name)}</b> (tích lũy đến hết tháng ${m0}, không ứng trước)${carryNote(l,y0)} · <b>v161</b></div><div style="display:flex;gap:8px;flex-wrap:wrap">${chip('Được nghỉ (tích lũy)',num(l.total+l.carry))}${chip('Đã nghỉ (thực tế)',num(l.usedReal))}${l.pend?chip('Chờ duyệt',num(l.pend)):''}${paid!=null&&paid>0?(paid>left?chip('Đơn này xin phép năm',num(paid),'#b42318')+chip('Vượt phép (không được ứng)',num(paid-left),'#b42318'):chip('Đơn này dùng phép',num(paid),'#1070BA')+chip('Còn sau đơn này',num(left-paid),'#0a8f4e')):chip('Còn được nghỉ',num(left),left>0?'#0a8f4e':'#b42318')}</div>${l.doneAll?`<div class="warnbox" style="margin-top:8px">Năm ${y0} đang được <b>chốt phép</b> (Tổng hợp phép → ô “Đã chốt phép năm ${y0}”): phần phép còn lại coi như đã hủy nên còn được nghỉ = 0. Nếu năm ${y0} chưa kết thúc, bỏ tích ô này.</div>`:''}`}};lvPanel(r,null);
   {const tmp=Object.assign({},r),sel=$('q_ap'),keep=sel.value;if(tmp.type==='TC'){tmp.to=tmp.from}else if(tmp.from&&(tmp.to||tmp.from)>=tmp.from){tmp.to=tmp.to||tmp.from;try{tmp.days=reqDays(tmp)}catch(_){}}
    const L=apCands(tmp),q=emp(r.empId),pref=(q&&q.mgr&&L.some(c=>c.id===q.mgr))?q.mgr:(L.find(c=>c.role==='GD')||L[0]||{}).id;
    sel.innerHTML=L.length?L.map(c=>`<option value="${esc(c.id)}">${esc(c.name)} · ${esc(({QL:'Quản lý',GD:'Giám đốc',HR:'Admin HR',NV:'Nhân viên'})[c.role]||c.role)}${c.title?' · '+esc(c.title):''}</option>`).join(''):'<option value="">Chưa có ai được phân quyền duyệt loại đơn này</option>';
