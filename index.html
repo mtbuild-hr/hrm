@@ -1028,6 +1028,7 @@ main section>.head input:not([type=date]):not([type=checkbox])::placeholder{colo
 
 /* ===== v14: nút không xuống dòng + kéo chỉnh độ cao dòng ===== */
 td button,td .sm,.scroll td button{white-space:nowrap}
+@media(max-width:700px),(pointer:coarse){.rzr{display:none!important}}
 .rzr{position:absolute;left:0;right:0;bottom:-4px;height:9px;cursor:row-resize;z-index:8;touch-action:none;user-select:none}
 .rzr::after{content:"";position:absolute;left:12%;right:12%;top:4px;height:2px;border-radius:2px;background:transparent;transition:background .12s}
 tr:hover>td>.rzr::after,.rzr.on::after{background:#ffb066}
@@ -2300,7 +2301,7 @@ function rBS(){const L=(S.bs||[]).slice().sort((a,b)=>String(b.from).localeCompa
  $('bsSub').textContent='Quên bấm vào hoặc ra thì gửi yêu cầu. Sau khi người duyệt đồng ý, giờ được ghi vào điểm danh (đánh dấu nhập tay).';
  const st=r=>{const c={'Chờ duyệt':'#9a6b00;background:#fff4d6','Đã duyệt':'#1e8a5e;background:#e3f5ec','Từ chối':'#b42318;background:#fde8e8','Đã hủy':'#64748b;background:#eef2f7'}[r.status]||'';return `<span style="display:inline-block;padding:3px 10px;border-radius:99px;font-weight:700;font-size:12px;color:${c}">${esc(r.status)}</span>`};
  const act=r=>{let o='';if(r.status==='Chờ duyệt'){if(bsCanAp(r))o+=`<button class="sm ok" data-bsa="${esc(r.id)}">Duyệt</button> <button class="sm red" data-bsr="${esc(r.id)}">Từ chối</button> `;if(r.approver&&(r.empId===ME.id||canEdit()||ME.role==='GD'))o+=`<button class="sm" data-bsm="${esc(r.id)}">Nhắc duyệt</button> `;if(r.empId===ME.id||canEdit())o+=`<button class="sm red" data-bsc="${esc(r.id)}">Hủy</button>`}else if(r.status==='Đã duyệt'&&canEdit())o+=`<button class="sm red" data-bsc="${esc(r.id)}">Hủy</button>`;return o};
- $('bsTbl').innerHTML=`<thead><tr><th>Nhân viên</th><th>Ngày</th><th>Giờ vào</th><th>Giờ ra</th><th>Lý do</th><th>Trạng thái</th><th></th></tr></thead><tbody>${L.map(r=>{const e=emp(r.empId),ap=r.approver?(emp(r.approver)||(S.approvers||[]).find(x=>x.id===r.approver)||{}).name:'';return `<tr><td data-l="Nhân viên"><div class="who2" style="white-space:nowrap">${e?av(e,30):''}<b>${esc(e?e.name:'(đã xóa)')}</b></div></td><td data-l="Ngày" style="white-space:nowrap">${vd(r.from)}</td><td data-l="Giờ vào">${esc(r.tFrom||'—')}</td><td data-l="Giờ ra">${esc(r.tTo||'—')}</td><td data-l="Lý do">${esc(r.reason||'')}</td><td data-l="Trạng thái">${st(r)}${r.status==='Chờ duyệt'&&ap?`<div class="sub">Chờ ${esc(ap)} duyệt</div>`:r.decidedBy?`<div class="sub">${esc(r.decidedBy)}</div>`:''}</td><td>${act(r)}</td></tr>`}).join('')||'<tr><td colspan="7"><div class="sub" style="padding:18px">Chưa có yêu cầu nào. Bấm “Gửi yêu cầu bổ sung công” khi quên bấm vào hoặc ra.</div></td></tr>'}</tbody>`}
+ $('bsTbl').innerHTML=`<thead><tr><th>Nhân viên</th><th>Ngày</th><th>Giờ vào</th><th>Giờ ra</th><th>Lý do</th><th>Trạng thái</th><th></th></tr></thead><tbody>${L.map(r=>{const e=emp(r.empId),ap=r.approver?(emp(r.approver)||(S.approvers||[]).find(x=>x.id===r.approver)||{}).name:'';const sc=r.status==='Đã duyệt'?'ok':r.status==='Từ chối'?'no':r.status==='Đã hủy'?'x':'';const dx=pd(r.from);return `<tr class="bk ${sc}"><td data-l="Nhân viên"><div class="who2" style="white-space:nowrap">${e?av(e,30):''}<b>${esc(e?e.name:'(đã xóa)')}</b></div></td><td data-l="Ngày" style="white-space:nowrap"><span class="bsd"><span class="bsf">${vd(r.from)}</span><span class="bst"><b class="dw">${esc(DOW[dx.getUTCDay()])}</b><span class="dd">${esc(String(r.from).slice(8,10))}</span><span class="dm">/${esc(String(r.from).slice(5,7))}</span></span></span></td><td data-l="Giờ vào">${esc(r.tFrom||'—')}</td><td data-l="Giờ ra">${esc(r.tTo||'—')}</td><td data-l="Lý do">${esc(r.reason||'')}</td><td data-l="Trạng thái">${st(r)}${r.status==='Chờ duyệt'&&ap?`<div class="sub">Chờ ${esc(ap)} duyệt</div>`:r.decidedBy?`<div class="sub">${esc(r.decidedBy)}</div>`:''}</td><td>${act(r)}</td></tr>`}).join('')||'<tr><td colspan="7"><div class="sub" style="padding:18px">Chưa có yêu cầu nào. Bấm “Gửi yêu cầu bổ sung công” khi quên bấm vào hoặc ra.</div></td></tr>'}</tbody>`}
 function bsForm(){const act=S.employees.filter(e=>(!e.end||e.end>=todayISO())&&(isQL()||e.id===ME.id)).sort((a,b)=>(b.id===ME.id)-(a.id===ME.id)); const td=todayISO(),mn=addD(td,-31);
  modal(`<h3>Bổ sung công</h3><div class="sub">Dùng khi quên bấm vào hoặc quên bấm ra. Chỉ điền ô cần bổ sung.</div><div class="form" style="margin-top:12px">
  <label>Nhân viên *<select id="bs_e">${act.map(e=>`<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('')}</select></label>
@@ -3799,7 +3800,7 @@ document.addEventListener('wheel',e=>{const t=document.activeElement;if(t&&t.typ
 (function(){const KEY=id=>'mtbuild-rh-'+id;
  const rd=id=>{try{return +localStorage.getItem(KEY(id))||0}catch(e){return 0}},wr=(id,v)=>{try{if(v)localStorage.setItem(KEY(id),String(v));else localStorage.removeItem(KEY(id))}catch(e){}};
  const setH=(t,h)=>{if(h){t.dataset.rh=h;t.style.setProperty('--rh',h+'px')}else{delete t.dataset.rh;t.style.removeProperty('--rh')}};
- function ensure(t){if(!t.id||!t.tBodies[0])return;const sv=rd(t.id);if(sv&&!t.dataset.rh)setH(t,sv);
+ function ensure(t){if(!t.id||!t.tBodies[0])return;if(window.matchMedia&&matchMedia('(max-width:700px),(pointer:coarse)').matches){if(t.dataset.rh||rd(t.id)){wr(t.id,0);setH(t,0)}return}const sv=rd(t.id);if(sv&&!t.dataset.rh)setH(t,sv);
   [...t.tBodies[0].rows].forEach(r=>{if(r.classList.contains('tot')||!r.cells.length)return;const c=r.cells[0];if(c.querySelector(':scope>.rzr')||c.colSpan>1)return;
    if(getComputedStyle(c).position==='static')c.style.position='relative';
    const h=document.createElement('span');h.className='rzr';h.title='Kéo lên xuống để chỉnh độ cao dòng · bấm đúp để đặt lại';c.appendChild(h)})}
@@ -3975,6 +3976,28 @@ td.c.ckw,button.mc.ckw{position:relative;box-shadow:inset 0 0 0 2px #dc2626}
 td.c.ckw::after,button.mc.ckw::after{content:'!';position:absolute;top:0;right:0;width:13px;height:13px;border-radius:0 0 0 7px;background:#dc2626;color:#fff;font:700 10px/13px system-ui,sans-serif;text-align:center}
 
 .pbx{display:flex;gap:10px;align-items:center;padding:10px 12px;margin:0 0 10px;border:1px solid var(--line);border-radius:16px;background:var(--panel2)}.pbx b{font-size:14px}.pbx>span{font-size:22px}
+
+/*BSCARD*/
+.bsd .bsf{display:inline}.bsd .bst{display:none}
+@media(max-width:600px){
+#v-bo-sung .panel{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+#bsTbl,#bsTbl tbody{display:block}#bsTbl tbody{display:grid;gap:12px}
+#bsTbl tr.bk{grid-template-columns:62px minmax(0,1fr) minmax(0,1fr);grid-template-areas:"dt who who" "dt sta sta" "dt vao ra" "dt rs rs" "dt act act";column-gap:12px;row-gap:8px;padding:12px 12px 12px 14px;border:1px solid var(--line);border-radius:18px;background:var(--panel2);box-shadow:0 8px 20px -14px rgba(16,60,90,.45);position:relative;overflow:hidden;--hc:#b45309}
+#bsTbl tr.bk.ok{--hc:#15803d}#bsTbl tr.bk.no{--hc:#be123c}#bsTbl tr.bk.x{--hc:#64748b}
+#bsTbl tr.bk::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--hc)}
+#bsTbl tr.bk td{display:block;padding:0!important;min-width:0;border:0!important;background:none!important;box-shadow:none!important}#bsTbl tr.bk td::after{content:none!important}#bsTbl tr.bk td::before{display:none}
+#bsTbl tr.bk td:nth-child(2){background:color-mix(in srgb,var(--hc) 12%,transparent)!important;grid-area:dt;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px;color:var(--hc);text-align:center;padding:8px 0!important}
+#bsTbl .bsd .bsf{display:none}#bsTbl .bsd .bst{display:flex;flex-direction:column;align-items:center}
+#bsTbl .dw{font-size:11.5px;font-weight:800}#bsTbl .dd{font-size:28px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}#bsTbl .dm{font-size:12px;font-weight:700;opacity:.8}
+#bsTbl tr.bk td:nth-child(1){grid-area:who}#bsTbl tr.bk td:nth-child(1) .who2{white-space:normal!important}#bsTbl tr.bk td:nth-child(1) b{white-space:normal;overflow-wrap:anywhere;font-size:14.5px;line-height:1.25}
+#bsTbl tr.bk td:nth-child(6){grid-area:sta;justify-self:start}#bsTbl tr.bk td:nth-child(6) .sub{display:inline;margin-left:6px}
+#bsTbl tr.bk td:nth-child(3){grid-area:vao}#bsTbl tr.bk td:nth-child(4){grid-area:ra}
+#bsTbl tr.bk td:nth-child(3),#bsTbl tr.bk td:nth-child(4){width:100%;box-sizing:border-box;min-height:62px;display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7px 10px!important;border-radius:12px;background:color-mix(in srgb,var(--brand) 7%,transparent)!important;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+#bsTbl tr.bk td:nth-child(3)::before,#bsTbl tr.bk td:nth-child(4)::before{display:block;content:attr(data-l);float:none;width:auto;margin:0 0 1px;font-size:11px;font-weight:600;color:var(--mute)}
+#bsTbl tr.bk td:nth-child(5){grid-area:rs;font-size:13.5px;line-height:1.4;color:var(--mute);overflow-wrap:anywhere}#bsTbl tr.bk td:nth-child(5):empty{display:none}
+#bsTbl tr.bk td:nth-child(7){grid-area:act;padding-top:8px!important;border-top:1px dashed var(--line)}#bsTbl tr.bk td:nth-child(7):not(:has(*)){display:none}
+#bsTbl tr.bk td:nth-child(7) .sm{margin:2px 6px 2px 0;min-height:38px}
+}
 </style>
 </body>
 </html>
