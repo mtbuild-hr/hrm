@@ -161,7 +161,7 @@ nav a.on{color:var(--brand);border-color:var(--brand)}
  .me{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;flex-direction:column;align-items:stretch}
  main{padding:30px 36px 60px;max-width:1480px;margin:0}
 }
-@media(max-width:959px){header{position:sticky;top:0;z-index:20}.me{order:-1}}
+@media(max-width:959px){header{position:sticky;top:var(--hdrTop,0px);z-index:20}.me{order:-1}}
 section.on{animation:fadein .18s ease-out}
 @keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){section.on{animation:none}#prog{transition:none!important}}
@@ -1155,7 +1155,7 @@ header nav a[data-v="hop-dong"]{--i1:#a78bfa;--i2:#6d4de0}
 .cdc #cdTbl{min-width:0!important}.cdc #cdTbl th.n{white-space:normal;min-width:0}
 /* v35: giao diện điện thoại gọn, dễ dùng */
 @media(max-width:959px){
- header{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px 0!important;position:sticky;top:0;z-index:30}
+ header{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px 0!important;position:sticky;top:var(--hdrTop,0px);z-index:30}
  header .brand{order:1;flex:1 1 auto;min-width:0;flex-direction:row!important;align-items:center;gap:10px!important;background:#fff;border-radius:14px;padding:5px 12px!important;max-width:58%}
  header .brand,header .brand .brandlogo{margin-bottom:0!important}header .brand{padding:4px 10px!important;border-radius:14px!important;box-shadow:0 6px 14px -8px rgba(0,0,0,.45)!important}
  header .brand{flex-wrap:nowrap!important;gap:7px!important;max-width:none!important;flex:1 1 0!important}
@@ -1200,6 +1200,7 @@ html[data-nv] #empCards{display:grid!important}
 .gside{display:grid;gap:16px;align-content:start}.gcard{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px}.gcard h4{margin:0 0 10px;font-size:14px}
 .grow{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}.grow:first-of-type{border-top:0}.grow em{color:#dc2626;font-style:normal;font-size:12px;margin-left:auto}
 html[data-nv] #v-diem-danh>.note,html[data-nv] #ckLink,html[data-nv] #ckKpi,html[data-nv] #v-diem-danh .sec,html[data-nv] #v-diem-danh .panel.ckp,html[data-nv] #ckAbsent,html[data-nv] #siteCards,html[data-nv] #ckAdmin,html[data-nv] #v-diem-danh .head .row{display:none!important}
+@media(max-width:600px){main .scroll:has(>table.stack){max-height:none!important;overflow:visible!important}.stack .who2{white-space:normal!important;min-width:0}.stack .who2 b{overflow-wrap:anywhere}}
 html[data-nv] #ckHist .panel.ckp{display:block!important}html[data-nv] #ckHTbl th:nth-child(2),html[data-nv] #ckHTbl td:nth-child(2){display:none}
 #moreBtn{display:none}
 @media(max-width:959px){
@@ -1435,7 +1436,7 @@ window.addEventListener('unhandledrejection',function(e){if(String(e.reason&&e.r
   <div class="ng">Hệ thống</div>
   <a href="#quy-tac" data-v="quy-tac"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M3.5 6h17M3.5 12h17M3.5 18h17'/><circle class='s' cx='9' cy='6' r='2.6'/><circle class='d' cx='15.5' cy='12' r='2.6'/><circle class='s' cx='8' cy='18' r='2.6'/></svg></span><span>Quy tắc &amp; dữ liệu</span></a>
  </nav>
- <div class="me"><div class="who"><button class="avbtn" id="meAv" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện"></button><div><b id="who"></b><div class="sub" id="store"></div></div></div><button class="sm" id="moreBtn" aria-label="Menu tài khoản" aria-haspopup="true">⋯</button><div class="row"><button class="sm" id="uiBtn">Giao diện</button><button class="sm" id="pinBtn">Đổi PIN</button><button class="sm" id="coBtn" hidden>Chuyển công ty</button><button class="sm" id="outBtn">Đăng xuất</button></div><div class="ver">Phiên bản 29/12/2026 · v162</div></div>
+ <div class="me"><div class="who"><button class="avbtn" id="meAv" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện"></button><div><b id="who"></b><div class="sub" id="store"></div></div></div><button class="sm" id="moreBtn" aria-label="Menu tài khoản" aria-haspopup="true">⋯</button><div class="row"><button class="sm" id="uiBtn">Giao diện</button><button class="sm" id="pinBtn">Đổi PIN</button><button class="sm" id="coBtn" hidden>Chuyển công ty</button><button class="sm" id="outBtn">Đăng xuất</button></div><div class="ver">Phiên bản 29/12/2026 · v164</div></div>
 </header>
 <main>
 <section id="v-tong-quan">
@@ -1950,6 +1951,7 @@ function ask(msg,ok,label){modal(`<h3>Xác nhận</h3><p>${esc(msg)}</p><div cla
 
 /* ---------- tổng quan ---------- */
 const curMonth=()=>{const t=todayISO();return t.slice(0,4)==String(S.year)?+t.slice(5,7):12};
+(function(){const h=document.querySelector('header'),n=h&&h.querySelector('nav');if(!h||!n)return;const f=()=>{try{h.style.setProperty('--hdrTop',matchMedia('(max-width:959px)').matches?'-'+Math.max(0,n.offsetTop-6)+'px':'0px')}catch(e){}};try{if(window.ResizeObserver)new ResizeObserver(f).observe(h)}catch(e){}addEventListener('resize',f);f()})();
 /*NTC*/
 /* ---------- Thông báo trên Tổng quan ---------- */
 const noticeSeed=()=>{const m=CO_CUR==='metaace';return [{id:'tb-tet-dl-2027',no:m?'31/TB-MTA':'76/TB-MTB',date:'2026-12-05',from:'2026-12-05',to:'2027-01-04',title:'Thông báo lịch nghỉ Tết Dương lịch năm 2027',
