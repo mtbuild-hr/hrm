@@ -1568,7 +1568,7 @@ window.addEventListener('unhandledrejection',function(e){if(String(e.reason&&e.r
 </section>
 
 <section id="v-bang-luong">
- <div class="row between head"><div><h2 id="pyTitle">Bảng lương</h2><div class="sub" id="pySub"></div></div><div class="row"><select id="pyMonth" aria-label="Tháng lương"></select><button id="pyCsv">Xuất ra Google Sheet</button></div></div>
+ <div class="row between head"><div><h2 id="pyTitle">Bảng lương</h2><div class="sub" id="pySub"></div></div><div class="row"><select id="pyMonth" aria-label="Tháng lương"></select><button id="pyBank" hidden>Dán tài khoản ngân hàng</button><button id="pyCsv">Xuất ra Google Sheet</button></div></div>
  <div class="kpis" id="pyKpis"></div>
  <div class="sec" style="margin-top:6px"><span class="sn">1</span><h3>Bảng lương từng người</h3></div>
  <div class="scroll"><table id="pyTbl"></table></div>
@@ -1909,12 +1909,13 @@ function payCalc(e,y,m){
  const P=S.pay,w=monthWork(e,y,m),key=y+'-'+String(m).padStart(2,'0'),a=(S.adj[key]||{})[e.id]||{};
  const r={w,ot:+a.ot||0,bonus:+a.bonus||0,adv:+a.adv||0,other:+a.other||0};
  const active=w.std-w.out>0;r.active=active;r.off=active&&!payOn(e.id,key);r.offBh=active&&!payOn(e.id,'bh:'+key);r.offCd=active&&!payOn(e.id,'cd:'+key);
- r.base=w.std?((+e.salary||0)+(+e.allowTax||0))*w.paid/w.std:0;
- r.free=w.std?(+e.allowFree||0)*w.work/w.std:0;
- const A=w.std?((+e.salary||0)+(+e.allowTax||0))/(w.std*(+W().hours||8)):0;r.A=A;r.otH=0;r.otPay=0;r.otBase=0;r.otList=[];
+ const K1=x=>Math.round((+x||0)/1000)*1000;/* làm tròn đến hàng nghìn */
+ r.base=w.std?K1(((+e.salary||0)+(+e.allowTax||0))*w.paid/w.std):0;
+ r.free=w.std?K1((+e.allowFree||0)*w.work/w.std):0;
+ const A=w.std?((+e.salary||0)+(+e.allowTax||0))/(w.std*8):0;r.A=A;/* lương giờ tăng ca = lương tháng / (công chuẩn × 8 giờ), cố định 8 giờ */r.otH=0;r.otPay=0;r.otBase=0;r.otList=[];
  S.requests.filter(q=>q.type==='TC'&&q.status==='Đã duyệt'&&q.empId===e.id&&String(q.from).startsWith(key)).forEach(q=>{const o=otOf(q),rt=otRate(o.cat),dh=o.vh-o.vn,B=o.cat==='normal'?(dh>0?rt:1):rt;
   const pay=A*(dh*rt+o.vn*(rt+0.3+0.2*B));r.otH+=o.vh;r.otPay+=pay;r.otBase+=A*o.vh;r.otList.push({q,o,pay})});
- r.otPay=Math.round(r.otPay);r.otFree=O().tax==='all'?r.otPay:Math.max(0,Math.round(r.otPay-r.otBase));
+ r.otPay=K1(r.otPay);r.otFree=O().tax==='all'?r.otPay:Math.max(0,Math.round(r.otPay-r.otBase));
  r.comm=commOf(e.id,key);r.gross=Math.round(r.base+r.free+r.otPay+r.ot+r.bonus+r.comm);
  const unpaid=w.O+w.TS+w.KL+w.V+w.out;r.noIns=!active||unpaid>=P.unpaidLimit;
  const ms=key+'-01',cap=ms>=P.capFrom?P.capAfter:P.capBefore;
@@ -1928,7 +1929,7 @@ function payCalc(e,y,m){
  r.ded=P.ded+(+e.deps||0)*P.depDed;
  r.tti=Math.max(0,r.taxable-r.insFull-r.ded);
  r.tax=0;
- r.net=r.gross-r.ins-r.tax-r.dpDed-r.adv-r.other;
+ r.net=K1(r.gross-r.ins-r.tax-r.dpDed-r.adv-r.other);
  r.cost=r.gross+r.insDN+r.kpcd+r.insBorne;return r}
 
 /* ---------- điều hướng ---------- */
@@ -2038,6 +2039,17 @@ function rBell(){const b=$('bellBar');if(!b||!ME)return;const L=bellItems(),n=L.
   setTimeout(()=>{const x0=$('bellX');if(x0)x0.onclick=close;document.querySelectorAll('[data-bg]').forEach(bt=>bt.onclick=()=>{const x=L2[+bt.dataset.bg];close();if(x&&x.fn==='noout'){noOutModal();return}if(x&&x.go&&x.go!=='#tong-quan')location.hash=x.go})},30);
   try{localStorage.setItem(L2.sk,JSON.stringify(L2.seen.concat(L2.filter(x=>!x.urgent).map(x=>x.k)).slice(-200)))}catch(e){}
   setTimeout(()=>{try{rBell()}catch(e){}},60)}}
+
+/*BANKPASTE*/
+(function(){const nz=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().replace(/\s+/g,' ').trim();
+ function parse(t){return String(t||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split(/\s+[-–—]\s+/).map(x=>x.trim());const bank=p[0]||'',acc=(p[1]||'').replace(/[^0-9A-Za-z]/g,''),name=p.slice(2).join(' - ');return{line:l,bank,acc,name}})}
+ function match(r){const all=S.employees.concat(S.sys||[]);if(!r.name)return{st:'Thiếu tên',e:null};if(!/^\d{6,20}$/.test(r.acc))return{st:'Số tài khoản không hợp lệ',e:null};const n=nz(r.name),m=all.filter(e=>nz(e.name)===n);return m.length===1?{st:'Khớp',e:m[0]}:m.length>1?{st:'Trùng tên',e:null}:{st:'Không thấy nhân viên',e:null}}
+ function open(){modal(`<h3>Dán tài khoản ngân hàng</h3><div class="sub">Mỗi dòng một người, dạng: <b>Ngân hàng - Số tài khoản - Họ tên</b>. Máy ghép theo họ tên (không phân biệt hoa thường, dấu).</div><label style="margin-top:10px">Danh sách<textarea id="bkT" rows="8" placeholder="Vietcombank - 0071002527857 - Phạm Quốc Vinh"></textarea></label><div id="bkP" style="margin-top:10px"></div><div class="ft"><button id="bkC">Đóng</button><button id="bkV">Kiểm tra</button><button class="pri" id="bkS" disabled>Cập nhật</button></div>`,true);
+  let rows=[];$('bkC').onclick=close;
+  $('bkV').onclick=()=>{rows=parse($('bkT').value).map(r=>Object.assign(r,match(r)));const ok=rows.filter(r=>r.e);$('bkP').innerHTML=rows.length?`<div class="scroll"><table><thead><tr><th>Ngân hàng</th><th>Số TK</th><th>Chủ TK</th><th>Nhân viên</th><th>Kết quả</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.bank)}</td><td>${esc(r.acc)}</td><td>${esc(r.name)}</td><td>${r.e?esc(r.e.name):''}</td><td style="color:${r.e?'#15803d':'#be123c'};font-weight:700">${esc(r.st)}</td></tr>`).join('')}</tbody></table></div><p class="note">Sẽ cập nhật ${ok.length}/${rows.length} dòng. Dòng không khớp sẽ bị bỏ qua, anh/chị sửa tên cho đúng rồi bấm Kiểm tra lại.</p>`:'<p class="note">Chưa có dòng nào.</p>';$('bkS').disabled=!ok.length};
+  $('bkS').onclick=async()=>{const ok=rows.filter(r=>r.e);$('bkS').disabled=true;let n=0;for(const r of ok){try{await sync('saveEmployee',Object.assign({},r.e,{bankName:r.bank,bankAcc:r.acc,bankHolder:r.name}),true);n++}catch(_){}}close();toast('Đã cập nhật tài khoản ngân hàng cho '+n+'/'+ok.length+' người');try{rPay()}catch(_){}}}
+ document.addEventListener('click',e=>{if(e.target&&e.target.id==='pyBank'&&canEdit())open()});
+ window.__bkParse=parse})();
 /*NTC*/
 /* ---------- Thông báo trên Tổng quan ---------- */
 const noticeSeed=()=>{const m=CO_CUR==='metaace';return [{id:'tb-tet-dl-2027',no:m?'31/TB-MTA':'76/TB-MTB',date:'2026-12-05',from:'2026-12-05',to:'2027-01-04',title:'Thông báo lịch nghỉ Tết Dương lịch năm 2027',
@@ -2733,13 +2745,13 @@ $('lvCsv').onclick=()=>csv('Tong_hop_phep_'+lvY()+'.csv',[['STT','Họ và tên'
 
 /* ---------- bảng lương ---------- */
 let pyM=null;
-function rPay(){if(!pyM)pyM=curMonth();$('pyMonth').innerHTML=monthOpts(pyM);const y=S.year,m=pyM,key=y+'-'+String(m).padStart(2,'0');lockBar($('pyTbl').parentElement,key);snapBar($('pyTbl').parentElement,key);
+function rPay(){try{$('pyBank').hidden=!canEdit()}catch(_){}if(!pyM)pyM=curMonth();$('pyMonth').innerHTML=monthOpts(pyM);const y=S.year,m=pyM,key=y+'-'+String(m).padStart(2,'0');lockBar($('pyTbl').parentElement,key);snapBar($('pyTbl').parentElement,key);
  $('pyTitle').textContent='Bảng lương tháng '+m+'/'+y;
  const RA=S.employees.map(e=>({e,p:payCalc(e,y,m)})).filter(x=>x.p.active),R=RA.filter(x=>!x.p.off);const T=k=>R.reduce((a,x)=>a+x.p[k],0);
  $('pyKpis').innerHTML=[[R.length+(RA.length>R.length?'/'+RA.length:''),'Người được tính lương'],[money(T('gross')),'Tổng thu nhập (đ)'],[money(T('comm')),'Hoa hồng quản lý (đ)'],[money(T('ins')),'BH người lao động (đ)'],[money(T('net')),'Thực lĩnh (đ)'],[money(T('cost')),'Chi phí DN gồm BH, KPCĐ (đ)']].map(k=>`<div class="kpi"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('');
  const dOk=canEdit()&&!((S.snaps||{})[key]||{}).locked,dcl=(e,k)=>dOk?`<input type="number" min="0" step="${k==='deps'?1:1000}" data-pd="${esc(e.id)}" data-pk="${k}" value="${esc(+e[k]||0)}" style="width:${k==='deps'?60:132}px;min-height:32px;text-align:right" title="Kê khai riêng cho tháng này">`:(k==='deps'?esc(+e[k]||0):money(+e[k]||0));
  const inp=(e,k,v)=>`<input type="number" step="1000" min="0" data-pe="${esc(e.id)}" data-pk="${esc(k)}" value="${esc(v||'')}" style="width:110px;min-height:32px;text-align:right;background:light-dark(#fffbe6,#2a2612)" aria-label="${esc(k)}">`;
- $('pyTbl').innerHTML=`${tkCap(key,RA.map(x=>x.e.id),dOk)}<thead><tr>${tkHead(key,RA.map(x=>x.e.id),dOk)}<th>Họ và tên</th><th class="n">Lương hợp đồng</th><th class="n">PC tính BH/thuế</th><th class="n">Mức PC ăn trưa</th><th class="n">Công chuẩn</th><th class="n">Công hưởng lương</th><th class="n">Lương theo công</th><th class="n">PC ăn trưa</th><th class="n">Giờ tăng ca</th><th class="n">Tiền tăng ca</th><th class="n">Tăng ca khác</th><th class="n">Thưởng</th><th class="n hhc">Hoa hồng QL</th><th class="n">Tổng thu nhập</th><th class="n">BH NLĐ</th><th class="n">Tạm ứng</th><th class="n">Khấu trừ khác</th><th class="n">Đoàn phí CĐ</th><th class="n">Thực lĩnh</th><th>Ngân hàng</th><th>Số tài khoản</th><th>Chủ tài khoản</th><th></th></tr></thead><tbody>${R.map(({e,p})=>`<tr class="${p.off?'mute off':''}">${tkBox(e,key,p.off,dOk)}<td><div class="who">${av(e,34)}<div><b>${esc(e.name)}</b><div class="sub">${esc(e.code)}${p.noIns?' · không đóng BH tháng này':''}</div></div></div></td>${['salary','allowTax','allowFree'].map(k=>`<td class="n">${dcl(e,k)}</td>`).join('')}<td class="n">${num(p.w.std)}</td><td class="n">${num(p.w.paid,2)}</td><td class="n">${money(p.base)}</td><td class="n">${money(p.free)}</td><td class="n">${p.otH?num(p.otH,2):''}</td><td class="n">${p.otPay?money(p.otPay):''}</td><td class="n">${inp(e,'ot',p.ot)}</td><td class="n">${inp(e,'bonus',p.bonus)}</td><td class="n hhc">${p.comm?money(p.comm):''}</td><td class="n"><b>${money(p.gross)}</b></td><td class="n">${money(p.ins)}</td><td class="n">${inp(e,'adv',p.adv)}</td><td class="n">${inp(e,'other',p.other)}</td><td class="n">${p.dpDed?money(p.dpDed):''}</td><td class="n"><b>${money(p.net)}</b></td><td>${e.bankName?esc(e.bankName):'<span class="neg">Chưa có</span>'}</td><td>${e.bankAcc?`<span style="font-variant-numeric:tabular-nums">${esc(e.bankAcc)}</span>`:'<span class="neg">Chưa có</span>'}</td><td>${esc(e.bankHolder||(e.bankAcc?e.name:''))}</td><td><button class="sm" data-ps="${esc(e.id)}">Phiếu lương</button></td></tr>`).join('')||'<tr><td colspan="24" class="mute">Không có nhân viên làm việc trong tháng này.</td></tr>'}
+ $('pyTbl').innerHTML=`${tkCap(key,RA.map(x=>x.e.id),dOk)}<thead><tr>${tkHead(key,RA.map(x=>x.e.id),dOk)}<th>Họ và tên</th><th class="n">Lương hợp đồng</th><th class="n">PC tính BH/thuế</th><th class="n">Mức PC ăn trưa</th><th class="n">Công chuẩn</th><th class="n">Công hưởng lương</th><th class="n">Lương theo công</th><th class="n">PC ăn trưa</th><th class="n">Giờ tăng ca</th><th class="n">Tiền tăng ca</th><th class="n">Tăng ca khác</th><th class="n">Thưởng</th><th class="n hhc">Hoa hồng QL</th><th class="n">Tổng thu nhập</th><th class="n">BH NLĐ</th><th class="n">Tạm ứng</th><th class="n">Khấu trừ khác</th><th class="n">Đoàn phí CĐ</th><th class="n">Thực lĩnh</th><th>Ngân hàng</th><th>Số tài khoản</th><th>Chủ tài khoản</th><th></th></tr></thead><tbody>${R.map(({e,p})=>`<tr class="${p.off?'mute off':''}">${tkBox(e,key,p.off,dOk)}<td><div class="who">${av(e,34)}<div><b>${esc(e.name)}</b><div class="sub">${esc(e.code)}${p.noIns?' · không đóng BH tháng này':''}<br><span class="sty ${e.insMode==='net'?'n':(+e.insSalary>0?'':'z')}">${e.insMode==='net'?'Lương net':(+e.insSalary>0?'Gross · trừ BH':'Gross · không đóng BH')}</span></div></div></div></td>${['salary','allowTax','allowFree'].map(k=>`<td class="n">${dcl(e,k)}</td>`).join('')}<td class="n">${num(p.w.std)}</td><td class="n">${num(p.w.paid,2)}</td><td class="n">${money(p.base)}</td><td class="n">${money(p.free)}</td><td class="n">${p.otH?num(p.otH,2):''}</td><td class="n">${p.otPay?money(p.otPay):''}</td><td class="n">${inp(e,'ot',p.ot)}</td><td class="n">${inp(e,'bonus',p.bonus)}</td><td class="n hhc">${p.comm?money(p.comm):''}</td><td class="n"><b>${money(p.gross)}</b></td><td class="n">${money(p.ins)}</td><td class="n">${inp(e,'adv',p.adv)}</td><td class="n">${inp(e,'other',p.other)}</td><td class="n">${p.dpDed?money(p.dpDed):''}</td><td class="n"><b>${money(p.net)}</b></td><td>${e.bankName?esc(e.bankName):'<span class="neg">Chưa có</span>'}</td><td>${e.bankAcc?`<span style="font-variant-numeric:tabular-nums">${esc(e.bankAcc)}</span>`:'<span class="neg">Chưa có</span>'}</td><td>${esc(e.bankHolder||(e.bankAcc?e.name:''))}</td><td><button class="sm" data-ps="${esc(e.id)}">Phiếu lương</button></td></tr>`).join('')||'<tr><td colspan="24" class="mute">Không có nhân viên làm việc trong tháng này.</td></tr>'}
  <tr class="tot"><td class="tk"></td><td>Tổng</td><td colspan="5"></td><td class="n">${money(T('base'))}</td><td class="n">${money(T('free'))}</td><td class="n">${num(T('otH'),2)}</td><td class="n">${money(T('otPay'))}</td><td class="n">${money(T('ot'))}</td><td class="n">${money(T('bonus'))}</td><td class="n hhc">${money(T('comm'))}</td><td class="n">${money(T('gross'))}</td><td class="n">${money(T('ins'))}</td><td class="n">${money(T('adv'))}</td><td class="n">${money(T('other'))}</td><td class="n">${money(T('dpDed'))}</td><td class="n">${money(T('net'))}</td><td colspan="4"></td></tr></tbody>`;
  $('pyTbl').dataset.key=key;$('pySub').textContent=R.length+(RA.length>R.length?'/'+RA.length:'')+' người được tính lương · tổng thu nhập '+money(T('gross'))+' đ · lương, phụ cấp, NPT kê khai riêng từng tháng';rComm(key)}
 
@@ -4002,6 +4014,15 @@ td.c.ckw::after,button.mc.ckw::after{content:'!';position:absolute;top:0;right:0
 #bsTbl tr.bk td:nth-child(7){grid-area:act;padding-top:8px!important;border-top:1px dashed var(--line)}#bsTbl tr.bk td:nth-child(7):not(:has(*)){display:none}
 #bsTbl tr.bk td:nth-child(7) .sm{margin:2px 6px 2px 0;min-height:38px}
 }
+
+/*PYSTK*/
+#pyTbl th:nth-child(2),#pyTbl td:nth-child(2){position:sticky;left:0;z-index:3;min-width:190px;background:var(--bg)}
+#pyTbl thead th:nth-child(2){z-index:8;background:linear-gradient(160deg,var(--deep),var(--brand))}
+#pyTbl tbody tr:nth-child(even) td:nth-child(2){background:var(--panel2,var(--bg))}
+#pyTbl td:nth-child(2){box-shadow:7px 0 8px -6px rgba(10,60,110,.28)}
+#pyTbl tr.tot td:nth-child(2){z-index:6;background:var(--deep)}
+#pyTbl .sty{display:inline-block;margin-left:4px;padding:0 6px;border-radius:8px;font-size:11px;font-weight:700;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand)}
+#pyTbl .sty.n{background:color-mix(in srgb,#b45309 14%,transparent);color:#b45309}#pyTbl .sty.z{background:#e2e8f0;color:#475569}
 </style>
 </body>
 </html>
